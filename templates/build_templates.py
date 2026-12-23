@@ -14,7 +14,7 @@ import re
 
 OUT = os.path.expanduser("~/developer/lobostack-preview/templates")
 NAVY, ORANGE = "0B1F3A", "E8622C"
-CREDIT = "LoboStack Library · Free Stack Review: lobostack"
+CREDIT = "LoboStack Library · Book a Stack Review: lobostack"
 D = dt.date
 HDR_FILL = PatternFill("solid", fgColor=NAVY)
 HDR_FONT = Font(bold=True, color="FFFFFF", name="Calibri", size=11)

@@ -158,7 +158,7 @@ def step(day, when, title, content):
     return f"""<div class="step"><div class="d"><b>{day}</b><small>{when}</small></div><div class="c"><h3>{title}</h3>{content}</div></div>"""
 
 def cta(np=False):
-    return f"""<div class="cta{' np' if np else ''}"><b>Every play ends in one place: the free 15-minute Stack Review.</b>
+    return f"""<div class="cta{' np' if np else ''}"><b>Every play ends in one place: the 15-minute Stack Review.</b>
 <p>Booking calendar: <a href="{BOOK}">{BOOK}</a></p></div>"""
 
 HAROON_OBJ = """<table class="obj"><tr><th>They say</th><th>Haroon says</th></tr>
@@ -183,7 +183,7 @@ def haroon_block(question_line, question_label):
     return f"""<h3>Haroon's call (get to the question in 15 seconds)</h3><div class="two"><div>
 {tpl('Hi {First}, this is Haroon from LoboStack. I\'ll be quick. Did I catch you at an OK time for 30 seconds?', label='Opener')}
 {tpl('We help IT leaders get every vendor and renewal date on one page. ' + question_line, label='Why I\'m calling + ' + question_label)}
-{tpl('That\'s what we hear most. Here\'s what we\'d suggest: a free Stack Review. One 15-minute call with Anthony. Within 5 days you get one page with every vendor, every renewal date, a check of your bills and your top 3 moves. Providers pay us, so your price is the same as buying direct. Does {day} or {day} work?', label='If they don\'t know or say never')}
+{tpl('That\'s what we hear most. Here\'s what we\'d suggest: a Stack Review. One 15-minute call with Anthony. Within 5 days you get one page with every vendor, every renewal date, a check of your bills and your top 3 moves. Providers pay us, so your price is the same as buying direct. Does {day} or {day} work?', label='If they don\'t know or say never')}
 </div><div><h3 style="margin-top:0">Qualify: ask 2 or 3, write the answers in the Haroon sheet</h3>{QUALIFY}{VOICEMAIL}</div></div>
 """
 
@@ -204,13 +204,13 @@ def build_00():
 <div class="eb">Positioning line</div>
 <div class="big">Every vendor, contract and renewal date. On one page. Before the next one renews.</div>
 <div class="eb">30-second pitch</div>
-<p>"We help IT leaders get every vendor, contract and renewal date on one page. When you took the role, did anyone hand you that list? Most say no. So we start with a free Stack Review: a 15-minute call, then within 5 business days you get one page with every vendor, every renewal date with its notice deadline, a bill check and your top 3 moves. Anthony walks you through it in a second 15 minutes. Providers pay us the same fee they pay any partner, so your price is the same as buying direct. You see every option and you pick."</p>
+<p>"We help IT leaders get every vendor, contract and renewal date on one page. When you took the role, did anyone hand you that list? Most say no. So we start with a Stack Review: a 15-minute call, then within 5 business days you get one page with every vendor, every renewal date with its notice deadline, a bill check and your top 3 moves. Anthony walks you through it in a second 15 minutes. Providers pay us the same fee they pay any partner, so your price is the same as buying direct. You see every option and you pick."</p>
 </div></div>
 </section>
 <section>
 <div class="eb">The offer ladder and how money is made</div>
 <div class="ladder">
-<div class="r"><small>1 · Free</small><b>Stack Review</b>15-minute call. In 5 business days: every vendor and contract on one page, every renewal and notice deadline, a bill check and the top 3 moves. Second 15-minute walkthrough.</div>
+<div class="r"><small>1 · Complimentary</small><b>Stack Review</b>15-minute call. In 5 business days: every vendor and contract on one page, every renewal and notice deadline, a bill check and the top 3 moves. Second 15-minute walkthrough.</div>
 <div class="r"><small>2 · When something needs replacing</small><b>Choose</b>At least 3 provider options side by side. They pick; we negotiate before anything renews.</div>
 <div class="r"><small>3 · Ongoing</small><b>Renewal Watch</b>Alerts 180, 90 and 30 days out, a quarterly bill check and problems handled. One letter of agency starts it. Cancel anytime.</div>
 </div>
@@ -253,7 +253,7 @@ def build_00():
 </section>
 """
     return page("How to sell it (one page)", "LoboStack · Playbook 00", "LoboStack: how to sell it",
-                "One page. Four campaigns. One offer: the free 15-minute Stack Review.", body, ONEPAGE_CSS, pill="ONE PAGE")
+                "One page. Four campaigns. One offer: the 15-minute Stack Review.", body, ONEPAGE_CSS, pill="ONE PAGE")
 
 # ---------------------------------------------------------------- 01 New in the Seat
 def build_01():
@@ -289,9 +289,9 @@ def build_01():
 <h2>Invite, three DMs, two calls, one email</h2>
 {step("Day 0","LinkedIn","Connection note", tpl("Congrats on the new role, {First}. Taking over a tech stack you didn't build is a lot. Happy to share what new IT leaders usually find first. Anthony"))}
 {step("Day 1-2","Haroon","Call 1", "<p>Talk track below. Leave the voicemail if no answer.</p>")}
-{step("On accept","LinkedIn","DM 1: offer the guide", tpl("Thanks for connecting, {First}. Congrats again on {Company}.\n\nMost new IT leaders inherit vendors nobody can name and contracts that renewed without anyone asking. We put together a free 90-day playbook for exactly that. Want me to send it?\n\nAnthony", label="Script (A)") + tpl("Congrats again on {Company}, {First}. Honest question: when you walked in, did anyone hand you a list of every vendor, contract and renewal date? Most new IT leaders say no. I can send you a one-page example of what that list looks like. Want it?\n\nAnthony", "test", "A/B test (B)") + f'<p class="note">When they say yes, send the guide link ({SEAT}) or the sample ({SAMPLE}) within the hour.</p>')}
+{step("On accept","LinkedIn","DM 1: offer the guide", tpl("Thanks for connecting, {First}. Congrats again on {Company}.\n\nMost new IT leaders inherit vendors nobody can name and contracts that renewed without anyone asking. We put together a 90-day playbook for exactly that. Want me to send it?\n\nAnthony", label="Script (A)") + tpl("Congrats again on {Company}, {First}. Honest question: when you walked in, did anyone hand you a list of every vendor, contract and renewal date? Most new IT leaders say no. I can send you a one-page example of what that list looks like. Want it?\n\nAnthony", "test", "A/B test (B)") + f'<p class="note">When they say yes, send the guide link ({SEAT}) or the sample ({SAMPLE}) within the hour.</p>')}
 {step("Day 3","Email","For anyone who hasn't accepted", tpl("Subject: the list nobody handed you\n\nCongrats on the new role at {Company}, {First}. When you walked in, did anyone hand you a list of every vendor, contract and renewal date? If not, we build that page in 5 business days: every vendor, every renewal, a bill check and your top 3 moves. You walk into your first budget meeting with it. Worth 15 minutes in January?\n\nAnthony", label="Email") + '<p class="note">Sent from anthony@loboit.com. Bcc anthony@loboai.ai on every email.</p>')}
-{step("Day 7","LinkedIn","DM 2: did it help, then the sample", tpl("{First}, did the playbook help? Once you've had a look, the fastest way to see what you inherited is a free Stack Review. One 15-minute call, then within 5 days you get one page: every vendor, every renewal date, a check of your bills (idle mobile lines are the usual find) and your top 3 moves.\n\nProviders pay us the same fee they pay any partner, so your price is the same as buying direct. Here's what the one page looks like: {sample link}. Worth 15 minutes?\n\nAnthony"))}
+{step("Day 7","LinkedIn","DM 2: did it help, then the sample", tpl("{First}, did the playbook help? Once you've had a look, the fastest way to see what you inherited is a Stack Review. One 15-minute call, then within 5 days you get one page: every vendor, every renewal date, a check of your bills (idle mobile lines are the usual find) and your top 3 moves.\n\nProviders pay us the same fee they pay any partner, so your price is the same as buying direct. Here's what the one page looks like: {sample link}. Worth 15 minutes?\n\nAnthony"))}
 {step("Day 8-9","Haroon","Call 2", "<p>Same talk track. Mention the guide or sample Anthony sent.</p>")}
 {step("Day 14","LinkedIn","DM 3: last touch", tpl("{First}, last note from me. If a renewal is coming up in the next 6 months, that's the best time to look. Want me to hold a 15-minute slot for you?\n\nAnthony") + f'<p class="note">On any yes, send the booking link: {BOOK}</p>')}
 </section>
@@ -351,7 +351,7 @@ def build_02():
 {step("Day 1-2","Haroon","Call 1 (talk track below)", "")}
 {step("On accept","LinkedIn","DM 1: one question", tpl("Thanks for connecting, {First}.\n\nMost IT leaders I talk to have had the same vendors for years. Renewals quietly go up and nobody has time to check the bills against the contracts.\n\nWhen does your next big contract come up?\n\nAnthony", label="Script (A)") + tpl("Thanks for connecting, {First}. You built most of what {Company} runs on, so you know it cold. What almost nobody gets is time to price each renewal against what the market pays today. When does your next big contract come up?\n\nAnthony", "test", "A/B test (B): no blame") + f'<p class="note">The Dec 22 panel scored A at 4/10 with tenured leaders ("feels blamed"). If they reply but aren\'t ready, send The Bill Check ({BILL}).</p>')}
 {step("Day 3","Email","For anyone who hasn't accepted", tpl("Subject: your next renewal\n\n{First}, you've built a lot at {Company}. The one thing most IT leaders never get time for is pricing each renewal against what the market pays today. We put every contract on one page and benchmark each renewal 180 days out. Providers pay us, so your price is the same as buying direct. What's the next big contract coming up?\n\nAnthony", label="Email") + '<p class="note">Sent from anthony@loboit.com. Bcc anthony@loboai.ai.</p>')}
-{step("Day 7","LinkedIn","DM 2: the offer + the sample", tpl("{First}, we do a free Stack Review for IT leaders. One 15-minute call, then within 5 days you get one page: every vendor, every renewal date, a check of your bills (idle mobile lines are the usual find) and your top 3 moves.\n\nProviders pay us the same fee they pay any partner, so your price is the same as buying direct. Here's what the one page looks like: {sample link}. Worth 15 minutes before your next renewal?\n\nAnthony"))}
+{step("Day 7","LinkedIn","DM 2: the offer + the sample", tpl("{First}, we do a Stack Review for IT leaders. One 15-minute call, then within 5 days you get one page: every vendor, every renewal date, a check of your bills (idle mobile lines are the usual find) and your top 3 moves.\n\nProviders pay us the same fee they pay any partner, so your price is the same as buying direct. Here's what the one page looks like: {sample link}. Worth 15 minutes before your next renewal?\n\nAnthony"))}
 {step("Day 8-9","Haroon","Call 2 (same talk track, lead with the renewal question)", "")}
 {step("Day 14","LinkedIn","DM 3: last touch", tpl("{First}, last note from me. If a renewal is coming up in the next 6 months, that's the best time to look. Want me to hold a 15-minute slot for you?\n\nAnthony") + f'<p class="note">On any yes, send the booking link: {BOOK}</p>')}
 <div class="box"><b>The long game:</b> this campaign feeds Renewal Watch (alerts 180, 90 and 30 days out, started with one letter of agency).</div>
@@ -462,7 +462,7 @@ def build_04():
 <div class="big">Grow revenue from the clients you already have. Or another MSP will come in and sell them UC, bandwidth or mobility.</div>
 <ul class="dot">
 <li>Them first: ask how sales are going and listen. Credentials ("decades selling this") come only after they reply.</li>
-<li>Anthony is a free salesperson for voice and internet: no cost to the MSP and new revenue on every client.</li>
+<li>Anthony is an added salesperson for voice and internet: no cost to the MSP and new revenue on every client.</li>
 <li>Many MSPs already have a Telarus or Avant agreement and do nothing with it. That's revenue sitting unused.</li>
 </ul>
 <p class="note"><b>How the money works (context only, never quote numbers on calls):</b> Anthony sells to the MSP's clients alongside the MSP, the owner shares the recurring residual and the MSP's reps get a signing bonus on each deal.</p>
