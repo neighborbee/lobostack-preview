@@ -1,0 +1,487 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>The Renewal Playbook: stop getting auto-renewed by accident | LoboStack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F3A;--navy2:#14213D;--org:#E8622C;--org2:#F6B08F;--ink:#14213D;--sub:#4A5568;--line:#E2E8F0;--bg:#F5F7FB}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-size:15.5px;line-height:1.6}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.15}
+a{color:var(--org);font-weight:600}
+.doc{max-width:860px;margin:32px auto;background:#fff;box-shadow:0 10px 40px rgba(11,31,58,.08);border-radius:14px;overflow:hidden}
+.cover{background:var(--navy);color:#fff;padding:40px 56px 48px;position:relative}
+.cover .top{display:flex;justify-content:space-between;align-items:center}
+.pill{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-size:10.5px;font-weight:700;letter-spacing:.14em}
+.cover h1{font-size:46px;font-weight:800;margin:56px 0 14px}
+.cover h1 .o{color:var(--org2)}
+.cover .sub{font-size:19px;color:#D5DDEA;max-width:600px;line-height:1.5}
+.inside{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+.inside div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 16px;font-size:13.5px;color:#D5DDEA}
+.inside b{display:block;font-family:"Plus Jakarta Sans";color:#fff;font-size:15px;margin-bottom:2px}
+section{padding:44px 56px}
+.eb{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--org);text-transform:uppercase;margin-bottom:8px}
+h2{font-size:30px;font-weight:700;margin-bottom:12px}
+h3{font-size:17px;font-weight:700;margin:22px 0 8px}
+p{margin-bottom:10px} .lead{font-size:17px;color:var(--sub)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 8px}
+.stat{background:var(--navy);color:#fff;border-radius:12px;padding:16px}
+.stat b{font-family:"Plus Jakarta Sans";font-size:30px;color:var(--org2);font-weight:800;display:block;line-height:1.1}
+.stat span{font-size:13px;color:#D5DDEA;line-height:1.4;display:block;margin-top:6px}
+.src{font-size:11.5px;color:var(--sub)}
+ul.check{list-style:none;margin:4px 0 6px}
+ul.check li{position:relative;padding:7px 0 7px 32px;border-bottom:1px solid var(--line)}
+ul.check li:last-child{border-bottom:0}
+ul.check li:before{content:"";position:absolute;left:2px;top:10px;width:16px;height:16px;border:2px solid var(--navy);border-radius:4px}
+ul.dot{margin:4px 0 8px 20px} ul.dot li{margin:4px 0} ul.dot li::marker{color:var(--org)}
+.phase{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.phase .n{background:var(--org);color:#fff;font-family:"Plus Jakarta Sans";font-weight:800;border-radius:10px;padding:10px 14px;font-size:14px;white-space:nowrap}
+.phase h2{margin:0}
+.box{background:var(--bg);border-left:4px solid var(--org);border-radius:8px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+.box b{font-family:"Plus Jakarta Sans"}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--navy);color:#fff;text-align:left;font-family:"Plus Jakarta Sans";font-weight:700;padding:9px 10px;font-size:12px}
+td{border:1px solid var(--line);padding:9px 10px;vertical-align:top}
+.where td:first-child{font-weight:600;width:34%}
+.map td{height:46px} .map td.cat{font-weight:700;font-family:"Plus Jakarta Sans";background:#FBFCFE;width:17%}
+.map td.rag{white-space:nowrap;width:92px}
+.rag span{display:inline-block;width:20px;height:20px;border-radius:50%;margin-right:4px;font-size:10px;font-weight:800;text-align:center;line-height:20px;color:#fff}
+.rag .r{background:#D64545}.rag .y{background:#E0A526}.rag .g{background:#2F9E61}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;border-top:4px solid var(--org)}
+.card.b{border-top-color:var(--navy)} .card h3{margin-top:0}
+.q{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q .num{flex:0 0 38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-family:"Plus Jakarta Sans";font-weight:800;display:grid;place-items:center}
+.q h3{margin:4px 0 4px} .q p{color:var(--sub);margin:0;font-size:14.5px}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.tl .t{border-radius:12px;padding:16px;background:var(--bg)}
+.tl .t b{font-family:"Plus Jakarta Sans";font-size:26px;color:var(--org);font-weight:800;display:block}
+.tl .t small{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--navy);text-transform:uppercase}
+.tl ul{margin:10px 0 0 18px;font-size:14px} .tl li{margin:5px 0}
+.cta{background:var(--navy);color:#fff;padding:40px 56px;text-align:center}
+.cta h2{color:#fff;font-size:28px} .cta p{color:#D5DDEA;max-width:560px;margin:10px auto 22px}
+.btn{display:inline-block;background:var(--org);color:#fff;font-weight:700;font-size:16px;padding:14px 24px;border-radius:8px;text-decoration:none}
+.credit{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:28px;font-size:12.5px;color:#D5DDEA}
+.pagefoot{font-size:11px;color:var(--sub);border-top:1px solid var(--line);margin-top:24px;padding-top:10px}
+@page{size:Letter;margin:0.45in 0.5in}
+@media print{
+ body{background:#fff;font-size:12.6px;line-height:1.5}
+ .doc{margin:0;box-shadow:none;border-radius:0;max-width:none}
+ section{padding:4px 4px 0}
+ .cover{padding:28px 36px 34px;border-radius:12px}
+ .cover h1{font-size:38px;margin-top:26px} .cover{padding:22px 32px 26px} .inside{margin-top:22px} .stats{margin:14px 0 6px}
+ .pb{break-before:page}
+ .cta{border-radius:12px;margin-top:22px;padding:30px 36px}
+ h2{font-size:25px} h3{font-size:15px;margin:14px 0 6px}
+ .lead{font-size:14.5px}
+ ul.check li{padding:4px 0 4px 28px} ul.check li:before{top:6px;width:13px;height:13px}
+ .box{margin:12px 0;padding:10px 14px;font-size:12.5px}
+ table{font-size:12px} .where tr,table tr{break-inside:avoid} .map td{height:62px}
+ .q{padding:10px 0} .q p{font-size:12.6px}
+ .stat,.q,.card,.t,tr,.box,li{break-inside:avoid}
+ a{text-decoration:none}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media(max-width:700px){section,.cover,.cta{padding:28px 22px}.cover h1{font-size:34px}.inside,.stats,.tl,.two{grid-template-columns:1fr 1fr}.map{font-size:11px}}
+.byline{font-size:12.5px;color:#AFC0D8;margin-top:14px;letter-spacing:.02em}
+.tpl{border:1px dashed #9AA8BD;border-radius:10px;padding:14px 18px;background:#FBFCFE;font-size:13.5px;margin:8px 0 12px;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55}
+.tpl p{margin-bottom:8px}.tpl p:last-child{margin-bottom:0}
+@media print{.tpl{break-inside:avoid}.cta .credit{margin-top:14px}.cta{padding:22px 30px;margin-top:14px}.tpl{font-size:11px;padding:10px 14px;line-height:1.45}.tpl p{margin-bottom:6px}.byline{font-size:11px}}
+/* LoboStack Library standard (Dec 22): full cover, fill-in templates, point-of-pain CTA, warning box */
+@page{size:Letter;margin:0.45in 0.5in 0.62in}
+@page:first{margin:0}
+.cover.full{display:flex;flex-direction:column;min-height:1060px;padding:44px 56px 46px}
+.cover .lib{font-family:"Plus Jakarta Sans";font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--org2);margin-top:44px}
+.cover.full h1{font-size:53px;margin:14px 0 16px;max-width:740px}
+.cover.full .sub{max-width:640px}
+.cover .vis{margin-top:auto;padding-top:30px}
+.cover .vis .cap{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#AFC0D8;margin-bottom:10px}
+.cover .byline{margin-top:26px;font-size:13px;color:#D5DDEA;letter-spacing:.02em;border-top:1px solid rgba(255,255,255,.16);padding-top:14px}
+.vcard{background:#fff;color:var(--ink);border-radius:14px;padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.fill{position:relative;border:2px dashed #9AA8BD !important;border-radius:12px;padding:18px 16px 14px;background:#FBFCFE;margin:14px 0}
+.fill:before{content:"Fill this in";position:absolute;top:-10px;left:16px;background:var(--org);color:#fff;border-radius:999px;padding:2px 10px;font:800 9.5px "Plus Jakarta Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.tpl.fill{font-family:"SF Mono",Menlo,Consolas,monospace}
+.ptcta{display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--navy);color:#fff;border-radius:12px;padding:16px 20px;margin:16px 0}
+.ptcta b{font-family:"Plus Jakarta Sans";font-size:16px;display:block;color:#fff} .ptcta span{color:#D5DDEA;font-size:13.5px;display:block;margin-top:2px}
+.ptcta .btn{white-space:nowrap;font-size:14px;padding:10px 16px}
+.warn{background:#FFF5F0;border:1px solid #F6B08F;border-left:5px solid #D64545;border-radius:8px;padding:14px 18px;margin:14px 0;font-size:14.5px}
+.warn b:first-child{font-family:"Plus Jakarta Sans";color:#B23A2E}
+.safety{border:2px solid #D64545;border-radius:12px;padding:14px 18px 10px;margin:16px 0;background:#FFFBF9}
+.safety h3{margin:0 0 6px;color:#B23A2E}
+.role{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;border-left:4px solid var(--org)}
+.role.b{border-left-color:var(--navy)} .role h3{margin-top:0}
+.listen{font-size:13px;margin-top:4px} .listen b{color:var(--navy)} .listen .rf{color:#B23A2E}
+@media print{
+ .cover.full{height:11in;width:8.5in;min-height:0;border-radius:0;padding:.6in .7in .55in;break-after:page;overflow:hidden;margin:0}
+ .cover.full h1{font-size:40pt;margin:.12in 0 .14in;line-height:1.1}
+ .cover.full .sub{font-size:14.5pt}
+ .cover .lib{margin-top:.5in;font-size:10pt}
+ .cover .byline{font-size:10.5pt}
+ .fill{padding:14px 12px 10px;margin:12px 0}
+ .ptcta{padding:12px 16px;margin:12px 0} .ptcta b{font-size:14px} .ptcta span{font-size:12px}
+ .warn{padding:10px 14px;font-size:12.5px;margin:10px 0}
+ .safety{padding:10px 14px 6px;margin:12px 0}
+ .role{padding:10px 14px;margin:8px 0}
+ .ptcta,.warn,.safety,.role,.fill{break-inside:avoid}
+}
+@media print{.fill .map td{height:32px}.fill .tpl,.tpl.fill{font-size:10.5px;line-height:1.4}}
+
+@media print{.phase,.eb,h2,h3{break-after:avoid;page-break-after:avoid}}
+.tlbar{position:relative;height:118px;margin:4px 6px 0}
+.tlbar .line{position:absolute;left:0;right:0;top:46px;height:6px;border-radius:3px;background:linear-gradient(90deg,#2768F4,#694BDF 60%,#E8622C 86%,#D64545)}
+.tlbar .m{position:absolute;top:0;transform:translateX(-50%);text-align:center;width:120px}
+.tlbar .m b{display:block;font-family:"Plus Jakarta Sans";font-size:26px;font-weight:800;color:var(--navy);line-height:1}
+.tlbar .m small{display:block;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin-top:2px}
+.tlbar .dot{position:absolute;top:40px;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--navy);transform:translateX(-50%)}
+.tlbar .dl{border-color:#D64545;width:24px;height:24px;top:37px}
+.tlbar .lab{position:absolute;top:70px;transform:translateX(-50%);font-size:11.5px;line-height:1.35;text-align:center;width:150px;color:var(--ink)}
+.tlbar .lab.dl2 b{color:#B23A2E}
+</style></head><body><div class="doc">
+
+<header class="cover full">
+ <div class="top"><svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" height="52" width="121" viewBox="0 0 1175.18 507.17">
+  <defs>
+<linearGradient id="wm" gradientUnits="userSpaceOnUse" x1="260" y1="330" x2="1175" y2="200"><stop offset="0" stop-color="#5BC0F8"/><stop offset=".35" stop-color="#2768F4"/><stop offset=".7" stop-color="#694BDF"/><stop offset="1" stop-color="#E8622C"/></linearGradient>
+<linearGradient id="big" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A63C9"/><stop offset="1" stop-color="#2768F4"/></linearGradient>
+<linearGradient id="pur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6A6FE8"/><stop offset="1" stop-color="#694BDF"/></linearGradient>
+</defs><g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <g>
+        <path d="M112.86,344.09l-.34.24c-.89.62-1.88.98-2.89,1.08-.2.02-.4.04-.6.04s-.38-.01-.57-.02c-.12-.01-.22-.02-.33-.05-.7-.1-1.37-.32-1.99-.66-.15-.07-.29-.16-.43-.26-.05-.02-.1-.06-.13-.09-.17-.11-.32-.23-.46-.35-.06-.05-.11-.09-.16-.13-.16-.15-.31-.29-.45-.45-.17-.18-.33-.39-.48-.6-.32-.46-.57-.95-.74-1.45-.09-.22-.15-.46-.21-.68l-22.17-83.19-29.64-111.25c4.13-.53,8.1-1.6,11.81-3.15l29.55,110.91,20.07,75.33,2.25,8.43c.64,2.41-.24,4.86-2.06,6.33Z" fill="#3A4A7A"/>
+        <path d="M109.02,345.44c-1.93,0-3.82-.91-5.01-2.61-1.93-2.76-1.26-6.57,1.51-8.5L511.72,50.53c2.76-1.93,6.57-1.26,8.5,1.51s1.26,6.57-1.51,8.5L112.52,344.34c-1.07.74-2.28,1.1-3.49,1.1Z" fill="#3A4A7A"/>
+        <path d="M520.98,57.57c-.09.22-.17.44-.28.66l-.07.15-24.31,49.38-66.56,135.21-11.92,24.23c-1.84-1.86-3.99-3.33-6.45-4.42-1.38-.61-2.83-1.05-4.34-1.33l11.53-23.43,66.78-135.65,13.89-28.23,10.49-21.3c.46-.94,1.14-1.71,1.93-2.27.43-.32.9-.56,1.39-.74.11-.05.23-.09.35-.12.11-.04.22-.07.34-.1,1.36-.33,2.82-.21,4.17.45.04.02.09.04.12.06.16.09.31.17.45.26.81.51,1.47,1.2,1.93,1.98.15.24.28.49.39.75.06.13.11.27.16.4.05.12.09.26.12.38.11.39.18.79.22,1.2.05.82-.05,1.67-.34,2.49Z" fill="#3A4A7A"/>
+        <path d="M519.82,409.08l-.07.09c-.27.31-.57.56-.88.79-.11.09-.23.16-.34.23-.2.13-.39.24-.6.34-.16.09-.33.16-.5.22-.1.05-.21.09-.31.11-.09.02-.16.05-.24.07-.17.05-.33.09-.5.12-.17.04-.35.06-.53.07-.21.02-.42.04-.62.04s-.42-.01-.62-.04c-.24-.02-.49-.06-.73-.12-.24-.05-.49-.12-.72-.21-.21-.07-.4-.16-.6-.26-.06-.02-.11-.05-.16-.09-.21-.1-.4-.22-.6-.35-.13-.09-.27-.18-.39-.29-.1-.07-.2-.15-.28-.23-.17-.15-.32-.31-.46-.46l-13.44-14.62-66.18-72.06-18.16-19.77c1.91-1.01,3.6-2.3,5.11-3.84,1.38-1.43,2.54-3.08,3.44-4.93l19.05,20.75,65.71,71.58,8.99,9.78,4.53,4.93c2.14,2.32,2.13,5.84.1,8.15Z" fill="#3A4A7A"/>
+        <path d="M609.64,309.34l-11.4,13.26-65.08,71.77-13.34,14.71-.07.09c-.27.31-.57.56-.88.79-.11.09-.23.16-.34.23-.2.13-.39.24-.6.34-.16.09-.33.16-.5.22-.1.05-.21.09-.31.11-.09.02-.16.05-.24.07-.17.05-.33.09-.5.12-.17.04-.34.06-.53.07-.21.02-.42.04-.62.04s-.42-.01-.62-.04c-.12-.01-.24-.02-.37-.05-.12-.02-.24-.05-.37-.07-.24-.05-.49-.12-.72-.21-.21-.07-.4-.16-.6-.26-.26-.12-.51-.27-.76-.44-.13-.09-.27-.18-.39-.29-.1-.07-.2-.15-.28-.23-.17-.15-.32-.31-.46-.46-2.05-2.31-2.08-5.83.04-8.16l4.49-4.96,8.93-9.84,64.65-71.28,12.3-14.24c.89,1.81,2.03,3.41,3.38,4.8,1.53,1.58,3.26,2.89,5.19,3.91Z" fill="#3A4A7A"/>
+        <path d="M727.72,417.78l10.99,15.68c-3.93,1.42-7.38,3.86-9.99,7.02l-10.99-15.68-69.65-99.33-15.17-21.64c.37-.13.73-.28,1.09-.44,2.53-1.11,4.73-2.64,6.6-4.57.73-.76,1.4-1.56,2-2.44l15.85,22.61,69.27,98.79Z" fill="#3A4A7A"/>
+        <path d="M1059.64,128.49c1.92,3.91,5.18,6.77,8.95,8.3l-110.95,120.64-24.13,26.24-25.53,5.33-8.27,31.43-118.71,129.07c-2.23-3.62-5.36-6.44-8.96-8.29l118.37-128.71,12.88-29.9,38.14-10.35,8.13-24.06,110.09-119.7Z" fill="#3A4A7A"/>
+      </g>
+      <g>
+        <circle cx="515.22" cy="55.54" r="55.54" fill="url(#pur)"/>
+        <circle cx="109.02" cy="330.39" r="78.11" fill="url(#big)"/>
+        <path d="M45.55,55.54C20.43,55.54,0,75.96,0,101.07s20.43,45.53,45.55,45.53c1.93,0,3.84-.12,5.7-.35,4.13-.53,8.1-1.6,11.81-3.15,16.44-6.88,28.02-23.12,28.02-42.03,0-25.11-20.43-45.53-45.53-45.53ZM55.84,115.99c-2.92,2.04-6.47,3.22-10.3,3.22-.51,0-1.01-.02-1.51-.07-9.3-.76-16.62-8.57-16.62-18.06,0-10,8.13-18.14,18.14-18.14s18.13,8.13,18.13,18.14c0,6.18-3.1,11.64-7.83,14.91Z" fill="#2768F4"/>
+        <circle cx="1078.62" cy="111.07" r="31.45" fill="#E8622C"/>
+        <circle cx="515.22" cy="405.06" r="20.88" fill="#2768F4"/>
+        <path d="M799.42,454.66c-1.05-4.01-2.69-7.78-4.81-11.22-7.37-11.98-20.62-19.99-35.69-19.99-6.74,0-13.12,1.6-18.76,4.45-3.66,1.84-7.04,4.23-9.99,7.02-8.06,7.63-13.11,18.43-13.11,30.39,0,23.08,18.79,41.87,41.86,41.87s41.87-18.79,41.87-41.87c0-3.68-.48-7.24-1.37-10.64ZM758.91,488.38c-12.71,0-23.07-10.36-23.07-23.08,0-5.58,1.99-10.71,5.31-14.71,2.61-3.16,6.06-5.61,9.99-7.02,2.43-.87,5.04-1.34,7.77-1.34,7.3,0,13.84,3.41,18.06,8.73,2.53,3.16,4.24,7.01,4.8,11.22.15,1.01.22,2.05.22,3.11,0,12.73-10.36,23.08-23.09,23.08Z" fill="#E8622C"/>
+      </g>
+      <g>
+        <path d="M258.93,327.7v-108.23c0-4.83,1.41-8.22,4.24-10.17s6.54-2.92,11.14-2.92c3.42,0,6.46.41,9.11,1.24,2.65.83,4.33,1.36,5.04,1.59v90.9h51.03c2.78,0,5.03,2.25,5.03,5.03v22.56h-85.6Z" fill="url(#wm)"/>
+        <path d="M348.06,282.6c0-6.84,1.3-13.14,3.89-18.92,2.59-5.78,6.16-10.79,10.7-15.03,4.54-4.24,9.82-7.57,15.83-9.99,6.01-2.42,12.5-3.63,19.45-3.63s13.29,1.21,19.37,3.63c6.07,2.42,11.38,5.75,15.92,9.99,4.54,4.24,8.1,9.26,10.7,15.03,2.59,5.78,3.89,12.09,3.89,18.92s-1.3,13.15-3.89,18.92c-2.6,5.78-6.16,10.79-10.7,15.03-4.54,4.24-9.85,7.58-15.92,9.99-6.07,2.42-12.53,3.63-19.37,3.63s-13.44-1.21-19.45-3.63c-6.01-2.41-11.29-5.75-15.83-9.99-4.54-4.24-8.11-9.25-10.7-15.03-2.59-5.78-3.89-12.08-3.89-18.92ZM397.94,304.71c2.95,0,5.69-.56,8.22-1.68,2.53-1.12,4.75-2.65,6.63-4.6,1.88-1.95,3.33-4.27,4.33-6.99,1-2.71,1.5-5.66,1.5-8.84s-.5-6.13-1.5-8.84c-1-2.71-2.45-5.04-4.33-6.99-1.89-1.95-4.1-3.48-6.63-4.6-2.54-1.12-5.28-1.68-8.22-1.68s-5.84.56-8.31,1.68c-2.48,1.12-4.66,2.65-6.54,4.6-1.89,1.95-3.33,4.27-4.33,6.99-1,2.71-1.5,5.66-1.5,8.84s.5,6.13,1.5,8.84c1,2.71,2.45,5.04,4.33,6.99,1.88,1.95,4.07,3.48,6.54,4.6,2.48,1.12,5.24,1.68,8.31,1.68Z" fill="url(#wm)"/>
+        <path d="M461.6,209.92c0-4.6,1.35-7.84,4.07-9.73,2.71-1.88,6.31-2.83,10.79-2.83,3.18,0,6.04.38,8.58,1.15,2.53.77,4.16,1.27,4.86,1.5v44.74c2.12-2.12,5.33-4.27,9.64-6.46,4.3-2.18,9.75-3.27,16.36-3.27,6.01,0,11.67,1.15,16.98,3.45,5.31,2.3,9.93,5.51,13.88,9.64,3.95,4.13,7.07,9.11,9.37,14.94,2.3,5.84,3.45,12.35,3.45,19.54s-1.24,13.56-3.71,19.45c-2.48,5.9-5.9,10.91-10.26,15.03-4.36,4.13-9.52,7.34-15.47,9.64-5.95,2.3-12.41,3.45-19.37,3.45-8.49,0-16.21-1.53-23.17-4.6-6.96-3.06-12.68-7.54-17.15-13.44-2.83-3.77-5.01-8.43-6.54-13.97-1.53-5.54-2.3-12.08-2.3-19.63v-68.62ZM510.06,304c5.89,0,10.76-1.95,14.59-5.84,3.83-3.89,5.75-9.02,5.75-15.39s-1.92-11.58-5.75-15.65c-3.83-4.07-8.7-6.1-14.59-6.1-2.95,0-5.66.56-8.14,1.68-2.48,1.12-4.63,2.65-6.45,4.6-1.83,1.95-3.24,4.24-4.24,6.9-1,2.65-1.5,5.51-1.5,8.58,0,6.6,1.92,11.79,5.75,15.56,3.83,3.77,8.69,5.66,14.59,5.66Z" fill="url(#wm)"/>
+        <path d="M571.95,282.6c0-6.84,1.3-13.14,3.89-18.92,2.59-5.78,6.16-10.79,10.7-15.03,4.54-4.24,9.82-7.57,15.83-9.99,6.01-2.42,12.5-3.63,19.45-3.63s13.29,1.21,19.37,3.63c6.07,2.42,11.38,5.75,15.92,9.99,4.54,4.24,8.1,9.26,10.7,15.03,2.59,5.78,3.89,12.09,3.89,18.92s-1.3,13.15-3.89,18.92c-2.6,5.78-6.16,10.79-10.7,15.03-4.54,4.24-9.85,7.58-15.92,9.99-6.07,2.42-12.53,3.63-19.37,3.63s-13.44-1.21-19.45-3.63c-6.01-2.41-11.29-5.75-15.83-9.99-4.54-4.24-8.11-9.25-10.7-15.03-2.59-5.78-3.89-12.08-3.89-18.92ZM621.83,304.71c2.95,0,5.69-.56,8.22-1.68,2.53-1.12,4.75-2.65,6.63-4.6,1.88-1.95,3.33-4.27,4.33-6.99,1-2.71,1.5-5.66,1.5-8.84s-.5-6.13-1.5-8.84c-1-2.71-2.45-5.04-4.33-6.99-1.89-1.95-4.1-3.48-6.63-4.6-2.54-1.12-5.28-1.68-8.22-1.68s-5.84.56-8.31,1.68c-2.48,1.12-4.66,2.65-6.54,4.6-1.89,1.95-3.33,4.27-4.33,6.99-1,2.71-1.5,5.66-1.5,8.84s.5,6.13,1.5,8.84c1,2.71,2.45,5.04,4.33,6.99,1.88,1.95,4.07,3.48,6.54,4.6,2.48,1.12,5.24,1.68,8.31,1.68Z" fill="url(#wm)"/>
+        <path d="M695.39,293.04c.71.59,2.3,1.5,4.77,2.74,2.48,1.24,5.6,2.48,9.37,3.71,3.77,1.24,8.14,2.36,13.09,3.36,4.95,1,10.32,1.5,16.09,1.5,4.71,0,8.49-.32,11.32-.97,2.83-.65,5.01-1.5,6.54-2.56,1.53-1.06,2.53-2.27,3.01-3.63.47-1.35.71-2.74.71-4.16,0-2.83-1.15-5.16-3.45-6.99-2.3-1.83-6.57-3.27-12.82-4.33l-18.04-3.18c-4.72-.82-9.43-2-14.15-3.54-4.72-1.53-8.93-3.65-12.65-6.37-3.71-2.71-6.75-6.19-9.11-10.43-2.36-4.24-3.54-9.49-3.54-15.74,0-5.42,1-10.52,3.01-15.3,2-4.77,5.07-8.93,9.2-12.47,4.13-3.54,9.34-6.34,15.65-8.4,6.31-2.06,13.71-3.09,22.19-3.09,6.13,0,11.5.33,16.09.97,4.6.65,8.55,1.45,11.85,2.39,3.3.95,5.98,1.89,8.05,2.83,2.06.95,3.57,1.71,4.51,2.3,2,1.18,3.92,2.8,5.75,4.86,1.83,2.06,2.74,4.51,2.74,7.34,0,2.01-.35,3.92-1.06,5.75-.71,1.83-1.56,3.51-2.56,5.04-1,1.53-2.09,2.86-3.27,3.98-1.18,1.12-2.18,1.98-3.01,2.56-1.18-1.18-2.95-2.5-5.31-3.98-2.36-1.47-5.19-2.8-8.49-3.98-3.3-1.18-7.07-2.18-11.32-3.01-4.24-.82-8.78-1.24-13.62-1.24s-8.25.38-10.96,1.15c-2.71.77-4.75,1.71-6.1,2.83-1.36,1.12-2.24,2.39-2.65,3.8-.41,1.41-.62,2.71-.62,3.89,0,1.06.15,2.06.44,3.01.29.95,1,1.86,2.12,2.74,1.12.88,2.71,1.71,4.77,2.48,2.06.77,4.86,1.5,8.4,2.21l18.75,3.71c6.6,1.3,12.41,2.92,17.42,4.86,5.01,1.95,9.22,4.33,12.65,7.16,3.42,2.83,5.98,6.25,7.69,10.26,1.71,4.01,2.56,8.78,2.56,14.32,0,12.38-4.63,22.05-13.88,29-9.26,6.96-22.31,10.43-39.17,10.43-7.67,0-14.71-.65-21.13-1.95-6.43-1.3-12.06-2.8-16.89-4.51-4.84-1.71-8.75-3.33-11.76-4.86-3.01-1.53-4.8-2.59-5.39-3.18l12.2-23.34Z" fill="url(#wm)"/>
+        <path d="M805.57,223.53c0-4.6,1.35-7.84,4.07-9.73,2.71-1.88,6.31-2.83,10.79-2.83,3.18,0,6.07.38,8.67,1.15,2.59.77,4.24,1.27,4.95,1.5v23.87h20.34c5.31,0,9.08,1.06,11.32,3.18,2.24,2.12,3.36,5.31,3.36,9.55,0,3.07-.47,5.92-1.42,8.58-.94,2.65-1.65,4.39-2.12,5.22h-31.48v27.77c0,2.71.41,4.86,1.24,6.46.82,1.59,1.86,2.86,3.1,3.8,1.24.95,2.65,1.56,4.24,1.86,1.59.3,3.21.44,4.86.44,3.3,0,6.31-.5,9.02-1.5,2.71-1,4.66-1.86,5.84-2.56l11.14,19.45c-1.06.95-2.59,2.01-4.6,3.18-2.01,1.18-4.42,2.3-7.25,3.36-2.83,1.06-6.01,1.97-9.55,2.74-3.54.77-7.25,1.15-11.14,1.15-11.08,0-19.75-2.92-26-8.75-6.25-5.84-9.37-13.65-9.37-23.43v-74.45Z" fill="url(#wm)"/>
+        <path d="M967.56,327.17c-.71.24-2.3.5-4.77.8-2.48.29-5.57.62-9.28.97-3.71.35-7.96.65-12.73.88-4.77.23-9.82.35-15.12.35-8.96,0-16.39-.8-22.28-2.39-5.9-1.59-10.61-3.74-14.15-6.46-3.54-2.71-6.01-5.86-7.43-9.46-1.41-3.59-2.12-7.4-2.12-11.41,0-10.85,3.48-18.6,10.43-23.26,6.96-4.66,17.98-6.99,33.07-6.99,3.77,0,6.92.06,9.46.18,2.53.12,4.63.3,6.28.53,0-4.13-1.68-7.37-5.04-9.73-3.36-2.36-8.93-3.54-16.71-3.54-3.66,0-6.87.21-9.64.62-2.77.41-5.13.91-7.07,1.5-1.95.59-3.51,1.18-4.69,1.77-1.18.59-2.01,1.06-2.48,1.41-.24-.23-.71-.71-1.42-1.41s-1.41-1.62-2.12-2.74c-.71-1.12-1.36-2.39-1.95-3.8-.59-1.41-.88-2.95-.88-4.6,0-10.26,10.49-15.39,31.48-15.39,6.84,0,13.26.62,19.28,1.86,6.01,1.24,11.23,3.36,15.65,6.37,4.42,3.01,7.9,6.99,10.43,11.94,2.53,4.95,3.8,11.14,3.8,18.57v53.41ZM939.09,290.21c-1.06-.23-2.62-.44-4.69-.62-2.06-.18-5.16-.27-9.28-.27-3.54,0-6.43.3-8.67.88-2.24.59-3.98,1.39-5.22,2.39-1.24,1-2.09,2.15-2.56,3.45-.47,1.3-.71,2.65-.71,4.07,0,1.06.18,2.18.53,3.36.35,1.18,1.12,2.24,2.3,3.18,1.18.95,2.95,1.74,5.31,2.39,2.36.65,5.48.97,9.37.97,3.06,0,5.89-.09,8.49-.27,2.59-.18,4.3-.38,5.13-.62v-18.92Z" fill="url(#wm)"/>
+        <path d="M1068.54,319.92c-1.3.83-3.01,1.83-5.13,3.01-2.12,1.18-4.69,2.3-7.69,3.36-3.01,1.06-6.46,1.97-10.35,2.74-3.89.77-8.2,1.15-12.91,1.15-6.37,0-12.53-1-18.48-3.01-5.95-2-11.17-4.98-15.65-8.93-4.48-3.95-8.08-8.9-10.79-14.86-2.71-5.95-4.07-12.88-4.07-20.78s1.33-14.29,3.98-20.25c2.65-5.95,6.25-10.93,10.79-14.94,4.54-4.01,9.84-7.07,15.92-9.2,6.07-2.12,12.53-3.18,19.37-3.18,6.25,0,12.11.8,17.6,2.39,5.48,1.59,9.58,3.74,12.29,6.46,1.3,1.3,2.33,2.68,3.1,4.16.77,1.48,1.15,3.21,1.15,5.22s-.35,3.83-1.06,5.48c-.71,1.65-1.59,3.13-2.65,4.42-1.06,1.3-2.15,2.45-3.27,3.45-1.12,1-2.09,1.74-2.92,2.21-2.12-2.12-5.07-4.1-8.84-5.92-3.77-1.83-8.25-2.74-13.44-2.74-3.07,0-5.98.47-8.75,1.41-2.77.95-5.19,2.36-7.25,4.24-2.06,1.89-3.71,4.24-4.95,7.07-1.24,2.83-1.86,6.07-1.86,9.73,0,3.89.62,7.22,1.86,9.99,1.24,2.77,2.89,5.04,4.95,6.81,2.06,1.77,4.51,3.07,7.34,3.89,2.83.83,5.84,1.24,9.02,1.24,2.71,0,5.22-.27,7.52-.8,2.3-.53,4.33-1.15,6.1-1.86s3.24-1.38,4.42-2.03c1.18-.65,1.95-1.15,2.3-1.5l12.38,21.58Z" fill="url(#wm)"/>
+        <path d="M1078.62,209.92c0-4.6,1.35-7.84,4.07-9.73,2.71-1.88,6.31-2.83,10.79-2.83,3.18,0,6.07.38,8.67,1.15,2.59.77,4.24,1.27,4.95,1.5v67.47c2.12-1.76,4.39-3.61,6.81-5.55,2.41-1.94,4.77-3.87,7.07-5.81,2.3-1.94,4.48-3.76,6.54-5.46,2.06-1.7,3.74-3.14,5.04-4.32,1.77-1.53,3.33-2.86,4.69-3.98,1.35-1.12,2.77-2.03,4.24-2.74,1.47-.71,3.03-1.24,4.69-1.59,1.65-.35,3.65-.53,6.01-.53s4.54.35,6.54,1.06c2,.71,3.77,1.56,5.31,2.56,1.53,1,2.83,2.06,3.89,3.18,1.06,1.12,1.83,2.09,2.3,2.92-2.24,2.35-5.04,5-8.4,7.94-3.36,2.94-6.84,5.85-10.43,8.73-3.6,2.88-7.07,5.65-10.43,8.29-3.36,2.65-6.1,4.85-8.22,6.61,7.31,6.62,14.71,14.2,22.2,22.77,7.49,8.56,14.24,17.27,20.25,26.13h-35.19c-2.36-3.19-4.95-6.44-7.78-9.75-2.83-3.31-5.72-6.5-8.67-9.57-2.95-3.07-5.84-6-8.67-8.78-2.83-2.78-5.42-5.35-7.78-7.71v35.81h-28.47v-117.78Z" fill="url(#wm)"/>
+      </g>
+    </g>
+  </g>
+</svg>
+<span class="pill">FREE PLAYBOOK</span></div>
+ <div class="lib">LoboStack Library · 02</div>
+ <h1>The Renewal Playbook: <span class="o">stop getting auto-renewed</span> by accident.</h1>
+ <p class="sub">How to find every contract (even the ones nobody can find), read the clauses that trap you, run the 180/90/30-day rhythm and walk into every renewal with options, leverage and a CFO who already said yes.</p>
+ <div class="vis">
+  <div class="cap">Inside: count every renewal back from the notice deadline (page 6)</div>
+  <div class="vcard" style="padding:22px 26px 14px">
+   <div class="tlbar"><div class="line"></div>
+    <div class="m" style="left:4%"><b>180</b><small>days out</small></div><div class="dot" style="left:4%"></div>
+    <div class="m" style="left:34%"><b>90</b><small>days out</small></div><div class="dot" style="left:34%"></div>
+    <div class="m" style="left:60%"><b>30</b><small>days out</small></div><div class="dot" style="left:60%"></div>
+    <div class="m" style="left:80%"><b style="color:#B23A2E">0</b><small>notice deadline</small></div><div class="dot dl" style="left:80%"></div>
+    <div class="m" style="left:96%"><b style="color:var(--sub);font-size:18px;padding-top:6px">End</b><small>term ends</small></div><div class="dot" style="left:96%;border-color:#9AA8BD"></div>
+    <div class="lab" style="left:9%">Confirm terms, pull bills, pick a path</div>
+    <div class="lab" style="left:34%">Renewal pricing in writing, re-bid</div>
+    <div class="lab" style="left:60%">Decide, send notice, get receipt</div>
+    <div class="lab dl2" style="left:83%"><b>Miss this and the vendor decides</b></div>
+   </div>
+  </div>
+  <div class="inside">
+   <div><b>The renewal calendar</b>Built from AP, portals and vendor records when the paper is missing.</div>
+   <div><b>The non-renewal letter</b>Fill the brackets, have counsel review it and send it the right way.</div>
+   <div><b>The CFO brief</b>One page, three options, total cost and the decision you need.</div>
+  </div>
+ </div>
+ <p class="byline">Written for IT leaders at companies of 50 to 1,000 people.</p>
+</header>
+
+<section>
+ <div class="eb">Start here</div>
+ <h2>Why renewals are where the money goes</h2>
+ <p class="lead">Most of your spend is already committed. It moves at one moment only: the renewal. Miss the notice window and the vendor decides your price, your term and your next three years.</p>
+ <p>Auto-renewal is not a scam. It is a default. Defaults favor whoever wrote the contract. The vendor's renewals team has a calendar. Your job is to have a better one, start earlier than they expect and make every renewal a decision instead of an accident.</p>
+ <div class="stats" style="grid-template-columns:repeat(2,1fr)">
+  <div class="stat"><b>87%</b><span>of buyers report increased renewal costs over the past 12 months</span></div>
+  <div class="stat"><b>84%</b><span>of buyers are open to switching vendors at renewal</span></div>
+ </div>
+ <p class="src">Source: Telarus 2026-27 Tech Trends Report, p.15. Survey of 503 U.S. IT decision-makers, April 2026.</p>
+ <p>Prices are rising at renewal and most buyers say they would switch. Your vendor knows both. A renewal you ran on purpose, with real options, is the best answer to the price increase and the best thing you can show your CFO.</p>
+ <div class="box"><b>The short version:</b> build one calendar of every contract from what finance pays, not from the paper you can find. Count every renewal back from the notice deadline, not the end date. Start 180 days before it. Send notice inside the contract's window, after counsel reviews it and, for circuits, after the carrier confirms in writing that service continues. Re-bid fairly, negotiate the terms as hard as the price and brief the CFO on one page.</div>
+ <h3>The whole playbook on one line each</h3>
+ <table class="where">
+  <tr><th>Step</th><th>What you do</th></tr>
+  <tr><td>1. Build the calendar</td><td>Every contract, service order and circuit with its end date and notice deadline, even if you have to rebuild it from invoices.</td></tr>
+  <tr><td>2. Read the clause</td><td>Know which renewal type you have, how notice must be sent and what resets the term.</td></tr>
+  <tr><td>3. Run the rhythm</td><td>180, 90 and 30 days before the notice deadline, not the end date.</td></tr>
+  <tr><td>4. Protect your options</td><td>Send a non-renewal notice when you are not sure, inside the notice window. You can usually renew later on better terms. For circuits, confirm service continues first.</td></tr>
+  <tr><td>5. Re-bid fairly</td><td>Tell the incumbent, give everyone the same requirements and the same dates.</td></tr>
+  <tr><td>6. Negotiate the terms, not just the price</td><td>Term, price holds, SLA credits, co-terming and the right to shrink.</td></tr>
+  <tr><td>7. Get it in writing and brief the CFO</td><td>Signed paper, a recap email and a one-page decision memo.</td></tr>
+ </table>
+ <div class="box"><b>Not legal advice.</b> This is an operating playbook. For any contract that is large, multi-year or unusual, have counsel read the renewal and termination sections before you send notice or sign.</div>
+</section>
+
+<section style="padding-top:18px">
+ <div class="phase"><span class="n">STEP 1</span><h2>Build the calendar from contracts you can't find</h2></div>
+ <p class="lead">You will not find every signed contract. That is normal. Build the calendar from the money first, then fill in the paper.</p>
+ <h3>Work from the bills backward</h3>
+ <ul class="check">
+  <li><b>Ask finance for a 12-month AP export by vendor.</b> Every vendor you paid is a vendor with terms. Add corporate card and expense reports for SaaS bought outside IT.</li>
+  <li><b>Sort by annual spend and tier it.</b> Tier 1: your top vendors by spend plus anything the business cannot run without. Tier 2: the middle. Tier 3: small tools. Set the lines yourself, such as "top 10 by spend is Tier 1."</li>
+  <li><b>Pull what the portals know.</b> Most carrier, UCaaS and SaaS portals show service inventory, start dates, term and sometimes the end date.</li>
+  <li><b>Search email and shared drives.</b> Search for "order form," "service order," "DocuSign," "amendment," "renewal" and each vendor's name. Signed PDFs often sit in a former employee's mailbox. Ask for access before the account is purged.</li>
+  <li><b>Ask the vendor in writing.</b> Use the email below. A vendor will enforce the terms in its own system, so you need to see what that system says.</li>
+  <li><b>Record the gap.</b> If nobody can produce a signed term, write "no signed term found" in the row and ask the vendor to confirm in writing whether the service is month-to-month.</li>
+ </ul>
+ <div class="box"><b>The trap that catches multi-site teams:</b> one master agreement often sits over many service orders. Each order has its own term. Circuits usually start their term at install, not at signature. Ask for the service start date for every circuit ID and order number, not just the master agreement date.</div>
+ <h3>Email: request for contract copies</h3>
+ <div class="tpl fill"><p><b>Subject:</b> Contract records request: [Company] account [number]</p>
+ <p>Hi [Rep name],</p>
+ <p>[Company] has a new IT lead and we are consolidating our agreements. By [date, 10 business days out], please send:</p>
+ <p>1. Copies of every signed agreement, order form, amendment and addendum on our accounts.<br>2. For each service, order or circuit ID: the service start date, term length and end date.<br>3. The renewal terms and notice period you have on file, with the section numbers.<br>4. The notice address and method for non-renewal.<br>5. Every account number under our company name, including former names or addresses.</p>
+ <p>A spreadsheet is fine for items 2 to 5. Thank you,<br>[Name, title, phone]</p></div>
+</section>
+
+<section style="padding-top:18px">
+ <div class="eb">Template</div>
+ <h2>The renewal calendar: what goes in each row</h2>
+ <p class="lead">One row per contract or service order. Keep it in a shared sheet, then put two dates from each row on a shared calendar.</p>
+ <table class="where">
+  <tr><th>Field</th><th>What to record and why</th></tr>
+  <tr><td>Vendor, service, order number, account and circuit IDs</td><td>So the notice letter can name exactly what is ending.</td></tr>
+  <tr><td>Service start date and term length</td><td>Start date per order, from the vendor's records if needed.</td></tr>
+  <tr><td>End date</td><td>Start date plus term. Confirm with the vendor in writing.</td></tr>
+  <tr><td>Renewal type</td><td>Renews for same term, renews for 12 months, goes month-to-month or ends. See Step 2.</td></tr>
+  <tr><td>Renewal price clause</td><td>"Same rates," "then-current rates" or a capped increase.</td></tr>
+  <tr><td>Notice period, method and address</td><td>For example "60 days, written, to Legal at the address in Section 14." Email to your rep is usually not valid notice. Note any earliest date for notice, too.</td></tr>
+  <tr><td>Notice deadline</td><td>End date minus notice period. This is the real deadline.</td></tr>
+  <tr><td>Internal deadline</td><td>Notice deadline minus 14 days. This is the date you act on.</td></tr>
+  <tr><td>Annual spend and tier</td><td>From AP, not the quote.</td></tr>
+  <tr><td>Owner and backup owner</td><td>A name, never "IT." Vacations and resignations are how deadlines get missed.</td></tr>
+  <tr><td>Decision and status</td><td>Renew, renegotiate or replace. Notice sent date and confirmation received date.</td></tr>
+ </table>
+ <h3>Calendar rules that keep it alive</h3>
+ <ul class="check">
+  <li><b>Put the internal deadline on a shared calendar,</b> not a personal one, with reminders at 180, 90 and 30 days before it.</li>
+  <li><b>Invite finance as a viewer.</b> Finance should never learn about a renewal from an invoice.</li>
+  <li><b>Review it monthly for 15 minutes.</b> Anything with an internal deadline inside 120 days gets a decision. For Tier 1 vendors with no decision yet, that can mean a protective notice, once you have confirmed service will not be cut off.</li>
+  <li><b>Update it the day you sign anything.</b> New seats, a new site or a co-term amendment can change the end date.</li>
+ </ul>
+ <div class="ptcta"><div><b>No time to build it?</b><span>Send us your contract list. We'll build this calendar for you.</span></div><a class="btn" href="https://neighborbee.github.io/lobostack-preview/round9.html#audit">Book a free Stack Review</a></div>
+</section>
+
+<section style="padding-top:18px">
+ <div class="phase"><span class="n">STEP 2</span><h2>Read the clause: auto-renewal and evergreen terms</h2></div>
+ <p class="lead">Four sentences in a contract decide whether you get a choice. Find the renewal, notice, pricing and termination sections first. Read the rest later.</p>
+ <table>
+  <tr><th style="width:24%">Clause type</th><th style="width:38%">What it usually sounds like</th><th>What it means for you</th></tr>
+  <tr><td><b>Auto-renews for the same term</b></td><td>"This Agreement shall automatically renew for successive terms equal to the Initial Term unless either party gives notice..."</td><td>Miss the window on a 36-month deal and you may be in for 36 more months. Highest risk.</td></tr>
+  <tr><td><b>Auto-renews for 12 months</b></td><td>"...shall renew for successive one-year periods..."</td><td>Less painful, but a full year at whatever price applies.</td></tr>
+  <tr><td><b>Evergreen, month-to-month</b></td><td>"...thereafter continue on a month-to-month basis until terminated..."</td><td>Flexible, but month-to-month rates are often higher. Check the rate clause.</td></tr>
+  <tr><td><b>Ends at term</b></td><td>"This Agreement expires at the end of the Term."</td><td>Rare. Confirm service does not just stop on that date.</td></tr>
+  <tr><td><b>Then-current rates</b></td><td>"Renewal terms shall be at Provider's then-current list price."</td><td>Your discount can disappear at renewal. Negotiate this before signing.</td></tr>
+  <tr><td><b>Terms by URL</b></td><td>"Subject to the terms at [vendor website]/legal, as updated."</td><td>The terms can change. Save a dated PDF of that page today.</td></tr>
+ </table>
+ <h3>Five traps to look for</h3>
+ <ul class="check">
+  <li><b>Add-ons that reset the term.</b> Adding seats or a site can start a new term for everything on the order. Ask before you sign any change order: "Does this change our end date?"</li>
+  <li><b>An earliest notice date.</b> Some contracts set a window, such as "no more than 90 and no less than 60 days" before the end of the term. A notice sent too early can be invalid. Calendar both dates.</li>
+  <li><b>Notice must be "received," not "sent."</b> Mail takes days. Send early and by a method that proves delivery.</li>
+  <li><b>Notice only by a set method.</b> Certified mail, courier or a named portal. An email to your rep may not count.</li>
+  <li><b>Early termination fees that cover the rest of the term.</b> Some circuits and minimum-spend deals charge most of the remaining contract value. Know the number before you decide.</li>
+  <li><b>Minimum commitments.</b> A promise to spend a set amount per month or year survives even if you cut seats. Read it before you plan to shrink.</li>
+ </ul>
+ <div class="box"><b>On state laws:</b> some states have auto-renewal laws, but most are aimed at consumer contracts. Do not count on them for a business agreement. Count on your calendar.</div>
+</section>
+
+<section style="padding-top:18px">
+ <div class="phase"><span class="n">STEP 3</span><h2>Notice windows and the 180/90/30-day rhythm</h2></div>
+ <p class="lead">The date that matters is the notice deadline, not the end date. Count your rhythm back from it.</p>
+ <div class="box"><b>Example: counting a notice deadline.</b> A contract ends June 30 and needs 60 days' written notice received before the end of the term. Sixty days before June 30 is May 1. Set the internal deadline 14 days earlier: April 17. Start the 180-day work in late October of the prior year. If the clause says "at least 60 days," send well before May 1 so nobody can argue about how to count. If it says "no more than 90 days," do not send before April 1.</div>
+ <div class="tl">
+  <div class="t"><b>180</b><small>days before notice deadline</small><ul><li>Confirm end date, renewal type and notice method in writing</li><li>Pull 12 months of bills and usage</li><li>Ask the business what changed: headcount, sites, projects</li><li>Pick a path: renew, renegotiate or re-bid</li><li>Tier 1: tell the CFO it is coming</li></ul></div>
+  <div class="t"><b>90</b><small>days before notice deadline</small><ul><li>Ask the incumbent for renewal pricing in writing</li><li>If re-bidding, send requirements to all bidders</li><li>Check the switch plan: install lead times, porting, overlap</li><li>Draft the CFO brief</li></ul></div>
+  <div class="t"><b>30</b><small>days before notice deadline</small><ul><li>No signed renewal yet? Send the non-renewal notice inside the window (circuits: with the month-to-month line)</li><li>Get written confirmation of receipt</li><li>Final terms review: price, term, renewal clause</li><li>CFO decision and signer lined up</li></ul></div>
+ </div>
+ <h3>When 180 days is not enough</h3>
+ <p>Start at 9 to 12 months for anything that needs new construction or a migration: new fiber, a carrier change across many sites, a phone system move with number porting or a contact center replacement. Starting late turns a choice into a forced renewal.</p>
+ <h3>After the decision</h3>
+ <ul class="check">
+  <li><b>Renewed?</b> Put the new end date and notice deadline on the calendar the same day.</li>
+  <li><b>Switching or cancelling?</b> Keep the old service until the new one is live and tested. Return equipment with tracking and check the next two invoices for stray charges.</li>
+ </ul>
+</section>
+
+<section class="pb">
+ <div class="phase"><span class="n">STEP 4</span><h2>The non-renewal notice letter</h2></div>
+ <p class="lead">A non-renewal notice protects your options. It does not cancel service today and it does not end the relationship. You can usually still renew, on terms you negotiated.</p>
+ <div class="warn"><b>Circuits and phone lines: read this first.</b> Some carriers treat a non-renewal notice as a disconnect order at term end. Your phone numbers can go with it. Before any service can lapse, confirm in writing that service continues after the term ends and port any numbers you want to keep. That is why the circuit line in item 2 below is the default for circuits.</div>
+ <p style="margin:10px 0 4px;font-size:13px"><b>Have counsel review before sending.</b> This letter is a starting point, not legal advice.</p>
+ <div class="tpl fill"><p>[Company letterhead]<br>[Date]<br>Sent by: [certified mail, return receipt requested / courier / email to the notice address in Section X / vendor portal]</p>
+ <p>[Vendor legal name, as written in the agreement]<br>Attn: [Notice contact named in the agreement, such as Legal Department]<br>[Notice address from the agreement]</p>
+ <p><b>Re: Notice of non-renewal, [agreement name] dated [date], account [number], service orders [numbers], circuit IDs [list]</b></p>
+ <p>To whom it may concern:</p>
+ <p>This letter is formal notice under Section [X] of the agreement that [Company legal name] will not renew the agreement and service orders listed above. The current term ends on [end date]. This notice is given at least [N] days before that date, as the agreement requires.</p>
+ <p>1. This notice covers every service, order and account under the agreement, including those listed above.<br>
+ 2. We do not consent to automatic renewal. Any renewal or extension must be agreed in a signed writing. [For circuits and phone lines, use this line by default: We ask that service continue month to month after term end while we evaluate options. Please confirm in writing that service will not be disconnected and our numbers will be kept.]<br>
+ 3. This notice does not end service today. Service should continue at current terms and rates through [end date].<br>
+ 4. We remain open to discussing a new agreement. Any renewal must be in a new document signed by both parties.<br>
+ 5. Please confirm receipt in writing within 10 business days to [name, email]. Include the end date you show for each service.</p>
+ <p>Sincerely,<br>[Name], [Title, an authorized signer]<br>[Company legal name]<br>cc: [Account rep], [Finance contact]</p></div>
+ <h3>Send it so it counts</h3>
+ <ul class="check">
+  <li><b>Use the method and address in the contract,</b> plus a copy to your rep. Use both if the contract allows more than one.</li>
+  <li><b>Use the vendor's exact legal name</b> and every account, order and circuit ID you know. Unlisted services are where disputes start.</li>
+  <li><b>Keep proof:</b> the signed PDF, the tracking receipt and the confirmation reply. No confirmation in 10 business days? Send it again and call.</li>
+  <li><b>Expect a call from a retention team.</b> Be polite and say: "We sent notice to keep our options open. We are reviewing the market and want your best renewal proposal by [date]."</li>
+ </ul>
+</section>
+
+<section class="pb">
+ <div class="phase"><span class="n">STEP 5</span><h2>Run a re-bid without blowing up the incumbent</h2></div>
+ <p class="lead">The incumbent is often your best option. A fair re-bid gets their best offer and keeps the relationship. A fake one gets you a worse price next time and a rep who stops picking up.</p>
+ <h3>The rules of a fair re-bid</h3>
+ <ul class="check">
+  <li><b>Tell the incumbent first, in writing.</b> No surprises. Frame it as policy: every renewal of this size gets a market check.</li>
+  <li><b>One requirements document for everyone.</b> Same scope, same dates, same questions. Two to four bidders is plenty.</li>
+  <li><b>Only invite vendors you would actually choose.</b> Quotes you would never accept waste everyone's time. Reps talk.</li>
+  <li><b>Never share a competitor's proposal or exact pricing.</b> You can say "you are not the lowest on total cost" or "your SLA terms are weaker." Sharing documents can break NDAs and trust.</li>
+  <li><b>Score on total cost and fit, not monthly price alone.</b> Include one-time costs, overlap months, migration risk and the people who will do the work.</li>
+  <li><b>Give everyone the same last chance.</b> One best-and-final round, same deadline for all. Then tell the losers why, briefly. You will see them again.</li>
+   </ul>
+ <h3>Email to the incumbent</h3>
+ <div class="tpl fill"><p><b>Subject:</b> [Service] renewal: how we are running it</p>
+ <p>Hi [Rep name],</p>
+ <p>Our agreement for [service] ends [end date]. As with every renewal of this size, we are reviewing the market and you are invited to propose. We value the work your team has done and would like you to compete for it.</p>
+ <p>Requirements go out [date]. Proposals are due [date]. We will decide by [date]. Every bidder gets the same requirements and dates. We sent a non-renewal notice on [date] to keep our options open. It is a process step, not a decision.</p>
+ <p>The best way to win: fix [the one or two real issues], hold or lower the price and give us flexibility on term and seat count.</p>
+ <p>Thanks,<br>[Name]</p></div>
+ <h3>What to put in the requirements document</h3>
+ <table class="where">
+  <tr><td>Current state</td><td>Sites, seats, circuits, usage and what works today.</td></tr>
+  <tr><td>Must-haves</td><td>Features, integrations, support hours and security or compliance needs.</td></tr>
+  <tr><td>Commercial asks</td><td>Term options, price hold, renewal cap, SLA credits, co-terming and the right to reduce seats. A fixed pricing template so totals compare: monthly, one-time, overlap and 36-month total.</td></tr>
+  <tr><td>Transition</td><td>Who does the cutover, porting, training and the first 30 days after go-live, with named roles.</td></tr>
+ </table>
+</section>
+
+<section class="pb">
+ <div class="phase"><span class="n">STEP 6</span><h2>Negotiation levers beyond price</h2></div>
+ <p class="lead">Price is one lever. The terms are where you protect the next three years. Ask for several and trade.</p>
+ <table>
+  <tr><th style="width:18%">Lever</th><th style="width:44%">What to ask for</th><th>Watch out for</th></tr>
+  <tr><td><b>Term</b></td><td>Price each option: 12, 24 and 36 months. Trade a longer term for a lower rate only with exit and flexibility rights attached.</td><td>A longer term with no right to shrink is a bet on your headcount.</td></tr>
+  <tr><td><b>Price holds</b></td><td>Fixed rates for the full term. A cap on renewal increases written as a number, not "market rate." Add-ons at the same unit price.</td><td>"Then-current list price" at renewal wipes out the discount.</td></tr>
+  <tr><td><b>Renewal pricing date</b></td><td>The vendor must send renewal pricing at least 30 days before your notice deadline.</td><td>Quotes that land after the window closes, on purpose.</td></tr>
+  <tr><td><b>SLA credits</b></td><td>Clear uptime and response targets, credits that are applied automatically and a right to exit without fees after repeated misses.</td><td>Credits you must claim in a short window, capped at a small share of the bill.</td></tr>
+  <tr><td><b>Co-terming</b></td><td>Every new seat, site or order ends on the master end date, at a prorated price.</td><td>Co-terming everything can stack one huge cutover. Stagger if switching would be risky.</td></tr>
+  <tr><td><b>Right to reduce</b></td><td>Cut seats or licenses by a set amount each year without penalty. True-down, not only true-up.</td><td>Minimum commitments that ignore layoffs or site closures.</td></tr>
+  <tr><td><b>Renewal clause</b></td><td>Remove auto-renewal, shorten the renewal to 12 months or convert to month-to-month at the same rates.</td><td>Month-to-month at a higher "non-term" rate.</td></tr>
+  <tr><td><b>Switching help</b></td><td>Migration credits, waived install fees or free overlap months from the new vendor.</td><td>Credits that expire before you finish moving.</td></tr>
+  <tr><td><b>Exit rights</b></td><td>Termination for chronic SLA failure, for a site closure or for a change in the business.</td><td>Exit fees equal to the rest of the term.</td></tr>
+ </table>
+ <h3>How to run the conversation</h3>
+ <ul class="check">
+  <li><b>Lead with what changed:</b> "Our needs changed this year. We need the terms to match."</li>
+  <li><b>Ask for a list, then trade.</b> Give a longer term only for something you value, such as a price hold plus the right to reduce.</li>
+  <li><b>Ask what they need.</b> Reps often care about timing. Signing early can be worth a concession.</li>
+  <li><b>Never bluff about switching.</b> If you say you will move, be ready to move.</li>
+ </ul>
+</section>
+
+<section class="pb">
+ <div class="phase"><span class="n">STEP 7</span><h2>Get it in writing, then brief the CFO</h2></div>
+ <p class="lead">What the rep said on the call is not in the contract. If it matters, it goes in the signed document.</p>
+ <h3>Before you sign, confirm in the paper</h3>
+ <ul class="check">
+  <li>Every price, discount and credit, with the dates they start and stop</li>
+  <li>The term start date, end date and renewal clause in plain words</li>
+  <li>The renewal price cap and the date renewal pricing must be sent</li>
+  <li>SLA targets, how credits are applied and your exit right for repeated misses</li>
+  <li>Co-terming for add-ons and the right to reduce seats</li>
+  <li>That this document replaces prior orders, or which ones stay active</li>
+  <li>No reference to terms at a URL that can change, or a dated copy attached</li>
+ </ul>
+ <div class="box"><b>Send a recap email after every negotiation call:</b> "To confirm today's call: [terms]. Please correct anything we have wrong by [date]. We will sign once these are in the order form." It becomes your paper trail.</div>
+ <h3>The one-page CFO brief</h3>
+ <p>CFOs approve what they can read in five minutes. Show three options, the total cost of each and the decision you need.</p>
+ <table>
+  <tr><th>Example (illustrative numbers): 150-seat phone system</th><th>Renew as-is</th><th>Renegotiate</th><th>Switch</th></tr>
+  <tr><td>Annual cost</td><td>$66,000</td><td>$58,000, held 36 months</td><td>$52,000</td></tr>
+  <tr><td>One-time costs</td><td>$0</td><td>$0</td><td>$15,000 setup + $10,000 overlap</td></tr>
+  <tr><td>36-month total</td><td>$198,000</td><td><b>$174,000</b></td><td>$181,000</td></tr>
+  <tr><td>Risk</td><td>Price can rise again at next renewal</td><td>Low. Same system, better terms</td><td>Migration, training, porting</td></tr>
+  <tr><td>Recommendation</td><td colspan="3">Renegotiate. Lowest 36-month total and lowest risk. Decision and signer needed by [internal deadline].</td></tr>
+ </table>
+ <p style="margin-top:10px">Notice what the example shows: the cheapest annual price was not the cheapest total. One-time and overlap costs change the answer. That is exactly what a CFO wants to see.</p>
+ <h3>What every brief should answer</h3>
+ <ul class="dot"><li>What we pay now and what the vendor wants at renewal</li><li>The options, total cost of each and the risk in one line</li><li>Your recommendation and the date the decision is needed</li><li>What happens if nobody decides: the auto-renewal term and price</li></ul>
+</section>
+
+<section class="pb">
+ <div class="eb">Three seats, three takes</div>
+ <h2>How each role should read this</h2>
+ <div class="card" style="margin-top:8px"><h3>If you're the CIO</h3><ul class="dot"><li>Treat renewals as a portfolio, not a stream of one-off fires. Review the next 12 months with the CFO every quarter.</li><li>Set policy: no Tier 1 contract renews without a written brief and no contract auto-renews without a named owner deciding it should.</li><li>Tie the calendar to the budget cycle. Own the Tier 1 negotiations and delegate the rest with clear rules.</li></ul></div>
+ <div class="card b" style="margin-top:8px"><h3>If you're the VP of IT</h3><ul class="dot"><li>Track every site, circuit and service order on its own row. One master agreement can hide a dozen end dates.</li><li>Co-term where it gives you leverage. Stagger where one big cutover across sites would be too risky.</li><li>Build lead times into the rhythm: new circuits, number porting and site access all take longer than vendors promise.</li><li>Name a contact at each site for installs and cutovers before the re-bid, not after.</li></ul></div>
+ <div class="card" style="margin-top:8px"><h3>If you're the Director of IT (and just took over)</h3><ul class="dot"><li>This week: get the AP export, build the sheet and sort by spend.</li><li>Next week: send the contract records email to your top 10 vendors.</li><li>For Tier 1 vendors with a deadline inside 120 days that you have not reviewed, send a protective non-renewal notice, but only after confirming in writing that service will not be cut off at term end.</li><li>Ask the CFO two questions now: who can sign and what amount needs their approval.</li></ul></div>
+ <div class="box"><b>The rule for all three:</b> the vendor's calendar should never be better than yours.</div>
+
+ <div class="cta">
+  <h2>Want this done for you?</h2>
+  <p>A free Stack Review gives you one page with every vendor, every renewal date and notice deadline, a bill check and your top 3 moves.</p>
+  <a class="btn" href="https://neighborbee.github.io/lobostack-preview/round9.html#audit">Book a free Stack Review</a>
+  <div class="credit"><svg id="fLayer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" height="30" width="70" viewBox="0 0 1175.18 507.17">
+  <defs>
+<linearGradient id="fwm" gradientUnits="userSpaceOnUse" x1="260" y1="330" x2="1175" y2="200"><stop offset="0" stop-color="#5BC0F8"/><stop offset=".35" stop-color="#2768F4"/><stop offset=".7" stop-color="#694BDF"/><stop offset="1" stop-color="#E8622C"/></linearGradient>
+<linearGradient id="fbig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A63C9"/><stop offset="1" stop-color="#2768F4"/></linearGradient>
+<linearGradient id="fpur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6A6FE8"/><stop offset="1" stop-color="#694BDF"/></linearGradient>
+</defs><g id="fLayer_1-2" data-name="Layer 1">
+    <g>
+      <g>
+        <path d="M112.86,344.09l-.34.24c-.89.62-1.88.98-2.89,1.08-.2.02-.4.04-.6.04s-.38-.01-.57-.02c-.12-.01-.22-.02-.33-.05-.7-.1-1.37-.32-1.99-.66-.15-.07-.29-.16-.43-.26-.05-.02-.1-.06-.13-.09-.17-.11-.32-.23-.46-.35-.06-.05-.11-.09-.16-.13-.16-.15-.31-.29-.45-.45-.17-.18-.33-.39-.48-.6-.32-.46-.57-.95-.74-1.45-.09-.22-.15-.46-.21-.68l-22.17-83.19-29.64-111.25c4.13-.53,8.1-1.6,11.81-3.15l29.55,110.91,20.07,75.33,2.25,8.43c.64,2.41-.24,4.86-2.06,6.33Z" fill="#3A4A7A"/>
+        <path d="M109.02,345.44c-1.93,0-3.82-.91-5.01-2.61-1.93-2.76-1.26-6.57,1.51-8.5L511.72,50.53c2.76-1.93,6.57-1.26,8.5,1.51s1.26,6.57-1.51,8.5L112.52,344.34c-1.07.74-2.28,1.1-3.49,1.1Z" fill="#3A4A7A"/>
+        <path d="M520.98,57.57c-.09.22-.17.44-.28.66l-.07.15-24.31,49.38-66.56,135.21-11.92,24.23c-1.84-1.86-3.99-3.33-6.45-4.42-1.38-.61-2.83-1.05-4.34-1.33l11.53-23.43,66.78-135.65,13.89-28.23,10.49-21.3c.46-.94,1.14-1.71,1.93-2.27.43-.32.9-.56,1.39-.74.11-.05.23-.09.35-.12.11-.04.22-.07.34-.1,1.36-.33,2.82-.21,4.17.45.04.02.09.04.12.06.16.09.31.17.45.26.81.51,1.47,1.2,1.93,1.98.15.24.28.49.39.75.06.13.11.27.16.4.05.12.09.26.12.38.11.39.18.79.22,1.2.05.82-.05,1.67-.34,2.49Z" fill="#3A4A7A"/>
+        <path d="M519.82,409.08l-.07.09c-.27.31-.57.56-.88.79-.11.09-.23.16-.34.23-.2.13-.39.24-.6.34-.16.09-.33.16-.5.22-.1.05-.21.09-.31.11-.09.02-.16.05-.24.07-.17.05-.33.09-.5.12-.17.04-.35.06-.53.07-.21.02-.42.04-.62.04s-.42-.01-.62-.04c-.24-.02-.49-.06-.73-.12-.24-.05-.49-.12-.72-.21-.21-.07-.4-.16-.6-.26-.06-.02-.11-.05-.16-.09-.21-.1-.4-.22-.6-.35-.13-.09-.27-.18-.39-.29-.1-.07-.2-.15-.28-.23-.17-.15-.32-.31-.46-.46l-13.44-14.62-66.18-72.06-18.16-19.77c1.91-1.01,3.6-2.3,5.11-3.84,1.38-1.43,2.54-3.08,3.44-4.93l19.05,20.75,65.71,71.58,8.99,9.78,4.53,4.93c2.14,2.32,2.13,5.84.1,8.15Z" fill="#3A4A7A"/>
+        <path d="M609.64,309.34l-11.4,13.26-65.08,71.77-13.34,14.71-.07.09c-.27.31-.57.56-.88.79-.11.09-.23.16-.34.23-.2.13-.39.24-.6.34-.16.09-.33.16-.5.22-.1.05-.21.09-.31.11-.09.02-.16.05-.24.07-.17.05-.33.09-.5.12-.17.04-.34.06-.53.07-.21.02-.42.04-.62.04s-.42-.01-.62-.04c-.12-.01-.24-.02-.37-.05-.12-.02-.24-.05-.37-.07-.24-.05-.49-.12-.72-.21-.21-.07-.4-.16-.6-.26-.26-.12-.51-.27-.76-.44-.13-.09-.27-.18-.39-.29-.1-.07-.2-.15-.28-.23-.17-.15-.32-.31-.46-.46-2.05-2.31-2.08-5.83.04-8.16l4.49-4.96,8.93-9.84,64.65-71.28,12.3-14.24c.89,1.81,2.03,3.41,3.38,4.8,1.53,1.58,3.26,2.89,5.19,3.91Z" fill="#3A4A7A"/>
+        <path d="M727.72,417.78l10.99,15.68c-3.93,1.42-7.38,3.86-9.99,7.02l-10.99-15.68-69.65-99.33-15.17-21.64c.37-.13.73-.28,1.09-.44,2.53-1.11,4.73-2.64,6.6-4.57.73-.76,1.4-1.56,2-2.44l15.85,22.61,69.27,98.79Z" fill="#3A4A7A"/>
+        <path d="M1059.64,128.49c1.92,3.91,5.18,6.77,8.95,8.3l-110.95,120.64-24.13,26.24-25.53,5.33-8.27,31.43-118.71,129.07c-2.23-3.62-5.36-6.44-8.96-8.29l118.37-128.71,12.88-29.9,38.14-10.35,8.13-24.06,110.09-119.7Z" fill="#3A4A7A"/>
+      </g>
+      <g>
+        <circle cx="515.22" cy="55.54" r="55.54" fill="url(#fpur)"/>
+        <circle cx="109.02" cy="330.39" r="78.11" fill="url(#fbig)"/>
+        <path d="M45.55,55.54C20.43,55.54,0,75.96,0,101.07s20.43,45.53,45.55,45.53c1.93,0,3.84-.12,5.7-.35,4.13-.53,8.1-1.6,11.81-3.15,16.44-6.88,28.02-23.12,28.02-42.03,0-25.11-20.43-45.53-45.53-45.53ZM55.84,115.99c-2.92,2.04-6.47,3.22-10.3,3.22-.51,0-1.01-.02-1.51-.07-9.3-.76-16.62-8.57-16.62-18.06,0-10,8.13-18.14,18.14-18.14s18.13,8.13,18.13,18.14c0,6.18-3.1,11.64-7.83,14.91Z" fill="#2768F4"/>
+        <circle cx="1078.62" cy="111.07" r="31.45" fill="#E8622C"/>
+        <circle cx="515.22" cy="405.06" r="20.88" fill="#2768F4"/>
+        <path d="M799.42,454.66c-1.05-4.01-2.69-7.78-4.81-11.22-7.37-11.98-20.62-19.99-35.69-19.99-6.74,0-13.12,1.6-18.76,4.45-3.66,1.84-7.04,4.23-9.99,7.02-8.06,7.63-13.11,18.43-13.11,30.39,0,23.08,18.79,41.87,41.86,41.87s41.87-18.79,41.87-41.87c0-3.68-.48-7.24-1.37-10.64ZM758.91,488.38c-12.71,0-23.07-10.36-23.07-23.08,0-5.58,1.99-10.71,5.31-14.71,2.61-3.16,6.06-5.61,9.99-7.02,2.43-.87,5.04-1.34,7.77-1.34,7.3,0,13.84,3.41,18.06,8.73,2.53,3.16,4.24,7.01,4.8,11.22.15,1.01.22,2.05.22,3.11,0,12.73-10.36,23.08-23.09,23.08Z" fill="#E8622C"/>
+      </g>
+      <g>
+        <path d="M258.93,327.7v-108.23c0-4.83,1.41-8.22,4.24-10.17s6.54-2.92,11.14-2.92c3.42,0,6.46.41,9.11,1.24,2.65.83,4.33,1.36,5.04,1.59v90.9h51.03c2.78,0,5.03,2.25,5.03,5.03v22.56h-85.6Z" fill="url(#fwm)"/>
+        <path d="M348.06,282.6c0-6.84,1.3-13.14,3.89-18.92,2.59-5.78,6.16-10.79,10.7-15.03,4.54-4.24,9.82-7.57,15.83-9.99,6.01-2.42,12.5-3.63,19.45-3.63s13.29,1.21,19.37,3.63c6.07,2.42,11.38,5.75,15.92,9.99,4.54,4.24,8.1,9.26,10.7,15.03,2.59,5.78,3.89,12.09,3.89,18.92s-1.3,13.15-3.89,18.92c-2.6,5.78-6.16,10.79-10.7,15.03-4.54,4.24-9.85,7.58-15.92,9.99-6.07,2.42-12.53,3.63-19.37,3.63s-13.44-1.21-19.45-3.63c-6.01-2.41-11.29-5.75-15.83-9.99-4.54-4.24-8.11-9.25-10.7-15.03-2.59-5.78-3.89-12.08-3.89-18.92ZM397.94,304.71c2.95,0,5.69-.56,8.22-1.68,2.53-1.12,4.75-2.65,6.63-4.6,1.88-1.95,3.33-4.27,4.33-6.99,1-2.71,1.5-5.66,1.5-8.84s-.5-6.13-1.5-8.84c-1-2.71-2.45-5.04-4.33-6.99-1.89-1.95-4.1-3.48-6.63-4.6-2.54-1.12-5.28-1.68-8.22-1.68s-5.84.56-8.31,1.68c-2.48,1.12-4.66,2.65-6.54,4.6-1.89,1.95-3.33,4.27-4.33,6.99-1,2.71-1.5,5.66-1.5,8.84s.5,6.13,1.5,8.84c1,2.71,2.45,5.04,4.33,6.99,1.88,1.95,4.07,3.48,6.54,4.6,2.48,1.12,5.24,1.68,8.31,1.68Z" fill="url(#fwm)"/>
+        <path d="M461.6,209.92c0-4.6,1.35-7.84,4.07-9.73,2.71-1.88,6.31-2.83,10.79-2.83,3.18,0,6.04.38,8.58,1.15,2.53.77,4.16,1.27,4.86,1.5v44.74c2.12-2.12,5.33-4.27,9.64-6.46,4.3-2.18,9.75-3.27,16.36-3.27,6.01,0,11.67,1.15,16.98,3.45,5.31,2.3,9.93,5.51,13.88,9.64,3.95,4.13,7.07,9.11,9.37,14.94,2.3,5.84,3.45,12.35,3.45,19.54s-1.24,13.56-3.71,19.45c-2.48,5.9-5.9,10.91-10.26,15.03-4.36,4.13-9.52,7.34-15.47,9.64-5.95,2.3-12.41,3.45-19.37,3.45-8.49,0-16.21-1.53-23.17-4.6-6.96-3.06-12.68-7.54-17.15-13.44-2.83-3.77-5.01-8.43-6.54-13.97-1.53-5.54-2.3-12.08-2.3-19.63v-68.62ZM510.06,304c5.89,0,10.76-1.95,14.59-5.84,3.83-3.89,5.75-9.02,5.75-15.39s-1.92-11.58-5.75-15.65c-3.83-4.07-8.7-6.1-14.59-6.1-2.95,0-5.66.56-8.14,1.68-2.48,1.12-4.63,2.65-6.45,4.6-1.83,1.95-3.24,4.24-4.24,6.9-1,2.65-1.5,5.51-1.5,8.58,0,6.6,1.92,11.79,5.75,15.56,3.83,3.77,8.69,5.66,14.59,5.66Z" fill="url(#fwm)"/>
+        <path d="M571.95,282.6c0-6.84,1.3-13.14,3.89-18.92,2.59-5.78,6.16-10.79,10.7-15.03,4.54-4.24,9.82-7.57,15.83-9.99,6.01-2.42,12.5-3.63,19.45-3.63s13.29,1.21,19.37,3.63c6.07,2.42,11.38,5.75,15.92,9.99,4.54,4.24,8.1,9.26,10.7,15.03,2.59,5.78,3.89,12.09,3.89,18.92s-1.3,13.15-3.89,18.92c-2.6,5.78-6.16,10.79-10.7,15.03-4.54,4.24-9.85,7.58-15.92,9.99-6.07,2.42-12.53,3.63-19.37,3.63s-13.44-1.21-19.45-3.63c-6.01-2.41-11.29-5.75-15.83-9.99-4.54-4.24-8.11-9.25-10.7-15.03-2.59-5.78-3.89-12.08-3.89-18.92ZM621.83,304.71c2.95,0,5.69-.56,8.22-1.68,2.53-1.12,4.75-2.65,6.63-4.6,1.88-1.95,3.33-4.27,4.33-6.99,1-2.71,1.5-5.66,1.5-8.84s-.5-6.13-1.5-8.84c-1-2.71-2.45-5.04-4.33-6.99-1.89-1.95-4.1-3.48-6.63-4.6-2.54-1.12-5.28-1.68-8.22-1.68s-5.84.56-8.31,1.68c-2.48,1.12-4.66,2.65-6.54,4.6-1.89,1.95-3.33,4.27-4.33,6.99-1,2.71-1.5,5.66-1.5,8.84s.5,6.13,1.5,8.84c1,2.71,2.45,5.04,4.33,6.99,1.88,1.95,4.07,3.48,6.54,4.6,2.48,1.12,5.24,1.68,8.31,1.68Z" fill="url(#fwm)"/>
+        <path d="M695.39,293.04c.71.59,2.3,1.5,4.77,2.74,2.48,1.24,5.6,2.48,9.37,3.71,3.77,1.24,8.14,2.36,13.09,3.36,4.95,1,10.32,1.5,16.09,1.5,4.71,0,8.49-.32,11.32-.97,2.83-.65,5.01-1.5,6.54-2.56,1.53-1.06,2.53-2.27,3.01-3.63.47-1.35.71-2.74.71-4.16,0-2.83-1.15-5.16-3.45-6.99-2.3-1.83-6.57-3.27-12.82-4.33l-18.04-3.18c-4.72-.82-9.43-2-14.15-3.54-4.72-1.53-8.93-3.65-12.65-6.37-3.71-2.71-6.75-6.19-9.11-10.43-2.36-4.24-3.54-9.49-3.54-15.74,0-5.42,1-10.52,3.01-15.3,2-4.77,5.07-8.93,9.2-12.47,4.13-3.54,9.34-6.34,15.65-8.4,6.31-2.06,13.71-3.09,22.19-3.09,6.13,0,11.5.33,16.09.97,4.6.65,8.55,1.45,11.85,2.39,3.3.95,5.98,1.89,8.05,2.83,2.06.95,3.57,1.71,4.51,2.3,2,1.18,3.92,2.8,5.75,4.86,1.83,2.06,2.74,4.51,2.74,7.34,0,2.01-.35,3.92-1.06,5.75-.71,1.83-1.56,3.51-2.56,5.04-1,1.53-2.09,2.86-3.27,3.98-1.18,1.12-2.18,1.98-3.01,2.56-1.18-1.18-2.95-2.5-5.31-3.98-2.36-1.47-5.19-2.8-8.49-3.98-3.3-1.18-7.07-2.18-11.32-3.01-4.24-.82-8.78-1.24-13.62-1.24s-8.25.38-10.96,1.15c-2.71.77-4.75,1.71-6.1,2.83-1.36,1.12-2.24,2.39-2.65,3.8-.41,1.41-.62,2.71-.62,3.89,0,1.06.15,2.06.44,3.01.29.95,1,1.86,2.12,2.74,1.12.88,2.71,1.71,4.77,2.48,2.06.77,4.86,1.5,8.4,2.21l18.75,3.71c6.6,1.3,12.41,2.92,17.42,4.86,5.01,1.95,9.22,4.33,12.65,7.16,3.42,2.83,5.98,6.25,7.69,10.26,1.71,4.01,2.56,8.78,2.56,14.32,0,12.38-4.63,22.05-13.88,29-9.26,6.96-22.31,10.43-39.17,10.43-7.67,0-14.71-.65-21.13-1.95-6.43-1.3-12.06-2.8-16.89-4.51-4.84-1.71-8.75-3.33-11.76-4.86-3.01-1.53-4.8-2.59-5.39-3.18l12.2-23.34Z" fill="url(#fwm)"/>
+        <path d="M805.57,223.53c0-4.6,1.35-7.84,4.07-9.73,2.71-1.88,6.31-2.83,10.79-2.83,3.18,0,6.07.38,8.67,1.15,2.59.77,4.24,1.27,4.95,1.5v23.87h20.34c5.31,0,9.08,1.06,11.32,3.18,2.24,2.12,3.36,5.31,3.36,9.55,0,3.07-.47,5.92-1.42,8.58-.94,2.65-1.65,4.39-2.12,5.22h-31.48v27.77c0,2.71.41,4.86,1.24,6.46.82,1.59,1.86,2.86,3.1,3.8,1.24.95,2.65,1.56,4.24,1.86,1.59.3,3.21.44,4.86.44,3.3,0,6.31-.5,9.02-1.5,2.71-1,4.66-1.86,5.84-2.56l11.14,19.45c-1.06.95-2.59,2.01-4.6,3.18-2.01,1.18-4.42,2.3-7.25,3.36-2.83,1.06-6.01,1.97-9.55,2.74-3.54.77-7.25,1.15-11.14,1.15-11.08,0-19.75-2.92-26-8.75-6.25-5.84-9.37-13.65-9.37-23.43v-74.45Z" fill="url(#fwm)"/>
+        <path d="M967.56,327.17c-.71.24-2.3.5-4.77.8-2.48.29-5.57.62-9.28.97-3.71.35-7.96.65-12.73.88-4.77.23-9.82.35-15.12.35-8.96,0-16.39-.8-22.28-2.39-5.9-1.59-10.61-3.74-14.15-6.46-3.54-2.71-6.01-5.86-7.43-9.46-1.41-3.59-2.12-7.4-2.12-11.41,0-10.85,3.48-18.6,10.43-23.26,6.96-4.66,17.98-6.99,33.07-6.99,3.77,0,6.92.06,9.46.18,2.53.12,4.63.3,6.28.53,0-4.13-1.68-7.37-5.04-9.73-3.36-2.36-8.93-3.54-16.71-3.54-3.66,0-6.87.21-9.64.62-2.77.41-5.13.91-7.07,1.5-1.95.59-3.51,1.18-4.69,1.77-1.18.59-2.01,1.06-2.48,1.41-.24-.23-.71-.71-1.42-1.41s-1.41-1.62-2.12-2.74c-.71-1.12-1.36-2.39-1.95-3.8-.59-1.41-.88-2.95-.88-4.6,0-10.26,10.49-15.39,31.48-15.39,6.84,0,13.26.62,19.28,1.86,6.01,1.24,11.23,3.36,15.65,6.37,4.42,3.01,7.9,6.99,10.43,11.94,2.53,4.95,3.8,11.14,3.8,18.57v53.41ZM939.09,290.21c-1.06-.23-2.62-.44-4.69-.62-2.06-.18-5.16-.27-9.28-.27-3.54,0-6.43.3-8.67.88-2.24.59-3.98,1.39-5.22,2.39-1.24,1-2.09,2.15-2.56,3.45-.47,1.3-.71,2.65-.71,4.07,0,1.06.18,2.18.53,3.36.35,1.18,1.12,2.24,2.3,3.18,1.18.95,2.95,1.74,5.31,2.39,2.36.65,5.48.97,9.37.97,3.06,0,5.89-.09,8.49-.27,2.59-.18,4.3-.38,5.13-.62v-18.92Z" fill="url(#fwm)"/>
+        <path d="M1068.54,319.92c-1.3.83-3.01,1.83-5.13,3.01-2.12,1.18-4.69,2.3-7.69,3.36-3.01,1.06-6.46,1.97-10.35,2.74-3.89.77-8.2,1.15-12.91,1.15-6.37,0-12.53-1-18.48-3.01-5.95-2-11.17-4.98-15.65-8.93-4.48-3.95-8.08-8.9-10.79-14.86-2.71-5.95-4.07-12.88-4.07-20.78s1.33-14.29,3.98-20.25c2.65-5.95,6.25-10.93,10.79-14.94,4.54-4.01,9.84-7.07,15.92-9.2,6.07-2.12,12.53-3.18,19.37-3.18,6.25,0,12.11.8,17.6,2.39,5.48,1.59,9.58,3.74,12.29,6.46,1.3,1.3,2.33,2.68,3.1,4.16.77,1.48,1.15,3.21,1.15,5.22s-.35,3.83-1.06,5.48c-.71,1.65-1.59,3.13-2.65,4.42-1.06,1.3-2.15,2.45-3.27,3.45-1.12,1-2.09,1.74-2.92,2.21-2.12-2.12-5.07-4.1-8.84-5.92-3.77-1.83-8.25-2.74-13.44-2.74-3.07,0-5.98.47-8.75,1.41-2.77.95-5.19,2.36-7.25,4.24-2.06,1.89-3.71,4.24-4.95,7.07-1.24,2.83-1.86,6.07-1.86,9.73,0,3.89.62,7.22,1.86,9.99,1.24,2.77,2.89,5.04,4.95,6.81,2.06,1.77,4.51,3.07,7.34,3.89,2.83.83,5.84,1.24,9.02,1.24,2.71,0,5.22-.27,7.52-.8,2.3-.53,4.33-1.15,6.1-1.86s3.24-1.38,4.42-2.03c1.18-.65,1.95-1.15,2.3-1.5l12.38,21.58Z" fill="url(#fwm)"/>
+        <path d="M1078.62,209.92c0-4.6,1.35-7.84,4.07-9.73,2.71-1.88,6.31-2.83,10.79-2.83,3.18,0,6.07.38,8.67,1.15,2.59.77,4.24,1.27,4.95,1.5v67.47c2.12-1.76,4.39-3.61,6.81-5.55,2.41-1.94,4.77-3.87,7.07-5.81,2.3-1.94,4.48-3.76,6.54-5.46,2.06-1.7,3.74-3.14,5.04-4.32,1.77-1.53,3.33-2.86,4.69-3.98,1.35-1.12,2.77-2.03,4.24-2.74,1.47-.71,3.03-1.24,4.69-1.59,1.65-.35,3.65-.53,6.01-.53s4.54.35,6.54,1.06c2,.71,3.77,1.56,5.31,2.56,1.53,1,2.83,2.06,3.89,3.18,1.06,1.12,1.83,2.09,2.3,2.92-2.24,2.35-5.04,5-8.4,7.94-3.36,2.94-6.84,5.85-10.43,8.73-3.6,2.88-7.07,5.65-10.43,8.29-3.36,2.65-6.1,4.85-8.22,6.61,7.31,6.62,14.71,14.2,22.2,22.77,7.49,8.56,14.24,17.27,20.25,26.13h-35.19c-2.36-3.19-4.95-6.44-7.78-9.75-2.83-3.31-5.72-6.5-8.67-9.57-2.95-3.07-5.84-6-8.67-8.78-2.83-2.78-5.42-5.35-7.78-7.71v35.81h-28.47v-117.78Z" fill="url(#fwm)"/>
+      </g>
+    </g>
+  </g>
+</svg><span>LoboStack · Anthony Lobosco</span></div>
+
+ </div>
+</section>
+
+</div></body></html>

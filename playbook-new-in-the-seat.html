@@ -78,16 +78,57 @@ td{border:1px solid var(--line);padding:9px 10px;vertical-align:top}
  .lead{font-size:14.5px}
  ul.check li{padding:4px 0 4px 28px} ul.check li:before{top:6px;width:13px;height:13px}
  .box{margin:12px 0;padding:10px 14px;font-size:12.5px}
- table{font-size:12px} .map td{height:62px}
+ table{font-size:12px} .where tr,table tr{break-inside:avoid} .map td{height:62px}
  .q{padding:10px 0} .q p{font-size:12.6px}
  .stat,.q,.card,.t,tr,.box,li{break-inside:avoid}
  a{text-decoration:none}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @media(max-width:700px){section,.cover,.cta{padding:28px 22px}.cover h1{font-size:34px}.inside,.stats,.tl,.two{grid-template-columns:1fr 1fr}.map{font-size:11px}}
+.byline{font-size:12.5px;color:#AFC0D8;margin-top:14px;letter-spacing:.02em}
+.tpl{border:1px dashed #9AA8BD;border-radius:10px;padding:14px 18px;background:#FBFCFE;font-size:13.5px;margin:8px 0 12px;font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.55}
+.tpl p{margin-bottom:8px}.tpl p:last-child{margin-bottom:0}
+@media print{.tpl{break-inside:avoid}.cta .credit{margin-top:14px}.cta{padding:22px 30px;margin-top:14px}.tpl{font-size:11px;padding:10px 14px;line-height:1.45}.tpl p{margin-bottom:6px}.byline{font-size:11px}}
+/* LoboStack Library standard (Dec 22): full cover, fill-in templates, point-of-pain CTA, warning box */
+@page{size:Letter;margin:0.45in 0.5in 0.62in}
+@page:first{margin:0}
+.cover.full{display:flex;flex-direction:column;min-height:1060px;padding:44px 56px 46px}
+.cover .lib{font-family:"Plus Jakarta Sans";font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--org2);margin-top:44px}
+.cover.full h1{font-size:53px;margin:14px 0 16px;max-width:740px}
+.cover.full .sub{max-width:640px}
+.cover .vis{margin-top:auto;padding-top:30px}
+.cover .vis .cap{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#AFC0D8;margin-bottom:10px}
+.cover .byline{margin-top:26px;font-size:13px;color:#D5DDEA;letter-spacing:.02em;border-top:1px solid rgba(255,255,255,.16);padding-top:14px}
+.vcard{background:#fff;color:var(--ink);border-radius:14px;padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.fill{position:relative;border:2px dashed #9AA8BD !important;border-radius:12px;padding:18px 16px 14px;background:#FBFCFE;margin:14px 0}
+.fill:before{content:"Fill this in";position:absolute;top:-10px;left:16px;background:var(--org);color:#fff;border-radius:999px;padding:2px 10px;font:800 9.5px "Plus Jakarta Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.tpl.fill{font-family:"SF Mono",Menlo,Consolas,monospace}
+.ptcta{display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--navy);color:#fff;border-radius:12px;padding:16px 20px;margin:16px 0}
+.ptcta b{font-family:"Plus Jakarta Sans";font-size:16px;display:block;color:#fff} .ptcta span{color:#D5DDEA;font-size:13.5px;display:block;margin-top:2px}
+.ptcta .btn{white-space:nowrap;font-size:14px;padding:10px 16px}
+.warn{background:#FFF5F0;border:1px solid #F6B08F;border-left:5px solid #D64545;border-radius:8px;padding:14px 18px;margin:14px 0;font-size:14.5px}
+.warn b:first-child{font-family:"Plus Jakarta Sans";color:#B23A2E}
+.safety{border:2px solid #D64545;border-radius:12px;padding:14px 18px 10px;margin:16px 0;background:#FFFBF9}
+.safety h3{margin:0 0 6px;color:#B23A2E}
+.role{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;border-left:4px solid var(--org)}
+.role.b{border-left-color:var(--navy)} .role h3{margin-top:0}
+.listen{font-size:13px;margin-top:4px} .listen b{color:var(--navy)} .listen .rf{color:#B23A2E}
+@media print{
+ .cover.full{height:11in;width:8.5in;min-height:0;border-radius:0;padding:.6in .7in .55in;break-after:page;overflow:hidden;margin:0}
+ .cover.full h1{font-size:40pt;margin:.12in 0 .14in;line-height:1.1}
+ .cover.full .sub{font-size:14.5pt}
+ .cover .lib{margin-top:.5in;font-size:10pt}
+ .cover .byline{font-size:10.5pt}
+ .fill{padding:14px 12px 10px;margin:12px 0}
+ .ptcta{padding:12px 16px;margin:12px 0} .ptcta b{font-size:14px} .ptcta span{font-size:12px}
+ .warn{padding:10px 14px;font-size:12.5px;margin:10px 0}
+ .safety{padding:10px 14px 6px;margin:12px 0}
+ .role{padding:10px 14px;margin:8px 0}
+ .ptcta,.warn,.safety,.role,.fill{break-inside:avoid}
+}
+@media print{.fill .map td{height:32px}.fill .tpl,.tpl.fill{font-size:10.5px;line-height:1.4}}
 </style></head><body><div class="doc">
-
-<header class="cover">
+<header class="cover full">
  <div class="top"><svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" height="52" width="121" viewBox="0 0 1175.18 507.17">
   <defs>
 <linearGradient id="wm" gradientUnits="userSpaceOnUse" x1="260" y1="330" x2="1175" y2="200"><stop offset="0" stop-color="#5BC0F8"/><stop offset=".35" stop-color="#2768F4"/><stop offset=".7" stop-color="#694BDF"/><stop offset="1" stop-color="#E8622C"/></linearGradient>
@@ -126,13 +167,22 @@ td{border:1px solid var(--line);padding:9px 10px;vertical-align:top}
     </g>
   </g>
 </svg><span class="pill">FREE PLAYBOOK</span></div>
- <h1>New in the Seat: <span class="o">your first 90 days owning a tech stack you didn't build.</span></h1>
- <p class="sub">A practical plan for the IT leader who just inherited someone else's phones, circuits, contracts and renewals. Learn it, fix it, then own it.</p>
- <div class="inside">
-  <div><b>The 30/60/90-day plan</b>What to do each month, in order.</div>
-  <div><b>The one-page stack map</b>Every vendor, cost and deadline on one sheet.</div>
-  <div><b>5 vendor questions</b>Ask them of every vendor you inherit.</div>
+ <div class="lib">LoboStack Library · 01</div>
+ <h1>New in the Seat: <span class="o">your first 90 days</span> owning a tech stack you didn't build.</h1>
+ <p class="sub">A practical plan for the IT leader who just inherited someone else's phones, circuits, contracts and renewals. Learn it, fix it, then own it, without cancelling the line that runs the fire alarm.</p>
+ <div class="vis">
+  <div class="cap">Inside: the one-page stack map (page 8)</div>
+  <div class="vcard">
+   <table class="map" style="font-size:12.5px">
+    <tr><th>Category</th><th>Vendor</th><th>What</th><th>Monthly</th><th>Notice deadline</th><th>Owner</th><th>Status</th></tr>
+    <tr><td class="cat">Phones / UCaaS</td><td>Provider A</td><td>120 seats, 2 sites</td><td>$ ______</td><td>____ / ____</td><td>______</td><td class="rag"><span class="y">Y</span></td></tr>
+    <tr><td class="cat">Internet / Network</td><td>Carrier B</td><td>2 fiber circuits, HQ</td><td>$ ______</td><td>____ / ____</td><td>______</td><td class="rag"><span class="r">R</span></td></tr>
+    <tr><td class="cat">Mobility</td><td>Carrier C</td><td>64 lines</td><td>$ ______</td><td>____ / ____</td><td>______</td><td class="rag"><span class="g">G</span></td></tr>
+    <tr><td class="cat">Contact Center</td><td>unknown</td><td>found on AP export</td><td>$ ______</td><td>____ / ____</td><td>______</td><td class="rag"><span class="r">R</span></td></tr>
+   </table>
+  </div>
  </div>
+ <p class="byline">Written for IT leaders at companies of 50 to 1,000 people.</p>
 </header>
 
 <section>
@@ -140,40 +190,76 @@ td{border:1px solid var(--line);padding:9px 10px;vertical-align:top}
  <h2>Why the first 90 days matter</h2>
  <p class="lead">You did not pick these vendors. You did not sign these contracts. But from day one, every outage, surprise invoice and missed renewal is yours.</p>
  <p>The first 90 days are the one window where nobody expects you to know everything yet. You can ask basic questions, pull every contract and challenge old decisions without stepping on toes. Use it. After that, the stack you inherited quietly becomes the stack you chose.</p>
- <p>The money is real too. Renewals are where most of the cost sits. They rarely arrive on your schedule.</p>
- <div class="stats">
-  <div class="stat"><b>87%</b><span>saw renewal costs go up</span></div>
-  <div class="stat"><b>84%</b><span>are open to switching at renewal</span></div>
-  <div class="stat"><b>1 in 3</b><span>regret a big tech purchase</span></div>
-  <div class="stat"><b>48%</b><span>want rollout help, not just a lower price</span></div>
+ <p>The money is real too. Most of your spend is already committed. It moves at one moment only: the renewal. Renewals rarely arrive on your schedule. The vendor's renewals team already has them on its calendar.</p>
+ <div class="stats" style="grid-template-columns:repeat(2,1fr)">
+  <div class="stat"><b>87%</b><span>of buyers report increased renewal costs over the past 12 months</span></div>
+  <div class="stat"><b>84%</b><span>of buyers are open to switching vendors at renewal</span></div>
  </div>
- <p class="src">Source: Telarus 2026-27 Tech Trends Report, 503 U.S. IT decision-makers.</p>
- <div class="box"><b>The short version:</b> Days 1-30, learn the stack and put it on one page. Days 31-60, stop the bleeding and vet only what fits. Days 61-90, turn it into a roadmap your boss can sign off on.</div>
+ <p class="src">Source: Telarus 2026-27 Tech Trends Report, p.15. Survey of 503 U.S. IT decision-makers, April 2026.</p>
+ <div class="box"><b>The short version:</b> Days 1-30, learn the stack and put it on one page, starting from finance's payment records, not from the contracts you can find. Days 31-60, stop the bleeding and vet only what fits, but check every copper line and 911 address before you cancel anything. Days 61-90, turn it into a roadmap and a renewal calendar your boss can sign off on, with every date counted back from the notice deadline.</div>
+ <h3>The 90 days on one line each</h3>
+ <table class="where">
+  <tr><th>When</th><th>What you do</th><th>What you have at the end</th></tr>
+  <tr><td>Week 1</td><td>Get admin access, the goals and finance's 12-month payment export.</td><td>A raw vendor list and who to call.</td></tr>
+  <tr><td>Days 1-30: learn and map</td><td>Meet the people, ask every vendor for its records, find the contracts.</td><td>A first-draft stack map, even if half of it says "unknown."</td></tr>
+  <tr><td>Days 31-60: fix and vet</td><td>Catch auto-renewals, check bills against contracts, cancel safely, shortlist only what fits.</td><td>A few safe, visible wins and no renewal you did not choose.</td></tr>
+  <tr><td>Days 61-90: own the roadmap</td><td>Rank the moves, build the renewal calendar, brief your boss.</td><td>A one-page plan with three ranked moves and a calendar finance can see.</td></tr>
+ </table>
+ <div class="box"><b>Not legal advice.</b> This is an operating playbook. For any contract that is large, multi-year or unusual, have counsel read the renewal and termination sections before you send notice or sign.</div>
 </section>
 
 <section class="pb">
  <div class="phase"><span class="n">DAYS 1-30</span><h2>Learn and map</h2></div>
- <p class="lead">Your goal this month is not to fix anything. It is to know what you own, what it costs and who depends on it.</p>
- <h3>Checklist</h3>
+ <p class="lead">Your goal this month is not to fix anything. It is to know what you own, what it costs, who depends on it and when it renews.</p>
+ <h3>Week one, before anything else</h3>
  <ul class="check">
+  <li><b>Get admin access to every portal in your own name.</b> Carrier, UCaaS, Microsoft 365 or Google, domain registrar, DNS, firewall and cloud consoles. If the only admin login belongs to your predecessor's mailbox, fix that first. Ask HR not to purge that mailbox until you have searched it.</li>
   <li><b>Get the goals.</b> Ask your boss what a win looks like in 12 months: lower cost, fewer outages, a move to the cloud, a new site, support for growth. Write it down in their words.</li>
-  <li><b>Meet the people.</b> Your team, finance (they see the bills), the heads of sales, support and operations, plus whoever handled IT before you if they are still around.</li>
+  <li><b>Ask finance for the payment export</b> (next page). It is the fastest way to a complete vendor list.</li>
+ </ul>
+ <h3>The rest of the month</h3>
+ <ul class="check">
+  <li><b>Meet the people.</b> Your team, finance (they see the bills), the heads of sales, support and operations, a contact at each site and whoever handled IT before you if they are still around.</li>
   <li><b>List every vendor.</b> Carriers, UCaaS, internet and fiber, SD-WAN, security, cloud and colo, contact center, managed IT and any AI tools people are paying for.</li>
-  <li><b>Pull every contract and renewal date.</b> Note the term, the end date and the notice period. If you cannot find a contract, flag it. That is a finding, not a failure.</li>
-  <li><b>Count the mobile lines.</b> Every line, who it belongs to and whether it was used last month.</li>
+  <li><b>Pull every contract and renewal date.</b> Note the term, the end date, the notice period and how notice must be sent. If you cannot find a contract, flag it. That is a finding, not a failure.</li>
+  <li><b>Count the mobile lines.</b> Every line, who it belongs to and whether it was used last month. Match each one to a name on the HR roster.</li>
+  <li><b>Walk each site.</b> Find the demarc, the phone closet and every line plugged into an alarm, elevator, gate or fax. You will need this list in month two.</li>
   <li><b>Log what is broken and what it costs.</b> Dropped calls, slow sites, tickets that keep coming back. Put a rough cost or hours lost next to each.</li>
  </ul>
  <h3>Where to find contracts and bills</h3>
  <table class="where">
   <tr><th>Look here</th><th>What you will find</th></tr>
-  <tr><td>Accounts payable / finance</td><td>12 months of invoices by vendor. The fastest way to build a complete vendor list.</td></tr>
-  <tr><td>Corporate card statements</td><td>SaaS and AI tools bought outside of IT.</td></tr>
-  <tr><td>Vendor portals</td><td>Service inventories, circuit IDs, line counts and contract terms.</td></tr>
-  <tr><td>Shared drives and old email</td><td>Signed orders, amendments and quotes from your predecessor.</td></tr>
+  <tr><td>Accounts payable / finance</td><td>12 months of payments by vendor. The fastest way to build a complete vendor list.</td></tr>
+  <tr><td>Corporate card and expense reports</td><td>SaaS and AI tools bought outside of IT.</td></tr>
+  <tr><td>Vendor portals</td><td>Service inventories, circuit IDs, line counts and sometimes term and end dates.</td></tr>
+  <tr><td>Shared drives and old email</td><td>Signed orders, amendments and quotes. Search "order form," "service order," "DocuSign," "amendment" and "renewal."</td></tr>
   <tr><td>Legal or the CFO's office</td><td>Master agreements and anything with an auto-renewal clause.</td></tr>
-  <tr><td>The vendor itself</td><td>Ask your rep for a copy of every active agreement and its end date. They have to answer.</td></tr>
+  <tr><td>The vendor itself</td><td>Its records of what you signed and when it ends. Use the email on the next page.</td></tr>
  </table>
- <div class="box"><b>Output by day 30:</b> a first draft of the one-page stack map (page 5), even if half the cells say "unknown."</div>
+</section>
+
+<section class="pb">
+ <div class="eb">The trick that builds your vendor list in a day</div>
+ <h2>Start from the money, not the paper</h2>
+ <p class="lead">You will not find every signed contract. That is normal. Every vendor that finance paid is a vendor with terms, so build the list from the payments first and fill in the paper second.</p>
+ <h3>What to ask finance for</h3>
+ <div class="tpl fill"><p><b>To:</b> [Controller or AP lead]<br><b>Subject:</b> 12-month vendor payment export for IT</p>
+ <p>Hi [Name], could you send a 12-month export of payments to vendors, as a spreadsheet, with these columns: vendor name, invoice date, invoice number, amount, GL account or cost center and payment method? Please include corporate card and expense report lines coded to software, telecom, internet or IT. We are building our vendor and renewal list and want to make sure nothing renews without finance knowing. Thank you,<br>[Name]</p></div>
+ <h3>How to work the export in an afternoon</h3>
+ <ul class="check">
+  <li><b>Clean up the vendor names.</b> The same carrier can show up under three billing names. Merge them before you total anything.</li>
+  <li><b>Total by vendor and sort by annual spend.</b> Then tier it. Tier 1: your top vendors by spend plus anything the business cannot run without. Tier 2: the middle. Tier 3: small tools. Set the lines yourself, such as "top 10 by spend is Tier 1."</li>
+  <li><b>Read the pattern of payments.</b> Twelve similar monthly payments usually means a term contract or month-to-month service. One large annual payment usually means a subscription. The month it was paid is a good first guess at the renewal month.</li>
+  <li><b>Flag anything IT does not recognize, then copy every vendor onto the stack map</b> (page 8). An unknown vendor coded to telecom or software is shadow IT, a service for a closed site or a bill nobody has questioned in years.</li>
+ </ul>
+ <div class="box"><b>The multi-site trap:</b> one master agreement often sits over many service orders, each with its own term. Circuits usually start their term at install, not signature. Ask for the start date of every circuit ID and order number.</div>
+ <h3>Email: "send me our contract records"</h3>
+ <p>Send it to Tier 1 vendors in week two and Tier 2 in week three. A vendor enforces the terms in its own system, so see what that system says.</p>
+ <div class="tpl fill"><p><b>Subject:</b> Contract records request: [Company] account [number]</p>
+ <p>Hi [Rep name],</p>
+ <p>[Company] has a new IT lead and we are consolidating our agreements. By [date, 10 business days out], please send:</p>
+ <p>1. Copies of every signed agreement, order form, amendment and addendum on our accounts.<br>2. For each service, order or circuit ID: the service start date, term length and end date.<br>3. The renewal terms and notice period you have on file, with the section numbers.<br>4. The notice address and method for non-renewal.<br>5. Every account number under our company name, including former names or addresses.</p>
+ <p>A spreadsheet is fine for items 2 to 5. Thank you,<br>[Name, title, phone]</p></div>
 </section>
 
 <section class="pb">
@@ -181,19 +267,50 @@ td{border:1px solid var(--line);padding:9px 10px;vertical-align:top}
  <p class="lead">Now you know what you own. This month, stop paying for what you do not use and make sure nothing renews without you.</p>
  <h3>Stop the bleeding</h3>
  <ul class="check">
-  <li><b>Catch auto-renewals.</b> For every contract, work back from the end date by the notice period. That is your real deadline. Many contracts need 30 to 90 days' written notice. Missing it can lock you in for another full term.</li>
-  <li><b>Send notice early where you are unsure.</b> A non-renewal notice keeps your options open. You can still renew on better terms later.</li>
+  <li><b>Catch auto-renewals.</b> For every contract, take the end date and subtract the notice period. That is the notice deadline and it is your real deadline. Many contracts need 30 to 90 days' written notice. Missing it can lock you in for another full term.</li>
+  <li><b>Send a protective notice where you are unsure, carefully.</b> A non-renewal notice keeps your options open and you can usually still renew on better terms later. Two cautions: some contracts set an earliest date for notice. Some carriers treat non-renewal as a disconnect at term end. For circuits and phone lines, ask in writing for service to continue month to month after term end while you evaluate options. The Renewal Playbook (Library · 02) has the letter.</li>
   <li><b>Check the bills against the contract.</b> Look for rates that drifted above the agreed price, charges for services you cancelled, taxes and fees that do not match and promo credits that quietly ended.</li>
-  <li><b>Find idle lines and circuits.</b> Mobile lines with no usage, phone numbers nobody answers, backup circuits for a closed office. Cancel or reassign them.</li>
+  <li><b>Find idle lines and circuits.</b> Mobile lines with no usage, phone numbers nobody answers, backup circuits for a closed office. Then run the safety checks below before you cancel any of them.</li>
   <li><b>Fix the one thing everyone complains about.</b> A visible early win buys you trust for the bigger changes.</li>
  </ul>
- <h3>Shortlist only what fits</h3>
- <p>Vendors will find you fast once you are new in the seat. Before you take any demo, write down the problem, the must-haves and the budget. Then shortlist two or three options that fit, not ten that sound good.</p>
- <div class="two">
-  <div class="card"><h3>Good reasons to look</h3><ul class="dot"><li>A renewal is coming and the price went up</li><li>The service keeps failing the business</li><li>The business is changing: new sites, remote staff, growth</li></ul></div>
-  <div class="card b"><h3>Bad reasons to look</h3><ul class="dot"><li>A rep called at the right moment</li><li>A feature you will not use this year</li><li>Switching only to save a little, with a painful rollout</li></ul></div>
+ <div class="safety">
+  <h3>Before you cancel anything</h3>
+  <p style="font-size:13.5px;margin-bottom:4px">The fastest way to lose the trust you just earned is to cancel a line that turns out to run the fire alarm. Check these first.</p>
+  <ul class="check">
+   <li><b>Trace every copper line before cancelling.</b> Alarm panels, fire panels, elevator phones, gate entry, postage meters and fax lines often sit on POTS lines with no label. Call the number and walk the building if you have to.</li>
+   <li><b>Check life-safety and 911 first.</b> If a line serves an elevator or a fire panel, line up the replacement before the cancel. Confirm the 911 address on every remaining line and UCaaS location.</li>
+   <li><b>Port numbers you want to keep before you cancel the service.</b> A cancelled number can be gone for good. Main numbers, fax numbers on letterhead and toll-free numbers on marketing come first.</li>
+   <li><b>Check for early termination fees and device balances.</b> A cancellation that triggers a fee bigger than a year of savings is not a saving.</li>
+   <li><b>Suspend before you cancel when you are unsure.</b> Many carriers allow a short suspension. For seats, remove the license from the user but keep the account for 30 days. If nobody calls, cancel.</li>
+   <li><b>Get the cancel in writing and tell finance.</b> Order number, effective date and the name of the person who took it. Check the next two bills to confirm the charge stopped.</li>
+  </ul>
  </div>
- <div class="box"><b>Remember:</b> the cheapest quote is not the win if the rollout fails. Ask who handles the cutover, the training and the first 30 days after go-live.</div>
+</section>
+
+<section class="pb">
+ <div class="eb">Days 31-60, continued</div>
+ <h2>Shortlist only what fits</h2>
+ <p class="lead">Vendors will find you fast once you are new in the seat. Before you take any demo, write down the problem, the must-haves and the budget. Then shortlist two or three options that fit, not ten that sound good.</p>
+ <div class="two">
+  <div class="card"><h3>Good reasons to look</h3><ul class="dot"><li>A renewal is coming and the price went up</li><li>The service keeps failing the business</li><li>The business is changing: new sites, remote staff, growth</li><li>The contract no longer matches what you use</li></ul></div>
+  <div class="card b"><h3>Bad reasons to look</h3><ul class="dot"><li>A rep called at the right moment</li><li>A feature you will not use this year</li><li>Switching only to save a little, with a painful rollout</li><li>Your predecessor's vendor, so it must be wrong</li></ul></div>
+ </div>
+ <h3>Write the one-page problem statement first</h3>
+ <table class="where">
+  <tr><td>The problem, in the business's words</td><td>"The Denver site drops calls every afternoon," not "we need SD-WAN."</td></tr>
+  <tr><td>Must-haves</td><td>Features, integrations, support hours, security or compliance needs.</td></tr>
+  <tr><td>Budget and timing</td><td>What you can spend, one-time and monthly, plus the notice deadline it has to beat.</td></tr>
+  <tr><td>Who decides</td><td>You, your boss, the CFO. Who signs and at what dollar amount.</td></tr>
+ </table>
+ <h3>Questions to ask any vendor on the shortlist</h3>
+ <ul class="check">
+  <li><b>Who does the cutover, by name and role?</b> Porting, install, training and the first 30 days after go-live.</li>
+  <li><b>What is the total cost over the full term?</b> Monthly, one-time, overlap months with the old vendor and anything priced per site or per seat.</li>
+  <li><b>Can we talk to a customer our size who switched in the last year?</b> Ask that customer what went wrong, not what went right.</li>
+  <li><b>What are the renewal terms?</b> Auto-renewal, price at renewal, notice period. Fix them now, before you sign.</li>
+  <li><b>What does it cost to leave?</b> Early termination fees, minimum commitments and how you get your data and numbers back.</li>
+ </ul>
+ <div class="box"><b>Remember:</b> the cheapest quote is not the win if the rollout fails. Score options on total cost and fit. Keep the old service until the new one is live and tested.</div>
 </section>
 
 <section class="pb">
@@ -203,67 +320,87 @@ td{border:1px solid var(--line);padding:9px 10px;vertical-align:top}
  <p>Keep it to one or two pages. Bosses approve plans they can read in five minutes.</p>
  <ul class="check">
   <li><b>Where we are:</b> the stack map, with red and yellow items called out.</li>
-  <li><b>What I already fixed:</b> savings found, lines cancelled, renewals caught.</li>
-  <li><b>What is coming:</b> every renewal in the next 12 months, with the decision needed for each.</li>
-  <li><b>What I recommend:</b> three moves, ranked, each with a cost, a benefit and a date.</li>
-  <li><b>What I need:</b> budget, people or a decision.</li>
+  <li><b>What is already fixed:</b> savings found, lines cancelled safely, renewals caught. Keep recurring savings apart from one-time credits.</li>
+  <li><b>What is coming:</b> every renewal in the next 12 months, with its notice deadline and the decision needed for each.</li>
+  <li><b>The recommendation:</b> three moves, ranked, each with a cost, a benefit and a date.</li>
+  <li><b>What you need:</b> budget, people or a decision by a set date.</li>
  </ul>
  <h3>Build the renewal calendar</h3>
- <p>Put every contract end date and every notice deadline in a shared calendar with reminders at 180, 90 and 30 days (see page 7). Add finance as a viewer so there are no surprises.</p>
+ <p>Put every notice deadline in a shared calendar, not a personal one, with reminders at 180, 90 and 30 days before it (page 10). Add finance as a viewer so there are no surprises. Give every row a named owner and a backup, never just "IT."</p>
  <h3>Sort quick wins from projects</h3>
  <table>
   <tr><th style="width:50%">Quick wins (days or weeks)</th><th>Projects (months)</th></tr>
-  <tr><td>Cancel idle lines and unused licenses</td><td>Replace the phone system or move to UCaaS</td></tr>
+  <tr><td>Cancel idle lines and unused licenses, after the safety checks</td><td>Replace the phone system or move to UCaaS</td></tr>
   <tr><td>Dispute billing errors and get credits</td><td>Add or redesign SD-WAN across sites</td></tr>
-  <tr><td>Send notice on contracts you may not renew</td><td>Change carriers or consolidate circuits</td></tr>
+  <tr><td>Fix the 911 address on every line and location</td><td>Change carriers or consolidate circuits</td></tr>
   <tr><td>Turn on security features you already pay for</td><td>Launch or replace a contact center</td></tr>
   <tr><td>Get every contract into one folder</td><td>Roll out AI tools with clear owners and rules</td></tr>
  </table>
- <div class="box"><b>Rule of thumb:</b> do the quick wins now and put the projects on the calendar ahead of their renewal dates, so the deadline works for you instead of against you.</div>
+ <div class="box"><b>Rule of thumb:</b> do the quick wins now and put the projects on the calendar ahead of their notice deadlines, so the deadline works for you instead of against you. Anything that needs new fiber, number porting or a multi-site cutover should start 9 to 12 months ahead.</div>
 </section>
 
 <section class="pb">
  <div class="eb">Template</div>
  <h2>The one-page stack map</h2>
- <p class="lead">Print it, fill it in by hand or copy it into a sheet. One row per vendor. Add rows if a category has more than one.</p>
+ <p class="lead">Print it, fill it in by hand or copy it into a sheet. One row per vendor or service order. Add rows if a category has more than one.</p>
+ <div class="fill" style="padding-top:20px">
  <table class="map">
-  <tr><th>Category</th><th style="width:15%">Vendor</th><th style="width:20%">What</th><th style="width:11%">Monthly cost</th><th style="width:11%">Contract end</th><th style="width:12%">Notice deadline</th><th>Status</th></tr>
-  <tr><td class="cat">Phones / UCaaS</td><td></td><td></td><td></td><td></td><td></td><td class="rag"><span class="r">R</span><span class="y">Y</span><span class="g">G</span></td></tr><tr><td class="cat">Mobility</td><td></td><td></td><td></td><td></td><td></td><td class="rag"><span class="r">R</span><span class="y">Y</span><span class="g">G</span></td></tr><tr><td class="cat">Internet / Network</td><td></td><td></td><td></td><td></td><td></td><td class="rag"><span class="r">R</span><span class="y">Y</span><span class="g">G</span></td></tr><tr><td class="cat">Security</td><td></td><td></td><td></td><td></td><td></td><td class="rag"><span class="r">R</span><span class="y">Y</span><span class="g">G</span></td></tr><tr><td class="cat">Cloud / Colo</td><td></td><td></td><td></td><td></td><td></td><td class="rag"><span class="r">R</span><span class="y">Y</span><span class="g">G</span></td></tr><tr><td class="cat">Contact Center</td><td></td><td></td><td></td><td></td><td></td><td class="rag"><span class="r">R</span><span class="y">Y</span><span class="g">G</span></td></tr><tr><td class="cat">Managed IT</td><td></td><td></td><td></td><td></td><td></td><td class="rag"><span class="r">R</span><span class="y">Y</span><span class="g">G</span></td></tr><tr><td class="cat">AI</td><td></td><td></td><td></td><td></td><td></td><td class="rag"><span class="r">R</span><span class="y">Y</span><span class="g">G</span></td></tr>
-  <tr><td class="cat">Total</td><td></td><td></td><td></td><td colspan="3" style="font-size:11.5px;color:var(--sub)">Next notice deadline:</td></tr>
+  <tr><th>Category</th><th style="width:13%">Vendor</th><th style="width:17%">What</th><th style="width:10%">Monthly cost</th><th style="width:10%">Contract end</th><th style="width:11%">Notice deadline</th><th style="width:9%">Owner</th><th>Status</th></tr>
+  <tr><td class="cat">Phones / UCaaS</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="rag"><span class="r">R</span><span class="y">Y</span><span class="g">G</span></td></tr><tr><td class="cat">Mobility</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="rag"><span class="r">R</span><span class="y">Y</span><span class="g">G</span></td></tr><tr><td class="cat">Internet / Network</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="rag"><span class="r">R</span><span class="y">Y</span><span class="g">G</span></td></tr><tr><td class="cat">Copper / POTS</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="rag"><span class="r">R</span><span class="y">Y</span><span class="g">G</span></td></tr><tr><td class="cat">Security</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="rag"><span class="r">R</span><span class="y">Y</span><span class="g">G</span></td></tr><tr><td class="cat">Cloud / Colo</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="rag"><span class="r">R</span><span class="y">Y</span><span class="g">G</span></td></tr><tr><td class="cat">Contact Center</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="rag"><span class="r">R</span><span class="y">Y</span><span class="g">G</span></td></tr><tr><td class="cat">Managed IT</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="rag"><span class="r">R</span><span class="y">Y</span><span class="g">G</span></td></tr><tr><td class="cat">SaaS / AI</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="rag"><span class="r">R</span><span class="y">Y</span><span class="g">G</span></td></tr>
+  <tr><td class="cat">Total</td><td colspan="2" style="font-size:11.5px;color:var(--sub)">Vendors: ____</td><td style="font-size:11.5px;color:var(--sub)">$</td><td colspan="4" style="font-size:11.5px;color:var(--sub)">Next notice deadline: ____________ &nbsp; Vendor: ____________</td></tr>
  </table>
- <div class="two" style="margin-top:16px">
-  <div><h3 style="margin-top:0">How to fill it in</h3><ul class="dot" style="font-size:13.5px"><li><b>What:</b> the service in plain words, such as "120 UCaaS seats" or "2 fiber circuits, HQ"</li><li><b>Monthly cost:</b> from the last invoice, not the quote</li><li><b>Notice deadline:</b> contract end minus the notice period</li></ul></div>
-  <div><h3 style="margin-top:0">Status</h3><ul class="dot" style="font-size:13.5px"><li><span class="rag"><span class="r">R</span></span> Problem or a deadline inside 90 days</li><li><span class="rag"><span class="y">Y</span></span> Works, but costs too much or renews within 6 months</li><li><span class="rag"><span class="g">G</span></span> Fits, priced right, no action needed</li></ul></div>
  </div>
+ <div class="two" style="margin-top:6px">
+  <div><h3 style="margin-top:0">How to fill it in</h3><ul class="dot" style="font-size:13px"><li><b>What:</b> the service in plain words, such as "120 UCaaS seats" or "2 fiber circuits, HQ"</li><li><b>Monthly cost:</b> from AP or the last invoice, not the quote</li><li><b>Notice deadline:</b> contract end minus the notice period. "unknown" until the vendor confirms it in writing; "no signed term found" if it cannot</li><li><b>Owner:</b> a name, never "IT"</li></ul></div>
+  <div><h3 style="margin-top:0">Status</h3><ul class="dot" style="font-size:13px"><li><span class="rag"><span class="r">R</span></span> Problem, unknown term or a notice deadline inside 90 days</li><li><span class="rag"><span class="y">Y</span></span> Works, but costs too much or the notice deadline is within 6 months</li><li><span class="rag"><span class="g">G</span></span> Fits, priced right, no action needed</li></ul></div>
+ </div>
+ <div class="ptcta"><div><b>Half the cells say "unknown"?</b><span>Send us your AP export. We'll fill in this map for you, free.</span></div><a class="btn" href="https://neighborbee.github.io/lobostack-preview/round9.html#audit">Book a free Stack Review</a></div>
 </section>
 
 <section class="pb">
  <div class="eb">Ask these every time</div>
- <h2>5 questions to ask every vendor you inherit</h2>
- <p class="lead">Set a 30-minute call with each vendor's account rep in your first 60 days. Ask these, in this order. Write down the answers.</p>
- <div class="q"><div class="num">1</div><div><h3>What exactly do we have with you today?</h3><p>Ask for a full service inventory: every line, seat, circuit and license, with the monthly cost of each. Compare it to the bill.</p></div></div>
- <div class="q"><div class="num">2</div><div><h3>When does each agreement end and what is the notice period?</h3><p>Get it in writing. Ask whether it auto-renews and for how long.</p></div></div>
- <div class="q"><div class="num">3</div><div><h3>Are we paying for anything we are not using?</h3><p>Reps can see usage. Ask them to show you idle lines, unused licenses and services on accounts that should be closed.</p></div></div>
- <div class="q"><div class="num">4</div><div><h3>What will our price be at renewal and why?</h3><p>Ask early. If it is going up, ask what it would take to hold or lower it.</p></div></div>
- <div class="q"><div class="num">5</div><div><h3>Who is my contact when something breaks and how do I escalate?</h3><p>Get names, numbers and the escalation path. Then ask what happened on the last three tickets.</p></div></div>
- <div class="box"><b>Tip:</b> if a vendor cannot answer questions 1 and 2 within a week, mark that row yellow on your stack map.</div>
+ <h2>5 questions for every vendor you inherit</h2>
+ <p class="lead">Set a 30-minute call with each Tier 1 and Tier 2 vendor's account rep in your first 60 days. Ask these, in this order. Write down the answers and ask for anything important in writing after the call.</p>
+ <div class="q"><div class="num">1</div><div><h3>What exactly do we have with you today?</h3><p>Ask for a full service inventory: every line, seat, circuit and license, with the monthly cost of each. Compare it to the bill and to the AP export.</p><p class="listen"><b>Good answer:</b> a spreadsheet by account and circuit ID within a week. <span class="rf"><b class="rf">Red flag:</b> "Your bill shows everything."</span></p></div></div>
+ <div class="q"><div class="num">2</div><div><h3>When does each agreement end and what is the notice period?</h3><p>Get it in writing, per service order. Ask whether it auto-renews, for how long, how notice must be sent and whether there is an earliest date to send it.</p><p class="listen"><b>Good answer:</b> end dates and section numbers. <span class="rf"><b class="rf">Red flag:</b> "Don't worry, we'll reach out before renewal."</span></p></div></div>
+ <div class="q"><div class="num">3</div><div><h3>Are we paying for anything we are not using?</h3><p>Reps can see usage. Ask them to show you idle lines, unused licenses and services on accounts that should be closed.</p><p class="listen"><b>Good answer:</b> a list, with what is safe to remove. <span class="rf"><b class="rf">Red flag:</b> silence, then an upsell.</span></p></div></div>
+ <div class="q"><div class="num">4</div><div><h3>What will our price be at renewal and why?</h3><p>Ask early, well before the notice deadline. If it is going up, ask what it would take to hold or lower it: term, seat count, co-terming or a price cap.</p><p class="listen"><b>Good answer:</b> a number in writing. <span class="rf"><b class="rf">Red flag:</b> pricing that only arrives after your notice window closes.</span></p></div></div>
+ <div class="q"><div class="num">5</div><div><h3>Who is my contact when something breaks and how do I escalate?</h3><p>Get names, numbers and the escalation path. Then ask what happened on the last three tickets.</p><p class="listen"><b>Good answer:</b> named people and a path past level one. <span class="rf"><b class="rf">Red flag:</b> "Just open a ticket."</span></p></div></div>
+ <div class="box"><b>Tip:</b> if a vendor cannot answer questions 1 and 2 in writing within a week, mark that row yellow on your stack map and start its renewal clock early.</div>
 </section>
 
 <section class="pb">
  <div class="eb">Never miss one</div>
- <h2>Renewal timeline</h2>
- <p class="lead">Every renewal is a chance to fix price, fit and service. Start well before the notice deadline, not the end date.</p>
+ <h2>Renewal timeline: count from the notice deadline</h2>
+ <p class="lead">The date that matters is the notice deadline, not the end date. By the end date, the decision was made weeks ago, by you or by default.</p>
+ <div class="box"><b>Example: counting it.</b> A contract ends June 30 and needs 60 days' written notice received before the end of the term. Sixty days before June 30 is May 1: that is the notice deadline. Set your own internal deadline 14 days earlier, April 17. The 180-day work starts in early November of the prior year. If the clause says "at least 60 days," send well before May 1 so nobody can argue about how to count.</div>
+ <div class="warn"><b>Watch for an earliest notice date.</b> Some contracts set a window, such as "no more than 90 and no less than 60 days before the end of the term." A notice sent too early can be treated as invalid. Put both dates on the calendar and send inside the window.</div>
  <div class="tl">
-  <div class="t"><b>180</b><small>days before</small><ul><li>Confirm the end date and notice period</li><li>Pull 12 months of usage and bills</li><li>Ask the business what has changed</li><li>Decide: renew, renegotiate or replace</li></ul></div>
-  <div class="t"><b>90</b><small>days before</small><ul><li>Ask the current vendor for renewal pricing</li><li>Get two or three comparable quotes if you may switch</li><li>Plan the rollout if you switch: cutover, training, owners</li><li>Send non-renewal notice if the window is closing</li></ul></div>
-  <div class="t"><b>30</b><small>days before</small><ul><li>Make the final call</li><li>Read the new terms: price, term length, auto-renewal</li><li>Sign or confirm cancellation in writing</li><li>Put the next end date and notice deadline on the calendar</li></ul></div>
+  <div class="t"><b>180</b><small>days before notice deadline</small><ul><li>Confirm the end date, renewal type and notice method in writing</li><li>Pull 12 months of usage and bills</li><li>Ask the business what has changed: headcount, sites, projects</li><li>Pick a path: renew, renegotiate or replace</li></ul></div>
+  <div class="t"><b>90</b><small>days before notice deadline</small><ul><li>Ask the current vendor for renewal pricing in writing</li><li>Get two or three comparable quotes if you may switch</li><li>Plan the switch: install lead times, porting, overlap, owners</li><li>Draft the one-page brief for your boss</li></ul></div>
+  <div class="t"><b>30</b><small>days before notice deadline</small><ul><li>Make the final call</li><li>No signed renewal yet? Send notice inside the window. For circuits, ask for month-to-month service</li><li>Get written confirmation of receipt</li><li>Read the new terms: price, term, auto-renewal</li></ul></div>
  </div>
- <div class="box" style="margin-top:20px"><b>Why 180 days:</b> if switching takes a new circuit, number porting or a new phone system, you need months, not weeks. Starting late turns a choice into a forced renewal.</div>
+ <h3>After the decision</h3>
+ <ul class="check">
+  <li><b>Renewed?</b> Put the new end date and notice deadline on the calendar the same day.</li>
+  <li><b>Switching?</b> Keep the old service until the new one is live and tested. Port numbers before any service can lapse. Check the next two invoices for stray charges.</li>
+ </ul>
+ <div class="box"><b>Why 180 days:</b> if switching takes a new circuit, number porting or a new phone system, you need months, not weeks. Start 9 to 12 months out for new fiber or multi-site moves. Starting late turns a choice into a forced renewal.</div>
+</section>
+
+<section class="pb">
+ <div class="eb">Three seats, three takes</div>
+ <h2>How each role should read this</h2>
+ <p class="lead">Same 90 days, different altitude. Find your seat.</p>
+ <div class="role"><h3>If you're the CIO</h3><p>You will not fill in the stack map yourself, but you should read it. Ask for it at day 30 and the ranked moves at day 90. Your real job is the policy that keeps it true: one named owner per vendor, no Tier 1 contract renews without a written brief and the renewal calendar is shared with finance. Tie it to the budget cycle so next year's budget already reflects what is renewing. Take the day-90 plan to the CFO yourself.</p></div>
+ <div class="role b"><h3>If you're the VP of IT</h3><p>Multiple sites are where the surprises hide: closed offices still billing, a backup circuit nobody remembers, copper lines under an alarm panel. Track every site, circuit and service order on its own row. One master agreement can hide a dozen end dates. Name a contact at each site who can walk the building before you cancel or cut over anything. Build real lead times into the calendar for new circuits and porting.</p></div>
+ <div class="role"><h3>If you're the Director of IT (and just took over)</h3><p>This week: admin access in your name and the AP export from finance. Next week: the contract records email to your top 10 vendors. By day 30: a stack map with "unknown" where you do not know yet. Be careful in month two: trace every copper line, confirm 911 and suspend before you cancel. One safe, visible win beats ten risky ones. Ask your boss two questions now: who can sign and what amount needs the CFO.</p></div>
+ <div class="box"><b>The rule for all three:</b> the vendor's calendar should never be better than yours.</div>
 
  <div class="cta">
   <h2>Want this done for you?</h2>
-  <p>A free Stack Review gives you one page with every vendor, every renewal date, a bill check and your top 3 moves.</p>
-  <a class="btn" href="https://neighborbee.github.io/lobostack-preview/round8.html#audit">Book a free Stack Review</a>
+  <p>A free 15-minute Stack Review turns your bills into one page: every vendor, every renewal date and notice deadline, a bill check and your top 3 moves.</p>
+  <a class="btn" href="https://neighborbee.github.io/lobostack-preview/round9.html#audit">Book a free Stack Review</a>
   <div class="credit"><svg id="fLayer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" height="30" width="70" viewBox="0 0 1175.18 507.17">
   <defs>
 <linearGradient id="fwm" gradientUnits="userSpaceOnUse" x1="260" y1="330" x2="1175" y2="200"><stop offset="0" stop-color="#5BC0F8"/><stop offset=".35" stop-color="#2768F4"/><stop offset=".7" stop-color="#694BDF"/><stop offset="1" stop-color="#E8622C"/></linearGradient>

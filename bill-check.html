@@ -1,0 +1,465 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>The Bill Check: where tech bills leak and how to find it in an afternoon | LoboStack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F3A;--navy2:#14213D;--org:#E8622C;--org2:#F6B08F;--ink:#14213D;--sub:#4A5568;--line:#E2E8F0;--bg:#F5F7FB}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-size:15.5px;line-height:1.6}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.15}
+a{color:var(--org);font-weight:600}
+.doc{max-width:860px;margin:32px auto;background:#fff;box-shadow:0 10px 40px rgba(11,31,58,.08);border-radius:14px;overflow:hidden}
+.cover{background:var(--navy);color:#fff;padding:40px 56px 48px;position:relative}
+.cover .top{display:flex;justify-content:space-between;align-items:center}
+.pill{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-size:10.5px;font-weight:700;letter-spacing:.14em}
+.cover h1{font-size:46px;font-weight:800;margin:56px 0 14px}
+.cover h1 .o{color:var(--org2)}
+.cover .sub{font-size:19px;color:#D5DDEA;max-width:600px;line-height:1.5}
+.inside{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+.inside div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 16px;font-size:13.5px;color:#D5DDEA}
+.inside b{display:block;font-family:"Plus Jakarta Sans";color:#fff;font-size:15px;margin-bottom:2px}
+section{padding:44px 56px}
+.eb{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--org);text-transform:uppercase;margin-bottom:8px}
+h2{font-size:30px;font-weight:700;margin-bottom:12px}
+h3{font-size:17px;font-weight:700;margin:22px 0 8px}
+p{margin-bottom:10px} .lead{font-size:17px;color:var(--sub)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 8px}
+.stat{background:var(--navy);color:#fff;border-radius:12px;padding:16px}
+.stat b{font-family:"Plus Jakarta Sans";font-size:30px;color:var(--org2);font-weight:800;display:block;line-height:1.1}
+.stat span{font-size:13px;color:#D5DDEA;line-height:1.4;display:block;margin-top:6px}
+.src{font-size:11.5px;color:var(--sub)}
+ul.check{list-style:none;margin:4px 0 6px}
+ul.check li{position:relative;padding:7px 0 7px 32px;border-bottom:1px solid var(--line)}
+ul.check li:last-child{border-bottom:0}
+ul.check li:before{content:"";position:absolute;left:2px;top:10px;width:16px;height:16px;border:2px solid var(--navy);border-radius:4px}
+ul.dot{margin:4px 0 8px 20px} ul.dot li{margin:4px 0} ul.dot li::marker{color:var(--org)}
+.phase{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.phase .n{background:var(--org);color:#fff;font-family:"Plus Jakarta Sans";font-weight:800;border-radius:10px;padding:10px 14px;font-size:14px;white-space:nowrap}
+.phase h2{margin:0}
+.box{background:var(--bg);border-left:4px solid var(--org);border-radius:8px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+.box b{font-family:"Plus Jakarta Sans"}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--navy);color:#fff;text-align:left;font-family:"Plus Jakarta Sans";font-weight:700;padding:9px 10px;font-size:12px}
+td{border:1px solid var(--line);padding:9px 10px;vertical-align:top}
+.where td:first-child{font-weight:600;width:34%}
+.map td{height:46px} .map td.cat{font-weight:700;font-family:"Plus Jakarta Sans";background:#FBFCFE;width:17%}
+.map td.rag{white-space:nowrap;width:92px}
+.rag span{display:inline-block;width:20px;height:20px;border-radius:50%;margin-right:4px;font-size:10px;font-weight:800;text-align:center;line-height:20px;color:#fff}
+.rag .r{background:#D64545}.rag .y{background:#E0A526}.rag .g{background:#2F9E61}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;border-top:4px solid var(--org)}
+.card.b{border-top-color:var(--navy)} .card h3{margin-top:0}
+.q{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q .num{flex:0 0 38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-family:"Plus Jakarta Sans";font-weight:800;display:grid;place-items:center}
+.q h3{margin:4px 0 4px} .q p{color:var(--sub);margin:0;font-size:14.5px}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.tl .t{border-radius:12px;padding:16px;background:var(--bg)}
+.tl .t b{font-family:"Plus Jakarta Sans";font-size:26px;color:var(--org);font-weight:800;display:block}
+.tl .t small{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--navy);text-transform:uppercase}
+.tl ul{margin:10px 0 0 18px;font-size:14px} .tl li{margin:5px 0}
+.cta{background:var(--navy);color:#fff;padding:40px 56px;text-align:center}
+.cta h2{color:#fff;font-size:28px} .cta p{color:#D5DDEA;max-width:560px;margin:10px auto 22px}
+.btn{display:inline-block;background:var(--org);color:#fff;font-weight:700;font-size:16px;padding:14px 24px;border-radius:8px;text-decoration:none}
+.credit{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:28px;font-size:12.5px;color:#D5DDEA}
+.pagefoot{font-size:11px;color:var(--sub);border-top:1px solid var(--line);margin-top:24px;padding-top:10px}
+@page{size:Letter;margin:0.45in 0.5in 0.62in}
+@media print{
+ body{background:#fff;font-size:12.6px;line-height:1.5}
+ .doc{margin:0;box-shadow:none;border-radius:0;max-width:none}
+ section{padding:4px 4px 0}
+ .cover{padding:28px 36px 34px;border-radius:12px}
+ .cover h1{font-size:38px;margin-top:26px} .cover{padding:22px 32px 26px} .inside{margin-top:22px} .stats{margin:14px 0 6px}
+ .pb{break-before:page}
+ .cta{border-radius:12px;margin-top:22px;padding:30px 36px}
+ h2{font-size:25px} h3{font-size:15px;margin:14px 0 6px}
+ .lead{font-size:14.5px}
+ ul.check li{padding:4px 0 4px 28px} ul.check li:before{top:6px;width:13px;height:13px}
+ .box{margin:12px 0;padding:10px 14px;font-size:12.5px}
+ table{font-size:12px} .map td{height:62px}
+ .q{padding:10px 0} .q p{font-size:12.6px}
+ .stat,.q,.card,.t,tr,.box,li{break-inside:avoid}
+ a{text-decoration:none}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media(max-width:700px){section,.cover,.cta{padding:28px 22px}.cover h1{font-size:34px}.inside,.stats,.tl,.two{grid-template-columns:1fr 1fr}.map{font-size:11px}}
+
+.stats.s3{grid-template-columns:repeat(3,1fr)}
+.byline{margin-top:26px;font-size:12.5px;color:#D5DDEA;letter-spacing:.02em}
+.mail{background:#FBFCFE;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:8px;padding:14px 18px;margin:12px 0;font-size:13.5px;line-height:1.55}
+.mail .h{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--navy);text-transform:uppercase;margin-bottom:6px;font-family:"Plus Jakarta Sans"}
+.mail p{margin-bottom:7px}
+.mail .f{color:var(--org);font-weight:600}
+.time{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.time:last-child{border-bottom:0}
+.time .clk{flex:0 0 92px;font-family:"Plus Jakarta Sans";font-weight:800;color:var(--org);font-size:14px;padding-top:2px}
+.time h3{margin:0 0 4px} .time p{margin:0 0 4px;font-size:14.5px}
+.time ul.dot{font-size:14px;margin-top:2px}
+.leak td:first-child{font-weight:700;font-family:"Plus Jakarta Sans";width:19%}
+.bill td:first-child{font-weight:600;width:28%}
+.log td{height:34px}
+.role{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;border-left:4px solid var(--org)}
+.role.b{border-left-color:var(--navy)} .role h3{margin-top:0}
+@media print{
+ .mail{padding:10px 14px;font-size:12px;margin:8px 0}
+ .time{padding:8px 0} .time p,.time ul.dot{font-size:12.4px} .time .clk{font-size:12.5px;flex-basis:82px}
+ .role{padding:10px 14px;margin:8px 0}
+ .mail,.time,.role{break-inside:avoid}
+ .byline{margin-top:18px}
+ .log td{height:30px}
+}
+@media(max-width:700px){.stats.s3{grid-template-columns:1fr}.time{flex-direction:column;gap:4px}}
+
+/* ---- Library standard (Dec 22 fix pass) ---- */
+.cover .eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--org2);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px}
+.cover h1{font-size:46px}
+.cv{margin:30px 0 6px;background:#fff;border-radius:14px;padding:18px 20px 14px;box-shadow:0 18px 50px rgba(0,0,0,.35);color:var(--ink)}
+.cv .cvh{font-family:"Plus Jakarta Sans";font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--org);margin-bottom:8px}
+.cv table{font-size:12.5px}
+.cv td{padding:7px 9px}
+.cv .note{font-size:10.5px;color:var(--sub);margin-top:6px}
+.who{display:inline-block;margin-top:18px;background:rgba(232,98,44,.16);border:1px solid rgba(246,176,143,.5);color:#fff;border-radius:8px;padding:8px 14px;font-size:14px}
+.who b{color:var(--org2)}
+.fillbox{position:relative;border:2px dashed #AEBBD0 !important;border-radius:10px;padding:14px 16px 12px;margin:14px 0 12px}
+.fillbox::before{content:"FILL THIS IN";position:absolute;top:-9px;right:14px;background:#fff;color:var(--org);font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:9.5px;font-weight:800;letter-spacing:.14em;padding:0 6px;line-height:16px}
+.mail.fillbox,.tmpl.fillbox,.tpl.fillbox{border-left-width:2px !important}
+.pcta{display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--navy);color:#fff;border-radius:12px;padding:16px 20px;margin:16px 0 8px}
+.pcta p{margin:0;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:700;font-size:17px;line-height:1.35}
+.pcta p span{display:block;font-family:Inter,sans-serif;font-weight:400;font-size:13px;color:#D5DDEA;margin-top:3px}
+.pcta .btn{font-size:14px;padding:10px 16px;white-space:nowrap}
+@page:first{margin:0}
+@media print{
+ .cover{height:11in;border-radius:0;padding:.7in .72in .6in;display:flex;flex-direction:column;break-after:page;margin:0}
+ .cover h1{font-size:53px;line-height:1.08;margin:.55in 0 14px}
+ .cover .sub{font-size:17px}
+ .cover .byline{margin-top:auto;font-size:13px;color:#D5DDEA}
+ .cv{margin-top:34px;padding:22px 24px 18px} .cv table{font-size:14.5px} .cv th{font-size:13px;padding:10px} .cv td{padding:12px 10px} .cv .cvh{font-size:12px} .cv .note{font-size:12px}
+ .fillbox{padding:10px 12px 8px;break-inside:avoid}
+ .pcta{break-inside:avoid;padding:12px 16px}
+ .pcta p{font-size:15px}
+}
+</style></head><body><div class="doc">
+
+
+<header class="cover">
+ <div class="top"><svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" height="52" width="121" viewBox="0 0 1175.18 507.17">
+  <defs>
+<linearGradient id="wm" gradientUnits="userSpaceOnUse" x1="260" y1="330" x2="1175" y2="200"><stop offset="0" stop-color="#5BC0F8"/><stop offset=".35" stop-color="#2768F4"/><stop offset=".7" stop-color="#694BDF"/><stop offset="1" stop-color="#E8622C"/></linearGradient>
+<linearGradient id="big" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A63C9"/><stop offset="1" stop-color="#2768F4"/></linearGradient>
+<linearGradient id="pur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6A6FE8"/><stop offset="1" stop-color="#694BDF"/></linearGradient>
+</defs><g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <g>
+        <path d="M112.86,344.09l-.34.24c-.89.62-1.88.98-2.89,1.08-.2.02-.4.04-.6.04s-.38-.01-.57-.02c-.12-.01-.22-.02-.33-.05-.7-.1-1.37-.32-1.99-.66-.15-.07-.29-.16-.43-.26-.05-.02-.1-.06-.13-.09-.17-.11-.32-.23-.46-.35-.06-.05-.11-.09-.16-.13-.16-.15-.31-.29-.45-.45-.17-.18-.33-.39-.48-.6-.32-.46-.57-.95-.74-1.45-.09-.22-.15-.46-.21-.68l-22.17-83.19-29.64-111.25c4.13-.53,8.1-1.6,11.81-3.15l29.55,110.91,20.07,75.33,2.25,8.43c.64,2.41-.24,4.86-2.06,6.33Z" fill="#3A4A7A"/>
+        <path d="M109.02,345.44c-1.93,0-3.82-.91-5.01-2.61-1.93-2.76-1.26-6.57,1.51-8.5L511.72,50.53c2.76-1.93,6.57-1.26,8.5,1.51s1.26,6.57-1.51,8.5L112.52,344.34c-1.07.74-2.28,1.1-3.49,1.1Z" fill="#3A4A7A"/>
+        <path d="M520.98,57.57c-.09.22-.17.44-.28.66l-.07.15-24.31,49.38-66.56,135.21-11.92,24.23c-1.84-1.86-3.99-3.33-6.45-4.42-1.38-.61-2.83-1.05-4.34-1.33l11.53-23.43,66.78-135.65,13.89-28.23,10.49-21.3c.46-.94,1.14-1.71,1.93-2.27.43-.32.9-.56,1.39-.74.11-.05.23-.09.35-.12.11-.04.22-.07.34-.1,1.36-.33,2.82-.21,4.17.45.04.02.09.04.12.06.16.09.31.17.45.26.81.51,1.47,1.2,1.93,1.98.15.24.28.49.39.75.06.13.11.27.16.4.05.12.09.26.12.38.11.39.18.79.22,1.2.05.82-.05,1.67-.34,2.49Z" fill="#3A4A7A"/>
+        <path d="M519.82,409.08l-.07.09c-.27.31-.57.56-.88.79-.11.09-.23.16-.34.23-.2.13-.39.24-.6.34-.16.09-.33.16-.5.22-.1.05-.21.09-.31.11-.09.02-.16.05-.24.07-.17.05-.33.09-.5.12-.17.04-.35.06-.53.07-.21.02-.42.04-.62.04s-.42-.01-.62-.04c-.24-.02-.49-.06-.73-.12-.24-.05-.49-.12-.72-.21-.21-.07-.4-.16-.6-.26-.06-.02-.11-.05-.16-.09-.21-.1-.4-.22-.6-.35-.13-.09-.27-.18-.39-.29-.1-.07-.2-.15-.28-.23-.17-.15-.32-.31-.46-.46l-13.44-14.62-66.18-72.06-18.16-19.77c1.91-1.01,3.6-2.3,5.11-3.84,1.38-1.43,2.54-3.08,3.44-4.93l19.05,20.75,65.71,71.58,8.99,9.78,4.53,4.93c2.14,2.32,2.13,5.84.1,8.15Z" fill="#3A4A7A"/>
+        <path d="M609.64,309.34l-11.4,13.26-65.08,71.77-13.34,14.71-.07.09c-.27.31-.57.56-.88.79-.11.09-.23.16-.34.23-.2.13-.39.24-.6.34-.16.09-.33.16-.5.22-.1.05-.21.09-.31.11-.09.02-.16.05-.24.07-.17.05-.33.09-.5.12-.17.04-.34.06-.53.07-.21.02-.42.04-.62.04s-.42-.01-.62-.04c-.12-.01-.24-.02-.37-.05-.12-.02-.24-.05-.37-.07-.24-.05-.49-.12-.72-.21-.21-.07-.4-.16-.6-.26-.26-.12-.51-.27-.76-.44-.13-.09-.27-.18-.39-.29-.1-.07-.2-.15-.28-.23-.17-.15-.32-.31-.46-.46-2.05-2.31-2.08-5.83.04-8.16l4.49-4.96,8.93-9.84,64.65-71.28,12.3-14.24c.89,1.81,2.03,3.41,3.38,4.8,1.53,1.58,3.26,2.89,5.19,3.91Z" fill="#3A4A7A"/>
+        <path d="M727.72,417.78l10.99,15.68c-3.93,1.42-7.38,3.86-9.99,7.02l-10.99-15.68-69.65-99.33-15.17-21.64c.37-.13.73-.28,1.09-.44,2.53-1.11,4.73-2.64,6.6-4.57.73-.76,1.4-1.56,2-2.44l15.85,22.61,69.27,98.79Z" fill="#3A4A7A"/>
+        <path d="M1059.64,128.49c1.92,3.91,5.18,6.77,8.95,8.3l-110.95,120.64-24.13,26.24-25.53,5.33-8.27,31.43-118.71,129.07c-2.23-3.62-5.36-6.44-8.96-8.29l118.37-128.71,12.88-29.9,38.14-10.35,8.13-24.06,110.09-119.7Z" fill="#3A4A7A"/>
+      </g>
+      <g>
+        <circle cx="515.22" cy="55.54" r="55.54" fill="url(#pur)"/>
+        <circle cx="109.02" cy="330.39" r="78.11" fill="url(#big)"/>
+        <path d="M45.55,55.54C20.43,55.54,0,75.96,0,101.07s20.43,45.53,45.55,45.53c1.93,0,3.84-.12,5.7-.35,4.13-.53,8.1-1.6,11.81-3.15,16.44-6.88,28.02-23.12,28.02-42.03,0-25.11-20.43-45.53-45.53-45.53ZM55.84,115.99c-2.92,2.04-6.47,3.22-10.3,3.22-.51,0-1.01-.02-1.51-.07-9.3-.76-16.62-8.57-16.62-18.06,0-10,8.13-18.14,18.14-18.14s18.13,8.13,18.13,18.14c0,6.18-3.1,11.64-7.83,14.91Z" fill="#2768F4"/>
+        <circle cx="1078.62" cy="111.07" r="31.45" fill="#E8622C"/>
+        <circle cx="515.22" cy="405.06" r="20.88" fill="#2768F4"/>
+        <path d="M799.42,454.66c-1.05-4.01-2.69-7.78-4.81-11.22-7.37-11.98-20.62-19.99-35.69-19.99-6.74,0-13.12,1.6-18.76,4.45-3.66,1.84-7.04,4.23-9.99,7.02-8.06,7.63-13.11,18.43-13.11,30.39,0,23.08,18.79,41.87,41.86,41.87s41.87-18.79,41.87-41.87c0-3.68-.48-7.24-1.37-10.64ZM758.91,488.38c-12.71,0-23.07-10.36-23.07-23.08,0-5.58,1.99-10.71,5.31-14.71,2.61-3.16,6.06-5.61,9.99-7.02,2.43-.87,5.04-1.34,7.77-1.34,7.3,0,13.84,3.41,18.06,8.73,2.53,3.16,4.24,7.01,4.8,11.22.15,1.01.22,2.05.22,3.11,0,12.73-10.36,23.08-23.09,23.08Z" fill="#E8622C"/>
+      </g>
+      <g>
+        <path d="M258.93,327.7v-108.23c0-4.83,1.41-8.22,4.24-10.17s6.54-2.92,11.14-2.92c3.42,0,6.46.41,9.11,1.24,2.65.83,4.33,1.36,5.04,1.59v90.9h51.03c2.78,0,5.03,2.25,5.03,5.03v22.56h-85.6Z" fill="url(#wm)"/>
+        <path d="M348.06,282.6c0-6.84,1.3-13.14,3.89-18.92,2.59-5.78,6.16-10.79,10.7-15.03,4.54-4.24,9.82-7.57,15.83-9.99,6.01-2.42,12.5-3.63,19.45-3.63s13.29,1.21,19.37,3.63c6.07,2.42,11.38,5.75,15.92,9.99,4.54,4.24,8.1,9.26,10.7,15.03,2.59,5.78,3.89,12.09,3.89,18.92s-1.3,13.15-3.89,18.92c-2.6,5.78-6.16,10.79-10.7,15.03-4.54,4.24-9.85,7.58-15.92,9.99-6.07,2.42-12.53,3.63-19.37,3.63s-13.44-1.21-19.45-3.63c-6.01-2.41-11.29-5.75-15.83-9.99-4.54-4.24-8.11-9.25-10.7-15.03-2.59-5.78-3.89-12.08-3.89-18.92ZM397.94,304.71c2.95,0,5.69-.56,8.22-1.68,2.53-1.12,4.75-2.65,6.63-4.6,1.88-1.95,3.33-4.27,4.33-6.99,1-2.71,1.5-5.66,1.5-8.84s-.5-6.13-1.5-8.84c-1-2.71-2.45-5.04-4.33-6.99-1.89-1.95-4.1-3.48-6.63-4.6-2.54-1.12-5.28-1.68-8.22-1.68s-5.84.56-8.31,1.68c-2.48,1.12-4.66,2.65-6.54,4.6-1.89,1.95-3.33,4.27-4.33,6.99-1,2.71-1.5,5.66-1.5,8.84s.5,6.13,1.5,8.84c1,2.71,2.45,5.04,4.33,6.99,1.88,1.95,4.07,3.48,6.54,4.6,2.48,1.12,5.24,1.68,8.31,1.68Z" fill="url(#wm)"/>
+        <path d="M461.6,209.92c0-4.6,1.35-7.84,4.07-9.73,2.71-1.88,6.31-2.83,10.79-2.83,3.18,0,6.04.38,8.58,1.15,2.53.77,4.16,1.27,4.86,1.5v44.74c2.12-2.12,5.33-4.27,9.64-6.46,4.3-2.18,9.75-3.27,16.36-3.27,6.01,0,11.67,1.15,16.98,3.45,5.31,2.3,9.93,5.51,13.88,9.64,3.95,4.13,7.07,9.11,9.37,14.94,2.3,5.84,3.45,12.35,3.45,19.54s-1.24,13.56-3.71,19.45c-2.48,5.9-5.9,10.91-10.26,15.03-4.36,4.13-9.52,7.34-15.47,9.64-5.95,2.3-12.41,3.45-19.37,3.45-8.49,0-16.21-1.53-23.17-4.6-6.96-3.06-12.68-7.54-17.15-13.44-2.83-3.77-5.01-8.43-6.54-13.97-1.53-5.54-2.3-12.08-2.3-19.63v-68.62ZM510.06,304c5.89,0,10.76-1.95,14.59-5.84,3.83-3.89,5.75-9.02,5.75-15.39s-1.92-11.58-5.75-15.65c-3.83-4.07-8.7-6.1-14.59-6.1-2.95,0-5.66.56-8.14,1.68-2.48,1.12-4.63,2.65-6.45,4.6-1.83,1.95-3.24,4.24-4.24,6.9-1,2.65-1.5,5.51-1.5,8.58,0,6.6,1.92,11.79,5.75,15.56,3.83,3.77,8.69,5.66,14.59,5.66Z" fill="url(#wm)"/>
+        <path d="M571.95,282.6c0-6.84,1.3-13.14,3.89-18.92,2.59-5.78,6.16-10.79,10.7-15.03,4.54-4.24,9.82-7.57,15.83-9.99,6.01-2.42,12.5-3.63,19.45-3.63s13.29,1.21,19.37,3.63c6.07,2.42,11.38,5.75,15.92,9.99,4.54,4.24,8.1,9.26,10.7,15.03,2.59,5.78,3.89,12.09,3.89,18.92s-1.3,13.15-3.89,18.92c-2.6,5.78-6.16,10.79-10.7,15.03-4.54,4.24-9.85,7.58-15.92,9.99-6.07,2.42-12.53,3.63-19.37,3.63s-13.44-1.21-19.45-3.63c-6.01-2.41-11.29-5.75-15.83-9.99-4.54-4.24-8.11-9.25-10.7-15.03-2.59-5.78-3.89-12.08-3.89-18.92ZM621.83,304.71c2.95,0,5.69-.56,8.22-1.68,2.53-1.12,4.75-2.65,6.63-4.6,1.88-1.95,3.33-4.27,4.33-6.99,1-2.71,1.5-5.66,1.5-8.84s-.5-6.13-1.5-8.84c-1-2.71-2.45-5.04-4.33-6.99-1.89-1.95-4.1-3.48-6.63-4.6-2.54-1.12-5.28-1.68-8.22-1.68s-5.84.56-8.31,1.68c-2.48,1.12-4.66,2.65-6.54,4.6-1.89,1.95-3.33,4.27-4.33,6.99-1,2.71-1.5,5.66-1.5,8.84s.5,6.13,1.5,8.84c1,2.71,2.45,5.04,4.33,6.99,1.88,1.95,4.07,3.48,6.54,4.6,2.48,1.12,5.24,1.68,8.31,1.68Z" fill="url(#wm)"/>
+        <path d="M695.39,293.04c.71.59,2.3,1.5,4.77,2.74,2.48,1.24,5.6,2.48,9.37,3.71,3.77,1.24,8.14,2.36,13.09,3.36,4.95,1,10.32,1.5,16.09,1.5,4.71,0,8.49-.32,11.32-.97,2.83-.65,5.01-1.5,6.54-2.56,1.53-1.06,2.53-2.27,3.01-3.63.47-1.35.71-2.74.71-4.16,0-2.83-1.15-5.16-3.45-6.99-2.3-1.83-6.57-3.27-12.82-4.33l-18.04-3.18c-4.72-.82-9.43-2-14.15-3.54-4.72-1.53-8.93-3.65-12.65-6.37-3.71-2.71-6.75-6.19-9.11-10.43-2.36-4.24-3.54-9.49-3.54-15.74,0-5.42,1-10.52,3.01-15.3,2-4.77,5.07-8.93,9.2-12.47,4.13-3.54,9.34-6.34,15.65-8.4,6.31-2.06,13.71-3.09,22.19-3.09,6.13,0,11.5.33,16.09.97,4.6.65,8.55,1.45,11.85,2.39,3.3.95,5.98,1.89,8.05,2.83,2.06.95,3.57,1.71,4.51,2.3,2,1.18,3.92,2.8,5.75,4.86,1.83,2.06,2.74,4.51,2.74,7.34,0,2.01-.35,3.92-1.06,5.75-.71,1.83-1.56,3.51-2.56,5.04-1,1.53-2.09,2.86-3.27,3.98-1.18,1.12-2.18,1.98-3.01,2.56-1.18-1.18-2.95-2.5-5.31-3.98-2.36-1.47-5.19-2.8-8.49-3.98-3.3-1.18-7.07-2.18-11.32-3.01-4.24-.82-8.78-1.24-13.62-1.24s-8.25.38-10.96,1.15c-2.71.77-4.75,1.71-6.1,2.83-1.36,1.12-2.24,2.39-2.65,3.8-.41,1.41-.62,2.71-.62,3.89,0,1.06.15,2.06.44,3.01.29.95,1,1.86,2.12,2.74,1.12.88,2.71,1.71,4.77,2.48,2.06.77,4.86,1.5,8.4,2.21l18.75,3.71c6.6,1.3,12.41,2.92,17.42,4.86,5.01,1.95,9.22,4.33,12.65,7.16,3.42,2.83,5.98,6.25,7.69,10.26,1.71,4.01,2.56,8.78,2.56,14.32,0,12.38-4.63,22.05-13.88,29-9.26,6.96-22.31,10.43-39.17,10.43-7.67,0-14.71-.65-21.13-1.95-6.43-1.3-12.06-2.8-16.89-4.51-4.84-1.71-8.75-3.33-11.76-4.86-3.01-1.53-4.8-2.59-5.39-3.18l12.2-23.34Z" fill="url(#wm)"/>
+        <path d="M805.57,223.53c0-4.6,1.35-7.84,4.07-9.73,2.71-1.88,6.31-2.83,10.79-2.83,3.18,0,6.07.38,8.67,1.15,2.59.77,4.24,1.27,4.95,1.5v23.87h20.34c5.31,0,9.08,1.06,11.32,3.18,2.24,2.12,3.36,5.31,3.36,9.55,0,3.07-.47,5.92-1.42,8.58-.94,2.65-1.65,4.39-2.12,5.22h-31.48v27.77c0,2.71.41,4.86,1.24,6.46.82,1.59,1.86,2.86,3.1,3.8,1.24.95,2.65,1.56,4.24,1.86,1.59.3,3.21.44,4.86.44,3.3,0,6.31-.5,9.02-1.5,2.71-1,4.66-1.86,5.84-2.56l11.14,19.45c-1.06.95-2.59,2.01-4.6,3.18-2.01,1.18-4.42,2.3-7.25,3.36-2.83,1.06-6.01,1.97-9.55,2.74-3.54.77-7.25,1.15-11.14,1.15-11.08,0-19.75-2.92-26-8.75-6.25-5.84-9.37-13.65-9.37-23.43v-74.45Z" fill="url(#wm)"/>
+        <path d="M967.56,327.17c-.71.24-2.3.5-4.77.8-2.48.29-5.57.62-9.28.97-3.71.35-7.96.65-12.73.88-4.77.23-9.82.35-15.12.35-8.96,0-16.39-.8-22.28-2.39-5.9-1.59-10.61-3.74-14.15-6.46-3.54-2.71-6.01-5.86-7.43-9.46-1.41-3.59-2.12-7.4-2.12-11.41,0-10.85,3.48-18.6,10.43-23.26,6.96-4.66,17.98-6.99,33.07-6.99,3.77,0,6.92.06,9.46.18,2.53.12,4.63.3,6.28.53,0-4.13-1.68-7.37-5.04-9.73-3.36-2.36-8.93-3.54-16.71-3.54-3.66,0-6.87.21-9.64.62-2.77.41-5.13.91-7.07,1.5-1.95.59-3.51,1.18-4.69,1.77-1.18.59-2.01,1.06-2.48,1.41-.24-.23-.71-.71-1.42-1.41s-1.41-1.62-2.12-2.74c-.71-1.12-1.36-2.39-1.95-3.8-.59-1.41-.88-2.95-.88-4.6,0-10.26,10.49-15.39,31.48-15.39,6.84,0,13.26.62,19.28,1.86,6.01,1.24,11.23,3.36,15.65,6.37,4.42,3.01,7.9,6.99,10.43,11.94,2.53,4.95,3.8,11.14,3.8,18.57v53.41ZM939.09,290.21c-1.06-.23-2.62-.44-4.69-.62-2.06-.18-5.16-.27-9.28-.27-3.54,0-6.43.3-8.67.88-2.24.59-3.98,1.39-5.22,2.39-1.24,1-2.09,2.15-2.56,3.45-.47,1.3-.71,2.65-.71,4.07,0,1.06.18,2.18.53,3.36.35,1.18,1.12,2.24,2.3,3.18,1.18.95,2.95,1.74,5.31,2.39,2.36.65,5.48.97,9.37.97,3.06,0,5.89-.09,8.49-.27,2.59-.18,4.3-.38,5.13-.62v-18.92Z" fill="url(#wm)"/>
+        <path d="M1068.54,319.92c-1.3.83-3.01,1.83-5.13,3.01-2.12,1.18-4.69,2.3-7.69,3.36-3.01,1.06-6.46,1.97-10.35,2.74-3.89.77-8.2,1.15-12.91,1.15-6.37,0-12.53-1-18.48-3.01-5.95-2-11.17-4.98-15.65-8.93-4.48-3.95-8.08-8.9-10.79-14.86-2.71-5.95-4.07-12.88-4.07-20.78s1.33-14.29,3.98-20.25c2.65-5.95,6.25-10.93,10.79-14.94,4.54-4.01,9.84-7.07,15.92-9.2,6.07-2.12,12.53-3.18,19.37-3.18,6.25,0,12.11.8,17.6,2.39,5.48,1.59,9.58,3.74,12.29,6.46,1.3,1.3,2.33,2.68,3.1,4.16.77,1.48,1.15,3.21,1.15,5.22s-.35,3.83-1.06,5.48c-.71,1.65-1.59,3.13-2.65,4.42-1.06,1.3-2.15,2.45-3.27,3.45-1.12,1-2.09,1.74-2.92,2.21-2.12-2.12-5.07-4.1-8.84-5.92-3.77-1.83-8.25-2.74-13.44-2.74-3.07,0-5.98.47-8.75,1.41-2.77.95-5.19,2.36-7.25,4.24-2.06,1.89-3.71,4.24-4.95,7.07-1.24,2.83-1.86,6.07-1.86,9.73,0,3.89.62,7.22,1.86,9.99,1.24,2.77,2.89,5.04,4.95,6.81,2.06,1.77,4.51,3.07,7.34,3.89,2.83.83,5.84,1.24,9.02,1.24,2.71,0,5.22-.27,7.52-.8,2.3-.53,4.33-1.15,6.1-1.86s3.24-1.38,4.42-2.03c1.18-.65,1.95-1.15,2.3-1.5l12.38,21.58Z" fill="url(#wm)"/>
+        <path d="M1078.62,209.92c0-4.6,1.35-7.84,4.07-9.73,2.71-1.88,6.31-2.83,10.79-2.83,3.18,0,6.07.38,8.67,1.15,2.59.77,4.24,1.27,4.95,1.5v67.47c2.12-1.76,4.39-3.61,6.81-5.55,2.41-1.94,4.77-3.87,7.07-5.81,2.3-1.94,4.48-3.76,6.54-5.46,2.06-1.7,3.74-3.14,5.04-4.32,1.77-1.53,3.33-2.86,4.69-3.98,1.35-1.12,2.77-2.03,4.24-2.74,1.47-.71,3.03-1.24,4.69-1.59,1.65-.35,3.65-.53,6.01-.53s4.54.35,6.54,1.06c2,.71,3.77,1.56,5.31,2.56,1.53,1,2.83,2.06,3.89,3.18,1.06,1.12,1.83,2.09,2.3,2.92-2.24,2.35-5.04,5-8.4,7.94-3.36,2.94-6.84,5.85-10.43,8.73-3.6,2.88-7.07,5.65-10.43,8.29-3.36,2.65-6.1,4.85-8.22,6.61,7.31,6.62,14.71,14.2,22.2,22.77,7.49,8.56,14.24,17.27,20.25,26.13h-35.19c-2.36-3.19-4.95-6.44-7.78-9.75-2.83-3.31-5.72-6.5-8.67-9.57-2.95-3.07-5.84-6-8.67-8.78-2.83-2.78-5.42-5.35-7.78-7.71v35.81h-28.47v-117.78Z" fill="url(#wm)"/>
+      </g>
+    </g>
+  </g>
+</svg><span class="eyebrow">LoboStack Library · 03</span></div>
+ <h1>The Bill Check: <span class="o">where tech bills leak and how to find it in an afternoon.</span></h1>
+ <p class="sub">Telecom, mobility, UCaaS and SaaS seats and cloud. The seven leaks that show up on almost every bill, exactly where to look, how to dispute a charge and how to keep the leaks from coming back.</p>
+<div class="cv"><div class="cvh">Inside: the leak log</div>
+ <table class="log"><tr><th>Vendor</th><th>Finding</th><th>Leak type</th><th>$ / month</th><th>Action</th></tr>
+ <tr><td>Example: Carrier A</td><td>2 POTS lines at closed site</td><td>3. Legacy circuits</td><td>$110</td><td>Verify, cancel</td></tr>
+ <tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr></table>
+ <div class="note">One row per finding, seven leak types and your first afternoon step by step. The example row uses illustrative numbers only.</div></div>
+ <p class="byline">Written for IT leaders at companies of 50 to 1,000 people.</p>
+</header>
+
+<section>
+ <div class="eb">Start here</div>
+ <h2>Why tech bills leak</h2>
+ <p class="lead">Nobody steals from a tech bill. It leaks. A line stays on after someone leaves. A promo credit ends. A circuit outlives the office it served. Each one is small. Together they are a budget line nobody approved.</p>
+ <p>Bills leak for boring reasons. The person who ordered the service left. Finance pays what arrives because the amount looks like last month. The vendor bills what is in its system, not what is in your contract. And most IT teams never get the invoice at all; it goes straight to accounts payable.</p>
+ <p>The good news: the leaks are predictable. The same seven show up on almost every telecom, mobility, seat and cloud bill. Once you know what they look like, one focused afternoon finds most of them.</p>
+ <div class="box"><b>The short version:</b> gather the bills and the rosters, walk each bill type with the checklists on pages 4 and 5, log every finding, then cancel, dispute or renegotiate. Repeat it every quarter with one named owner per vendor. Budgets may be going up, but nobody wants the increase spent on lines no one uses. Software helps at scale (page 12), but it does not know the Denver office closed. You do, so the first pass should be yours.</div>
+</section>
+
+<section class="pb">
+ <div class="eb">Know what you are looking for</div>
+ <h2>The 7 leaks</h2>
+ <p class="lead">Learn these seven and every bill gets easier to read. Most findings in a first bill check fall into one of them.</p>
+ <table class="leak">
+  <tr><th>Leak</th><th style="width:37%">What it looks like on the bill</th><th>Usual cause and fix</th></tr>
+  <tr><td>1. Idle lines</td><td>Mobile lines with zero minutes, texts and data for 60+ days. Hotspots and tablets in a drawer. Toll-free numbers nobody dials.</td><td>Someone left or changed roles and nobody told the carrier. Match each line to a person on the HR roster. Suspend first, cancel after 30 quiet days.</td></tr>
+  <tr><td>2. Unused seats</td><td>UCaaS, Microsoft 365, Zoom, CRM or design licenses assigned to people who left, never logged in or only need a cheaper tier.</td><td>Offboarding removes the login but not the license. Compare the admin portal's last-login report to the roster. Reclaim, downgrade or lower the count at true-up.</td></tr>
+  <tr><td>3. Legacy circuits and POTS</td><td>Copper business lines, T1s, PRIs and old MPLS circuits still billing, often at an old address or a site you moved out of.</td><td>Copper lines run alarms, elevators and fax, so people are afraid to touch them. Trace each one before you cancel (page 9). Many can move to cheaper replacements.</td></tr>
+  <tr><td>4. Taxes and surcharges</td><td>Surcharges that grow faster than service charges. Taxes billed to the wrong address or city. Tax charged on services that should be exempt.</td><td>Wrong service address on the account or a missing exemption certificate. Check the address on file for each account. Ask the carrier how each surcharge is calculated.</td></tr>
+  <tr><td>5. Out-of-contract rates</td><td>A per-line or per-seat price higher than the signed rate. A plan that quietly moved to month-to-month list price when the term ended.</td><td>The contract expired, or an add-on order reset the rate. Put the contract rate next to the billed rate. Dispute the difference back to when it started.</td></tr>
+  <tr><td>6. Duplicate services</td><td>Two conferencing tools, two internet circuits at one site, a UCaaS seat plus a desk phone line for the same person.</td><td>A migration that finished on paper but not on the bill. List services by site and by person. If two do the same job, one goes.</td></tr>
+  <tr><td>7. Credits never applied</td><td>Promo credits, outage credits, porting credits or signing incentives that were promised but never showed up, or stopped early.</td><td>Credits are set up by hand and expire. Pull the order or quote that promised them. Check each bill for the line item and its end date.</td></tr>
+ </table>
+ <div class="box"><b>One more to watch for:</b> charges for services that were cancelled. If you cancelled something in the last year, confirm the charge stopped and the final bill did not carry it forward. This is the easiest dispute to win because you have the cancellation in writing. You do have it in writing, right?</div>
+</section>
+
+<section class="pb">
+ <div class="eb">Where to look</div>
+ <h2>Reading each bill type</h2>
+ <p class="lead">Each bill hides its leaks in a different place. Skip the summary page; that is the vendor's version of the story. The detail is where your money is.</p>
+
+ <h3>Telecom: wireline, internet, circuits and POTS</h3>
+ <table class="bill">
+  <tr><th>Look here</th><th>What to check</th></tr>
+  <tr><td>Account and sub-account list</td><td>Every account number (BAN) and the service address on each. A closed site with an open account is your first finding.</td></tr>
+  <tr><td>Service or equipment detail</td><td>Each phone number (BTN and its working numbers) and each circuit ID. Every one needs a site and a purpose next to it.</td></tr>
+  <tr><td>Monthly recurring charges</td><td>Price per line or circuit against the contract. Look for items described only as a feature code.</td></tr>
+  <tr><td>Taxes, fees and surcharges section</td><td>Compare to the same section six months ago. Ask about anything that changed without a service change.</td></tr>
+  <tr><td>Credits and adjustments</td><td>Promised credits present and still running. One-time credits that never posted.</td></tr>
+  <tr><td>Customer service record (CSR)</td><td>Ask the carrier for it. It lists what is provisioned, which can differ from what the bill summary shows.</td></tr>
+ </table>
+
+ <h3>Mobility</h3>
+ <table class="bill">
+  <tr><th>Look here</th><th>What to check</th></tr>
+  <tr><td>Zero-usage or low-usage report</td><td>Most carrier business portals can run one. Every line with no usage in 60 days goes on the list.</td></tr>
+  <tr><td>Line detail by user</td><td>User name against the HR roster. Lines named "spare," "loaner" or a former employee.</td></tr>
+  <tr><td>Device payment and lease charges</td><td>Installments still billing on lines you plan to cancel. Pay off or move them first so cancelling does not trigger a balance.</td></tr>
+  <tr><td>Add-ons and features</td><td>International plans left on after one trip, device insurance on old phones, extra data on tablets.</td></tr>
+  <tr><td>Plan and pooling</td><td>Lines on old plans that do not share the data pool. Plan changes are often free and quick.</td></tr>
+ </table>
+</section>
+
+<section class="pb">
+ <h3 style="margin-top:0">UCaaS and SaaS seats</h3>
+ <table class="bill">
+  <tr><th>Look here</th><th>What to check</th></tr>
+  <tr><td>Admin portal user and license export</td><td>Every assigned seat with its last login. Match it to the roster. Leavers, never-logged-in users and shared accounts first.</td></tr>
+  <tr><td>Invoice seat count against assigned seats</td><td>Paying for 150 seats with 128 assigned is unassigned shelfware. Lower the count at the next allowed change point.</td></tr>
+  <tr><td>License tier</td><td>Premium tiers given to people who only need the basic one. Common with Microsoft 365, CRM and UCaaS contact center seats.</td></tr>
+  <tr><td>Add-ons, phone numbers and devices</td><td>Calling plans, extra numbers, rented desk phones, recording and storage add-ons for users who left.</td></tr>
+  <tr><td>True-up and renewal terms</td><td>Many seat contracts let you add anytime but only reduce at renewal. Know the date and the notice period.</td></tr>
+  <tr><td>Corporate card statements</td><td>Software bought outside IT. Two tools that do one job is the duplicate leak in its purest form.</td></tr>
+ </table>
+
+ <h3>Cloud: AWS, Azure and Google Cloud</h3>
+ <table class="bill">
+  <tr><th>Look here</th><th>What to check</th></tr>
+  <tr><td>Cost by service, last 3 months</td><td>The top five services usually hold most of the spend. Start there and ask what changed month over month.</td></tr>
+  <tr><td>Cost by tag, project or resource group</td><td>Untagged spend is spend with no owner. Get a name on it before you judge it.</td></tr>
+  <tr><td>Idle and orphaned resources</td><td>Stopped VMs still paying for disks, unattached volumes, old snapshots, idle load balancers, test environments left on.</td></tr>
+  <tr><td>Commitments</td><td>Reserved instances or savings plans that expire soon, or that cover sizes you no longer run.</td></tr>
+  <tr><td>Data transfer and egress</td><td>A jump here often means a backup, sync or log job is moving more than it should.</td></tr>
+  <tr><td>Marketplace and support charges</td><td>Third-party subscriptions billed through the cloud invoice and support tiers bought for a project that ended.</td></tr>
+ </table>
+ <div class="box"><b>Cloud is different:</b> the bill changes every day, so a one-time bill check only finds today's waste. Turn on the built-in budget alerts at the same time and send them to the resource owner, not just to IT.</div>
+</section>
+
+<section class="pb">
+ <div class="eb">Prep: 30 minutes, the day before</div>
+ <h2>What to gather first</h2>
+ <p class="lead">The first afternoon works only if the paper is already on your desk. Ask for these a few days ahead. Most of them come from people outside IT.</p>
+ <ul class="check">
+  <li><b>An AP vendor report for the last 12 months</b> from finance: every payment to every tech vendor, with the GL code. This is your master list. Anything IT has never heard of is a finding.</li>
+  <li><b>The last 3 invoices per vendor</b> with full detail, not the summary page. Ask for the CSV or detail export from the portal where you can get it.</li>
+  <li><b>Contracts, order forms and amendments.</b> The rate you agreed to is in the order form more often than the master agreement.</li>
+  <li><b>Admin access to every vendor portal.</b> If you cannot log in, find out who can. A portal only a former employee could reach is a risk, not just a nuisance.</li>
+  <li><b>The current HR roster plus leavers from the last 12 months.</b> Name, department, location and end date.</li>
+  <li><b>The site list,</b> including sites closed or moved in the last three years and what is still in each building.</li>
+  <li><b>A blank leak log</b> (page 8). One row per finding. Do not fix anything during the bill check; just log it.</li>
+ </ul>
+ <div class="box"><b>If you are new in the seat:</b> ask finance for the AP report first. It takes them minutes and it gives you a vendor list nobody else in IT may have.</div>
+</section>
+
+<section class="pb">
+ <div class="eb">Four hours, step by step</div>
+ <h2>Your first afternoon</h2>
+ <p class="lead">Block the calendar. Close email. Work bill type by bill type and only log what you find. Fixing comes tomorrow.</p>
+ <div class="box"><b>Be realistic about scope:</b> four hours covers a stack with a handful of vendors and a few sites. Bigger stacks need a second pass. Stop at 5:00, note where you got to and finish the remaining vendors in a second afternoon the same week.</div>
+ <div class="time"><div class="clk">1:00-1:30</div><div><h3>Build the vendor list</h3><p>Sort the AP report by vendor and total each one. Mark every vendor as known, unknown or "should be gone." Sort by annual spend so your time goes where the money is.</p></div></div>
+ <div class="time"><div class="clk">1:30-2:15</div><div><h3>Mobility</h3><ul class="dot"><li>Run the zero-usage report and match every line to the roster.</li><li>Flag leavers, spares and lines with no name.</li><li>Note device balances, international plans and insurance on each flagged line.</li></ul></div></div>
+ <div class="time"><div class="clk">2:15-3:00</div><div><h3>Telecom and circuits</h3><ul class="dot"><li>List every account, number and circuit ID with its service address.</li><li>Mark anything at a closed site or with no known purpose.</li><li>Put the billed rate next to the contract rate. Compare surcharges to six months ago.</li><li>Check that promised credits are on the bill.</li></ul></div></div>
+ <div class="time"><div class="clk">3:00-3:45</div><div><h3>UCaaS and SaaS seats</h3><ul class="dot"><li>Export users with last login from each admin portal.</li><li>Match to the roster: leavers, never-logged-in and premium tiers on light users.</li><li>Compare paid seats to assigned seats. Note each true-up date.</li></ul></div></div>
+ <div class="time"><div class="clk">3:45-4:30</div><div><h3>Cloud</h3><ul class="dot"><li>Look at the top five services and the month-over-month change.</li><li>List untagged spend, idle resources and commitments expiring in 90 days.</li><li>Do not delete anything today. Log it with the likely owner.</li></ul></div></div>
+ <div class="time"><div class="clk">4:30-5:00</div><div><h3>Rank and decide</h3><p>For each row in the leak log, estimate the monthly cost and how sure you are. Then pick one action: <b>cancel</b>, <b>dispute</b>, <b>renegotiate</b> or <b>verify</b>. Work the biggest, surest rows first.</p></div></div>
+</section>
+
+<section class="pb">
+ <div class="eb">Template</div>
+ <h2>The leak log</h2>
+ <p class="lead">One row per finding. Copy it into a sheet. This becomes your proof of savings and the agenda for your next vendor call.</p>
+ <div class="fillbox"><table class="log">
+  <tr><th style="width:13%">Vendor</th><th style="width:12%">Account</th><th style="width:22%">Finding</th><th style="width:10%">Leak type</th><th style="width:10%">$ / month</th><th style="width:9%">Since</th><th style="width:12%">Action</th><th>Status</th></tr>
+  <tr><td style="font-size:11.5px;color:var(--sub)">Example: Carrier A</td><td style="font-size:11.5px;color:var(--sub)">BAN ending 4417</td><td style="font-size:11.5px;color:var(--sub)">2 POTS lines at closed site</td><td style="font-size:11.5px;color:var(--sub)">3</td><td style="font-size:11.5px;color:var(--sub)">$110</td><td style="font-size:11.5px;color:var(--sub)">Mar</td><td style="font-size:11.5px;color:var(--sub)">Verify, cancel</td><td style="font-size:11.5px;color:var(--sub)">Traced, no alarm</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+ </table></div>
+ <p class="src" style="margin-top:6px">The example row uses illustrative numbers only.</p>
+ <div class="pcta"><p>Send us one bill. We'll fill this in for you.<span>Free Stack Review. One bill in, a filled-in leak log back.</span></p><a class="btn" href="https://neighborbee.github.io/lobostack-preview/round9.html#audit">Send us one bill</a></div>
+ <div class="two" style="margin-top:14px">
+  <div><h3 style="margin-top:0">How to fill it in</h3><ul class="dot" style="font-size:13.5px"><li><b>$ / month:</b> from the bill, not a guess. If unsure, write "?" and verify.</li><li><b>Since:</b> the first bill the charge appeared on. It sets how far back you can ask for credit.</li><li><b>Leak type:</b> 1 to 7 from page 3. Patterns show you which process is broken.</li></ul></div>
+  <div><h3 style="margin-top:0">What finance wants to see</h3><ul class="dot" style="font-size:13.5px"><li>Monthly savings that recur, kept apart from one-time credits</li><li>The date each saving shows up on a bill</li><li>Anything with a cancellation fee or device balance, before you act</li></ul></div>
+ </div>
+ <div class="box"><b>Example of the math:</b> a finding of $110 a month that has billed since March is two numbers. The recurring saving is $1,320 a year once cancelled. The back credit is whatever the vendor agrees to refund for the months already paid. Report them separately or your CFO will.</div>
+</section>
+
+<section class="pb">
+ <div class="eb">Do no harm</div>
+ <h2>Before you cancel anything</h2>
+ <p class="lead">The fastest way to lose the trust you just earned is to cancel a line that turns out to run the fire alarm. Check these first.</p>
+ <ul class="check">
+  <li><b>Trace every copper line before cancelling.</b> Alarm panels, fire panels, elevator phones, gate entry, postage meters and fax lines often sit on POTS lines with no label. Call the number and walk the building if you have to.</li>
+  <li><b>Check life-safety and 911 first.</b> If a line serves a fire alarm panel, the replacement path (often a cellular or radio communicator) must be approved by your alarm vendor and the local fire authority under NFPA 72 before the copper is cancelled. Elevator emergency phones have their own code rules, so bring in the elevator contractor too. Confirm the 911 address on every remaining line and UCaaS location.</li>
+  <li><b>Know the federal 911 rules for multi-line phone systems.</b> Kari's Law requires direct 911 dialing with no prefix (such as 9) and, where the system can do it, a notice to someone on site when 911 is called. RAY BAUM'S Act requires a dispatchable location (street address plus details such as floor or suite) to go with every 911 call. Check both after any line or seat change.</li>
+  <li><b>Port numbers you want to keep before you cancel the service.</b> A cancelled number can be gone for good. Main numbers, fax numbers on letterhead and toll-free numbers on marketing come first.</li>
+  <li><b>Check for early termination fees and device balances.</b> Read the term. A cancellation that triggers a fee bigger than a year of savings is not a saving.</li>
+  <li><b>Suspend before you cancel when you are unsure.</b> Many carriers allow a short suspension. For seats, remove the license from the user but keep the account for 30 days. If nobody calls, cancel.</li>
+  <li><b>Get the cancel in writing.</b> Order number, effective date and the name of the person who took it. Then check the next two bills to confirm the charge stopped.</li>
+  <li><b>Tell finance.</b> If AP keeps paying a cancelled account's final bill and the bills after it, the vendor will happily keep sending them.</li>
+ </ul>
+</section>
+
+<section class="pb">
+ <div class="eb">Get the money back</div>
+ <h2>How to dispute a charge</h2>
+ <p class="lead">Disputes are won on detail and lost on tone. Be specific, be polite and put everything in writing through the channel your contract names.</p>
+ <ul class="check">
+  <li><b>Read the dispute clause first.</b> Many agreements set a window to dispute a charge, counted from the invoice date and say where disputes must go. Miss the window and you may lose the claim.</li>
+  <li><b>One email per account, one table of line items.</b> Account number, invoice number, line item, amount billed, amount it should be and why.</li>
+  <li><b>Attach the proof.</b> The order form with the agreed rate, the cancellation confirmation or the promise of a credit.</li>
+  <li><b>Ask for three things:</b> a credit for past overcharges, a fix to the bill going forward and a ticket number.</li>
+  <li><b>Do not just short-pay.</b> Check the contract on withholding disputed amounts. Pay the undisputed part on time so late fees and collections never become part of the story.</li>
+ </ul>
+ <div class="mail fillbox"><div class="h">Copy-paste: the dispute email</div>
+  <p><b>Subject:</b> Billing dispute: account <span class="f">[account number]</span>, invoice <span class="f">[invoice number]</span></p>
+  <p>Hello <span class="f">[name]</span>,</p>
+  <p>We are disputing the charges below on account <span class="f">[account number]</span>. This notice is sent under section <span class="f">[section]</span> of our agreement dated <span class="f">[date]</span>.</p>
+  <p><span class="f">[Line item]</span>: billed <span class="f">[$ amount]</span> per month since <span class="f">[month/year]</span>. Contract rate is <span class="f">[$ amount]</span> (order form attached). <br><span class="f">[Line item]</span>: service cancelled on <span class="f">[date]</span>, confirmation <span class="f">[order number]</span> attached, still billing <span class="f">[$ amount]</span> per month.</p>
+  <p>Please (1) credit the overbilled amount of <span class="f">[$ total]</span>, (2) correct the billing going forward and (3) reply with a ticket number and the date the credit will appear. We are paying the undisputed balance on time.</p>
+  <p>Please confirm receipt within five business days.</p>
+  <p>Thank you,<br><span class="f">[Name, title, phone]</span></p>
+ </div>
+ <div class="mail fillbox"><div class="h">Copy-paste: the follow-up if nothing happens</div>
+  <p><b>Subject:</b> Second notice: billing dispute <span class="f">[ticket number]</span>, account <span class="f">[account number]</span></p>
+  <p>Hello <span class="f">[name]</span>,</p>
+  <p>We sent the dispute below on <span class="f">[date]</span> and have not seen a resolution. The charges are still on invoice <span class="f">[invoice number]</span>. Please escalate this to a billing supervisor or our account manager and reply with a resolution date. We will raise this as part of our renewal review on <span class="f">[date]</span>.</p>
+  <p>Thank you,<br><span class="f">[Name]</span></p>
+ </div>
+ <div class="box"><b>Escalation path:</b> billing support, then your account manager, then their manager. Your account rep wants the renewal more than billing wants to defend a mistake. If you have a technology advisor or agent on the account, copy them; chasing this is part of their job.</div>
+</section>
+
+<section class="pb">
+ <div class="eb">Keep it fixed</div>
+ <h2>How to keep the leaks from coming back</h2>
+ <p class="lead">Every leak in this paper is a process gap. The bill check finds the money. An owner and a calendar keep it found.</p>
+ <h3>One owner per vendor</h3>
+ <p>Every vendor gets one named person who reads the bill each month, holds the portal login and knows the renewal date. It does not have to be IT. It does have to be one person, not a team.</p>
+ <table>
+  <tr><th style="width:24%">Who</th><th>Does what</th></tr>
+  <tr><td><b>Vendor owner</b></td><td>Reviews the monthly bill against the last one, owns the portal and the renewal date, opens disputes.</td></tr>
+  <tr><td><b>Approver</b> (IT leader)</td><td>Approves new services, cancellations and renewals. Nothing is ordered without a ticket or PO.</td></tr>
+  <tr><td><b>Finance / AP</b></td><td>Flags any bill that moves more than an agreed amount from last month. Never sets up a new tech vendor without IT.</td></tr>
+  <tr><td><b>HR</b></td><td>Sends every leaver to IT on the same day so lines and seats come off in the same week.</td></tr>
+ </table>
+ <h3>The quarterly bill check (60 minutes)</h3>
+ <ul class="check">
+  <li>Re-run the zero-usage mobility report and the last-login seat reports. Match to the roster.</li>
+  <li>Compare each vendor's last bill to the one from three months ago. Explain every change.</li>
+  <li>Confirm last quarter's cancels and disputes actually hit the bill.</li>
+  <li>Check credits that should be running and when they end.</li>
+  <li>Review cloud spend by owner and any budget alerts that fired.</li>
+  <li>Look at the renewal calendar for the next 180 days. Anything inside its notice window gets a decision.</li>
+  <li>Send a one-paragraph note to finance: found, fixed, pending.</li>
+ </ul>
+ <div class="box"><b>Make offboarding do the work:</b> add "remove mobile line, UCaaS seat and paid licenses" to the leaver checklist with the vendor owner as the assignee. That one step closes leaks 1 and 2 at the source.</div>
+</section>
+
+<section class="pb">
+ <div class="eb">Do it yourself or get help</div>
+ <h2>When a bill recovery partner or TEM makes sense</h2>
+ <p class="lead">The afternoon bill check works for most companies in this size range. At some point the volume, the history or the time it takes outgrows one person's afternoon.</p>
+ <div class="two">
+  <div class="card b"><h3>Do it yourself when</h3><ul class="dot"><li>A handful of carriers and accounts</li><li>One or two sites</li><li>Seats managed in a few admin portals</li><li>Someone can own the quarterly check</li></ul></div>
+  <div class="card"><h3>Bring in a partner when</h3><ul class="dot"><li>Many sites, accounts or carriers</li><li>Years of history nobody has reviewed</li><li>A merger, closure or big migration</li><li>Back credits worth chasing at volume</li><li>Nobody has time for the quarterly check</li></ul></div>
+ </div>
+ <h3>Know which tool does what</h3>
+ <p><b>Bill recovery partners</b> (often called bill audit firms) review past invoices and recover overcharges, often for a share of what they find. <b>Telecom expense management (TEM)</b> platforms load invoices every month, keep an inventory and flag changes. <b>SaaS management</b> tools track seats and logins. <b>Cloud cost (FinOps)</b> tools watch cloud spend daily. <b>Technology advisors</b> help with contracts, renewals and vendor choice. Expense management is one of these tools, not the whole answer. None of them replaces an owner per vendor.</p>
+ <h3>Questions to ask any bill recovery or TEM partner</h3>
+ <ul class="check">
+  <li>How are you paid: a flat fee, a subscription or a share of savings? If a share, for how many months and on what?</li>
+  <li>How do you define a saving: recurring, one-time credit or cost avoided? Who signs off that it is real?</li>
+  <li>Do you need a letter of authorization to talk to our carriers? Can you make changes without our written approval?</li>
+  <li>Which bill types do you cover: telecom, mobility, seats, cloud?</li>
+  <li>Who owns the inventory and data if we stop working together and in what format do we get it?</li>
+  <li>What do you need from us each month and who on your side do we call?</li>
+ </ul>
+</section>
+
+<section class="pb">
+ <div class="eb">Three seats, three takes</div>
+ <h2>How each role should read this</h2>
+ <div class="role"><h3>If you're the CIO</h3><p>Do not run the bill check yourself. Sponsor it, then ask for the leak log and one number: recurring monthly savings, kept apart from one-time credits. Your real job is the control that stops the leaks, so make "one owner per vendor" and "no tech service without a ticket or PO" policy, not a suggestion. Take the quarterly summary to the CFO yourself. A clean bill story buys credibility for the budget asks that matter.</p></div>
+ <div class="role b"><h3>If you're the VP of IT</h3><p>Multiple sites are where the leaks hide: closed offices still billing, a backup circuit nobody remembers, copper lines under an alarm panel. Run the bill check site by site, with a local contact at each one who can walk the building. Split ownership by vendor, not by site, so one person sees the whole carrier bill. Line up big findings against the renewal calendar; a leak log is your best leverage in a renegotiation.</p></div>
+ <div class="role"><h3>If you're the Director of IT</h3><p>This is the fastest way to learn the stack you just inherited. Ask finance for the AP report in week one, run your first afternoon bill check within your first month and bring the leak log to your boss with three fixes already done. Be careful: suspend before you cancel and trace every copper line. One safe, visible win beats ten risky ones. Then put the quarterly check on your calendar before anything else fills it.</p></div>
+ <div class="box"><b>For all three:</b> the first bill check finds the money. The quarterly check is what stops next year's bill check from finding the same things again.</div>
+
+ <div class="cta">
+  <h2>Want this done for you?</h2>
+  <p>A free Stack Review gives you one page with every vendor, every renewal date, a bill check and your top 3 moves.</p>
+  <a class="btn" href="https://neighborbee.github.io/lobostack-preview/round9.html#audit">Book a free Stack Review</a>
+  <div class="credit"><div class="credit"><svg id="fLayer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" height="30" width="70" viewBox="0 0 1175.18 507.17">
+  <defs>
+<linearGradient id="fwm" gradientUnits="userSpaceOnUse" x1="260" y1="330" x2="1175" y2="200"><stop offset="0" stop-color="#5BC0F8"/><stop offset=".35" stop-color="#2768F4"/><stop offset=".7" stop-color="#694BDF"/><stop offset="1" stop-color="#E8622C"/></linearGradient>
+<linearGradient id="fbig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A63C9"/><stop offset="1" stop-color="#2768F4"/></linearGradient>
+<linearGradient id="fpur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6A6FE8"/><stop offset="1" stop-color="#694BDF"/></linearGradient>
+</defs><g id="fLayer_1-2" data-name="Layer 1">
+    <g>
+      <g>
+        <path d="M112.86,344.09l-.34.24c-.89.62-1.88.98-2.89,1.08-.2.02-.4.04-.6.04s-.38-.01-.57-.02c-.12-.01-.22-.02-.33-.05-.7-.1-1.37-.32-1.99-.66-.15-.07-.29-.16-.43-.26-.05-.02-.1-.06-.13-.09-.17-.11-.32-.23-.46-.35-.06-.05-.11-.09-.16-.13-.16-.15-.31-.29-.45-.45-.17-.18-.33-.39-.48-.6-.32-.46-.57-.95-.74-1.45-.09-.22-.15-.46-.21-.68l-22.17-83.19-29.64-111.25c4.13-.53,8.1-1.6,11.81-3.15l29.55,110.91,20.07,75.33,2.25,8.43c.64,2.41-.24,4.86-2.06,6.33Z" fill="#3A4A7A"/>
+        <path d="M109.02,345.44c-1.93,0-3.82-.91-5.01-2.61-1.93-2.76-1.26-6.57,1.51-8.5L511.72,50.53c2.76-1.93,6.57-1.26,8.5,1.51s1.26,6.57-1.51,8.5L112.52,344.34c-1.07.74-2.28,1.1-3.49,1.1Z" fill="#3A4A7A"/>
+        <path d="M520.98,57.57c-.09.22-.17.44-.28.66l-.07.15-24.31,49.38-66.56,135.21-11.92,24.23c-1.84-1.86-3.99-3.33-6.45-4.42-1.38-.61-2.83-1.05-4.34-1.33l11.53-23.43,66.78-135.65,13.89-28.23,10.49-21.3c.46-.94,1.14-1.71,1.93-2.27.43-.32.9-.56,1.39-.74.11-.05.23-.09.35-.12.11-.04.22-.07.34-.1,1.36-.33,2.82-.21,4.17.45.04.02.09.04.12.06.16.09.31.17.45.26.81.51,1.47,1.2,1.93,1.98.15.24.28.49.39.75.06.13.11.27.16.4.05.12.09.26.12.38.11.39.18.79.22,1.2.05.82-.05,1.67-.34,2.49Z" fill="#3A4A7A"/>
+        <path d="M519.82,409.08l-.07.09c-.27.31-.57.56-.88.79-.11.09-.23.16-.34.23-.2.13-.39.24-.6.34-.16.09-.33.16-.5.22-.1.05-.21.09-.31.11-.09.02-.16.05-.24.07-.17.05-.33.09-.5.12-.17.04-.35.06-.53.07-.21.02-.42.04-.62.04s-.42-.01-.62-.04c-.24-.02-.49-.06-.73-.12-.24-.05-.49-.12-.72-.21-.21-.07-.4-.16-.6-.26-.06-.02-.11-.05-.16-.09-.21-.1-.4-.22-.6-.35-.13-.09-.27-.18-.39-.29-.1-.07-.2-.15-.28-.23-.17-.15-.32-.31-.46-.46l-13.44-14.62-66.18-72.06-18.16-19.77c1.91-1.01,3.6-2.3,5.11-3.84,1.38-1.43,2.54-3.08,3.44-4.93l19.05,20.75,65.71,71.58,8.99,9.78,4.53,4.93c2.14,2.32,2.13,5.84.1,8.15Z" fill="#3A4A7A"/>
+        <path d="M609.64,309.34l-11.4,13.26-65.08,71.77-13.34,14.71-.07.09c-.27.31-.57.56-.88.79-.11.09-.23.16-.34.23-.2.13-.39.24-.6.34-.16.09-.33.16-.5.22-.1.05-.21.09-.31.11-.09.02-.16.05-.24.07-.17.05-.33.09-.5.12-.17.04-.34.06-.53.07-.21.02-.42.04-.62.04s-.42-.01-.62-.04c-.12-.01-.24-.02-.37-.05-.12-.02-.24-.05-.37-.07-.24-.05-.49-.12-.72-.21-.21-.07-.4-.16-.6-.26-.26-.12-.51-.27-.76-.44-.13-.09-.27-.18-.39-.29-.1-.07-.2-.15-.28-.23-.17-.15-.32-.31-.46-.46-2.05-2.31-2.08-5.83.04-8.16l4.49-4.96,8.93-9.84,64.65-71.28,12.3-14.24c.89,1.81,2.03,3.41,3.38,4.8,1.53,1.58,3.26,2.89,5.19,3.91Z" fill="#3A4A7A"/>
+        <path d="M727.72,417.78l10.99,15.68c-3.93,1.42-7.38,3.86-9.99,7.02l-10.99-15.68-69.65-99.33-15.17-21.64c.37-.13.73-.28,1.09-.44,2.53-1.11,4.73-2.64,6.6-4.57.73-.76,1.4-1.56,2-2.44l15.85,22.61,69.27,98.79Z" fill="#3A4A7A"/>
+        <path d="M1059.64,128.49c1.92,3.91,5.18,6.77,8.95,8.3l-110.95,120.64-24.13,26.24-25.53,5.33-8.27,31.43-118.71,129.07c-2.23-3.62-5.36-6.44-8.96-8.29l118.37-128.71,12.88-29.9,38.14-10.35,8.13-24.06,110.09-119.7Z" fill="#3A4A7A"/>
+      </g>
+      <g>
+        <circle cx="515.22" cy="55.54" r="55.54" fill="url(#fpur)"/>
+        <circle cx="109.02" cy="330.39" r="78.11" fill="url(#fbig)"/>
+        <path d="M45.55,55.54C20.43,55.54,0,75.96,0,101.07s20.43,45.53,45.55,45.53c1.93,0,3.84-.12,5.7-.35,4.13-.53,8.1-1.6,11.81-3.15,16.44-6.88,28.02-23.12,28.02-42.03,0-25.11-20.43-45.53-45.53-45.53ZM55.84,115.99c-2.92,2.04-6.47,3.22-10.3,3.22-.51,0-1.01-.02-1.51-.07-9.3-.76-16.62-8.57-16.62-18.06,0-10,8.13-18.14,18.14-18.14s18.13,8.13,18.13,18.14c0,6.18-3.1,11.64-7.83,14.91Z" fill="#2768F4"/>
+        <circle cx="1078.62" cy="111.07" r="31.45" fill="#E8622C"/>
+        <circle cx="515.22" cy="405.06" r="20.88" fill="#2768F4"/>
+        <path d="M799.42,454.66c-1.05-4.01-2.69-7.78-4.81-11.22-7.37-11.98-20.62-19.99-35.69-19.99-6.74,0-13.12,1.6-18.76,4.45-3.66,1.84-7.04,4.23-9.99,7.02-8.06,7.63-13.11,18.43-13.11,30.39,0,23.08,18.79,41.87,41.86,41.87s41.87-18.79,41.87-41.87c0-3.68-.48-7.24-1.37-10.64ZM758.91,488.38c-12.71,0-23.07-10.36-23.07-23.08,0-5.58,1.99-10.71,5.31-14.71,2.61-3.16,6.06-5.61,9.99-7.02,2.43-.87,5.04-1.34,7.77-1.34,7.3,0,13.84,3.41,18.06,8.73,2.53,3.16,4.24,7.01,4.8,11.22.15,1.01.22,2.05.22,3.11,0,12.73-10.36,23.08-23.09,23.08Z" fill="#E8622C"/>
+      </g>
+      <g>
+        <path d="M258.93,327.7v-108.23c0-4.83,1.41-8.22,4.24-10.17s6.54-2.92,11.14-2.92c3.42,0,6.46.41,9.11,1.24,2.65.83,4.33,1.36,5.04,1.59v90.9h51.03c2.78,0,5.03,2.25,5.03,5.03v22.56h-85.6Z" fill="url(#fwm)"/>
+        <path d="M348.06,282.6c0-6.84,1.3-13.14,3.89-18.92,2.59-5.78,6.16-10.79,10.7-15.03,4.54-4.24,9.82-7.57,15.83-9.99,6.01-2.42,12.5-3.63,19.45-3.63s13.29,1.21,19.37,3.63c6.07,2.42,11.38,5.75,15.92,9.99,4.54,4.24,8.1,9.26,10.7,15.03,2.59,5.78,3.89,12.09,3.89,18.92s-1.3,13.15-3.89,18.92c-2.6,5.78-6.16,10.79-10.7,15.03-4.54,4.24-9.85,7.58-15.92,9.99-6.07,2.42-12.53,3.63-19.37,3.63s-13.44-1.21-19.45-3.63c-6.01-2.41-11.29-5.75-15.83-9.99-4.54-4.24-8.11-9.25-10.7-15.03-2.59-5.78-3.89-12.08-3.89-18.92ZM397.94,304.71c2.95,0,5.69-.56,8.22-1.68,2.53-1.12,4.75-2.65,6.63-4.6,1.88-1.95,3.33-4.27,4.33-6.99,1-2.71,1.5-5.66,1.5-8.84s-.5-6.13-1.5-8.84c-1-2.71-2.45-5.04-4.33-6.99-1.89-1.95-4.1-3.48-6.63-4.6-2.54-1.12-5.28-1.68-8.22-1.68s-5.84.56-8.31,1.68c-2.48,1.12-4.66,2.65-6.54,4.6-1.89,1.95-3.33,4.27-4.33,6.99-1,2.71-1.5,5.66-1.5,8.84s.5,6.13,1.5,8.84c1,2.71,2.45,5.04,4.33,6.99,1.88,1.95,4.07,3.48,6.54,4.6,2.48,1.12,5.24,1.68,8.31,1.68Z" fill="url(#fwm)"/>
+        <path d="M461.6,209.92c0-4.6,1.35-7.84,4.07-9.73,2.71-1.88,6.31-2.83,10.79-2.83,3.18,0,6.04.38,8.58,1.15,2.53.77,4.16,1.27,4.86,1.5v44.74c2.12-2.12,5.33-4.27,9.64-6.46,4.3-2.18,9.75-3.27,16.36-3.27,6.01,0,11.67,1.15,16.98,3.45,5.31,2.3,9.93,5.51,13.88,9.64,3.95,4.13,7.07,9.11,9.37,14.94,2.3,5.84,3.45,12.35,3.45,19.54s-1.24,13.56-3.71,19.45c-2.48,5.9-5.9,10.91-10.26,15.03-4.36,4.13-9.52,7.34-15.47,9.64-5.95,2.3-12.41,3.45-19.37,3.45-8.49,0-16.21-1.53-23.17-4.6-6.96-3.06-12.68-7.54-17.15-13.44-2.83-3.77-5.01-8.43-6.54-13.97-1.53-5.54-2.3-12.08-2.3-19.63v-68.62ZM510.06,304c5.89,0,10.76-1.95,14.59-5.84,3.83-3.89,5.75-9.02,5.75-15.39s-1.92-11.58-5.75-15.65c-3.83-4.07-8.7-6.1-14.59-6.1-2.95,0-5.66.56-8.14,1.68-2.48,1.12-4.63,2.65-6.45,4.6-1.83,1.95-3.24,4.24-4.24,6.9-1,2.65-1.5,5.51-1.5,8.58,0,6.6,1.92,11.79,5.75,15.56,3.83,3.77,8.69,5.66,14.59,5.66Z" fill="url(#fwm)"/>
+        <path d="M571.95,282.6c0-6.84,1.3-13.14,3.89-18.92,2.59-5.78,6.16-10.79,10.7-15.03,4.54-4.24,9.82-7.57,15.83-9.99,6.01-2.42,12.5-3.63,19.45-3.63s13.29,1.21,19.37,3.63c6.07,2.42,11.38,5.75,15.92,9.99,4.54,4.24,8.1,9.26,10.7,15.03,2.59,5.78,3.89,12.09,3.89,18.92s-1.3,13.15-3.89,18.92c-2.6,5.78-6.16,10.79-10.7,15.03-4.54,4.24-9.85,7.58-15.92,9.99-6.07,2.42-12.53,3.63-19.37,3.63s-13.44-1.21-19.45-3.63c-6.01-2.41-11.29-5.75-15.83-9.99-4.54-4.24-8.11-9.25-10.7-15.03-2.59-5.78-3.89-12.08-3.89-18.92ZM621.83,304.71c2.95,0,5.69-.56,8.22-1.68,2.53-1.12,4.75-2.65,6.63-4.6,1.88-1.95,3.33-4.27,4.33-6.99,1-2.71,1.5-5.66,1.5-8.84s-.5-6.13-1.5-8.84c-1-2.71-2.45-5.04-4.33-6.99-1.89-1.95-4.1-3.48-6.63-4.6-2.54-1.12-5.28-1.68-8.22-1.68s-5.84.56-8.31,1.68c-2.48,1.12-4.66,2.65-6.54,4.6-1.89,1.95-3.33,4.27-4.33,6.99-1,2.71-1.5,5.66-1.5,8.84s.5,6.13,1.5,8.84c1,2.71,2.45,5.04,4.33,6.99,1.88,1.95,4.07,3.48,6.54,4.6,2.48,1.12,5.24,1.68,8.31,1.68Z" fill="url(#fwm)"/>
+        <path d="M695.39,293.04c.71.59,2.3,1.5,4.77,2.74,2.48,1.24,5.6,2.48,9.37,3.71,3.77,1.24,8.14,2.36,13.09,3.36,4.95,1,10.32,1.5,16.09,1.5,4.71,0,8.49-.32,11.32-.97,2.83-.65,5.01-1.5,6.54-2.56,1.53-1.06,2.53-2.27,3.01-3.63.47-1.35.71-2.74.71-4.16,0-2.83-1.15-5.16-3.45-6.99-2.3-1.83-6.57-3.27-12.82-4.33l-18.04-3.18c-4.72-.82-9.43-2-14.15-3.54-4.72-1.53-8.93-3.65-12.65-6.37-3.71-2.71-6.75-6.19-9.11-10.43-2.36-4.24-3.54-9.49-3.54-15.74,0-5.42,1-10.52,3.01-15.3,2-4.77,5.07-8.93,9.2-12.47,4.13-3.54,9.34-6.34,15.65-8.4,6.31-2.06,13.71-3.09,22.19-3.09,6.13,0,11.5.33,16.09.97,4.6.65,8.55,1.45,11.85,2.39,3.3.95,5.98,1.89,8.05,2.83,2.06.95,3.57,1.71,4.51,2.3,2,1.18,3.92,2.8,5.75,4.86,1.83,2.06,2.74,4.51,2.74,7.34,0,2.01-.35,3.92-1.06,5.75-.71,1.83-1.56,3.51-2.56,5.04-1,1.53-2.09,2.86-3.27,3.98-1.18,1.12-2.18,1.98-3.01,2.56-1.18-1.18-2.95-2.5-5.31-3.98-2.36-1.47-5.19-2.8-8.49-3.98-3.3-1.18-7.07-2.18-11.32-3.01-4.24-.82-8.78-1.24-13.62-1.24s-8.25.38-10.96,1.15c-2.71.77-4.75,1.71-6.1,2.83-1.36,1.12-2.24,2.39-2.65,3.8-.41,1.41-.62,2.71-.62,3.89,0,1.06.15,2.06.44,3.01.29.95,1,1.86,2.12,2.74,1.12.88,2.71,1.71,4.77,2.48,2.06.77,4.86,1.5,8.4,2.21l18.75,3.71c6.6,1.3,12.41,2.92,17.42,4.86,5.01,1.95,9.22,4.33,12.65,7.16,3.42,2.83,5.98,6.25,7.69,10.26,1.71,4.01,2.56,8.78,2.56,14.32,0,12.38-4.63,22.05-13.88,29-9.26,6.96-22.31,10.43-39.17,10.43-7.67,0-14.71-.65-21.13-1.95-6.43-1.3-12.06-2.8-16.89-4.51-4.84-1.71-8.75-3.33-11.76-4.86-3.01-1.53-4.8-2.59-5.39-3.18l12.2-23.34Z" fill="url(#fwm)"/>
+        <path d="M805.57,223.53c0-4.6,1.35-7.84,4.07-9.73,2.71-1.88,6.31-2.83,10.79-2.83,3.18,0,6.07.38,8.67,1.15,2.59.77,4.24,1.27,4.95,1.5v23.87h20.34c5.31,0,9.08,1.06,11.32,3.18,2.24,2.12,3.36,5.31,3.36,9.55,0,3.07-.47,5.92-1.42,8.58-.94,2.65-1.65,4.39-2.12,5.22h-31.48v27.77c0,2.71.41,4.86,1.24,6.46.82,1.59,1.86,2.86,3.1,3.8,1.24.95,2.65,1.56,4.24,1.86,1.59.3,3.21.44,4.86.44,3.3,0,6.31-.5,9.02-1.5,2.71-1,4.66-1.86,5.84-2.56l11.14,19.45c-1.06.95-2.59,2.01-4.6,3.18-2.01,1.18-4.42,2.3-7.25,3.36-2.83,1.06-6.01,1.97-9.55,2.74-3.54.77-7.25,1.15-11.14,1.15-11.08,0-19.75-2.92-26-8.75-6.25-5.84-9.37-13.65-9.37-23.43v-74.45Z" fill="url(#fwm)"/>
+        <path d="M967.56,327.17c-.71.24-2.3.5-4.77.8-2.48.29-5.57.62-9.28.97-3.71.35-7.96.65-12.73.88-4.77.23-9.82.35-15.12.35-8.96,0-16.39-.8-22.28-2.39-5.9-1.59-10.61-3.74-14.15-6.46-3.54-2.71-6.01-5.86-7.43-9.46-1.41-3.59-2.12-7.4-2.12-11.41,0-10.85,3.48-18.6,10.43-23.26,6.96-4.66,17.98-6.99,33.07-6.99,3.77,0,6.92.06,9.46.18,2.53.12,4.63.3,6.28.53,0-4.13-1.68-7.37-5.04-9.73-3.36-2.36-8.93-3.54-16.71-3.54-3.66,0-6.87.21-9.64.62-2.77.41-5.13.91-7.07,1.5-1.95.59-3.51,1.18-4.69,1.77-1.18.59-2.01,1.06-2.48,1.41-.24-.23-.71-.71-1.42-1.41s-1.41-1.62-2.12-2.74c-.71-1.12-1.36-2.39-1.95-3.8-.59-1.41-.88-2.95-.88-4.6,0-10.26,10.49-15.39,31.48-15.39,6.84,0,13.26.62,19.28,1.86,6.01,1.24,11.23,3.36,15.65,6.37,4.42,3.01,7.9,6.99,10.43,11.94,2.53,4.95,3.8,11.14,3.8,18.57v53.41ZM939.09,290.21c-1.06-.23-2.62-.44-4.69-.62-2.06-.18-5.16-.27-9.28-.27-3.54,0-6.43.3-8.67.88-2.24.59-3.98,1.39-5.22,2.39-1.24,1-2.09,2.15-2.56,3.45-.47,1.3-.71,2.65-.71,4.07,0,1.06.18,2.18.53,3.36.35,1.18,1.12,2.24,2.3,3.18,1.18.95,2.95,1.74,5.31,2.39,2.36.65,5.48.97,9.37.97,3.06,0,5.89-.09,8.49-.27,2.59-.18,4.3-.38,5.13-.62v-18.92Z" fill="url(#fwm)"/>
+        <path d="M1068.54,319.92c-1.3.83-3.01,1.83-5.13,3.01-2.12,1.18-4.69,2.3-7.69,3.36-3.01,1.06-6.46,1.97-10.35,2.74-3.89.77-8.2,1.15-12.91,1.15-6.37,0-12.53-1-18.48-3.01-5.95-2-11.17-4.98-15.65-8.93-4.48-3.95-8.08-8.9-10.79-14.86-2.71-5.95-4.07-12.88-4.07-20.78s1.33-14.29,3.98-20.25c2.65-5.95,6.25-10.93,10.79-14.94,4.54-4.01,9.84-7.07,15.92-9.2,6.07-2.12,12.53-3.18,19.37-3.18,6.25,0,12.11.8,17.6,2.39,5.48,1.59,9.58,3.74,12.29,6.46,1.3,1.3,2.33,2.68,3.1,4.16.77,1.48,1.15,3.21,1.15,5.22s-.35,3.83-1.06,5.48c-.71,1.65-1.59,3.13-2.65,4.42-1.06,1.3-2.15,2.45-3.27,3.45-1.12,1-2.09,1.74-2.92,2.21-2.12-2.12-5.07-4.1-8.84-5.92-3.77-1.83-8.25-2.74-13.44-2.74-3.07,0-5.98.47-8.75,1.41-2.77.95-5.19,2.36-7.25,4.24-2.06,1.89-3.71,4.24-4.95,7.07-1.24,2.83-1.86,6.07-1.86,9.73,0,3.89.62,7.22,1.86,9.99,1.24,2.77,2.89,5.04,4.95,6.81,2.06,1.77,4.51,3.07,7.34,3.89,2.83.83,5.84,1.24,9.02,1.24,2.71,0,5.22-.27,7.52-.8,2.3-.53,4.33-1.15,6.1-1.86s3.24-1.38,4.42-2.03c1.18-.65,1.95-1.15,2.3-1.5l12.38,21.58Z" fill="url(#fwm)"/>
+        <path d="M1078.62,209.92c0-4.6,1.35-7.84,4.07-9.73,2.71-1.88,6.31-2.83,10.79-2.83,3.18,0,6.07.38,8.67,1.15,2.59.77,4.24,1.27,4.95,1.5v67.47c2.12-1.76,4.39-3.61,6.81-5.55,2.41-1.94,4.77-3.87,7.07-5.81,2.3-1.94,4.48-3.76,6.54-5.46,2.06-1.7,3.74-3.14,5.04-4.32,1.77-1.53,3.33-2.86,4.69-3.98,1.35-1.12,2.77-2.03,4.24-2.74,1.47-.71,3.03-1.24,4.69-1.59,1.65-.35,3.65-.53,6.01-.53s4.54.35,6.54,1.06c2,.71,3.77,1.56,5.31,2.56,1.53,1,2.83,2.06,3.89,3.18,1.06,1.12,1.83,2.09,2.3,2.92-2.24,2.35-5.04,5-8.4,7.94-3.36,2.94-6.84,5.85-10.43,8.73-3.6,2.88-7.07,5.65-10.43,8.29-3.36,2.65-6.1,4.85-8.22,6.61,7.31,6.62,14.71,14.2,22.2,22.77,7.49,8.56,14.24,17.27,20.25,26.13h-35.19c-2.36-3.19-4.95-6.44-7.78-9.75-2.83-3.31-5.72-6.5-8.67-9.57-2.95-3.07-5.84-6-8.67-8.78-2.83-2.78-5.42-5.35-7.78-7.71v35.81h-28.47v-117.78Z" fill="url(#fwm)"/>
+      </g>
+    </g>
+  </g>
+</svg><span>LoboStack · Anthony Lobosco</span></div>
+ </div>
+</section>
+
+</div></body></html>
