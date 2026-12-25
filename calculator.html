@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoboStack · Notice-Date Calculator</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F3A;--ink:#14213D;--sub:#3A4A7A;--line:#D5DDEA;--or:#E8622C;--blue:#2768F4;--bg:#F5F7FB}
+*{box-sizing:border-box}body{margin:0;font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.lm{padding:84px 24px;background:linear-gradient(180deg,#F5F7FB 0%,#fff 100%)}
+.in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+.in>div:first-child{padding-top:28px}
+@media(max-width:900px){.in{grid-template-columns:1fr;gap:28px}.lm{padding:56px 18px}}
+.k{font-size:12px;letter-spacing:.16em;font-weight:800;color:var(--sub);text-transform:uppercase}
+h2{font-size:52px;line-height:1.04;letter-spacing:-1.6px;margin:12px 0 16px;font-weight:800;color:var(--navy)}
+h2 span{color:var(--or)}
+@media(max-width:900px){h2{font-size:36px}}
+.lead{font-size:19px;line-height:1.5;color:var(--sub);margin:0 0 22px;max-width:480px}
+.pts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.pts li{display:flex;gap:10px;font-weight:600;font-size:15.5px}
+.pts li:before{content:"✓";color:#fff;background:#2E9E62;border-radius:50%;width:22px;height:22px;flex:0 0 22px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(11,31,58,.14);overflow:hidden}
+.ch{background:var(--navy);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}
+.ch b{font-size:17px}.ch small{font-size:11px;letter-spacing:.12em;color:#9FB3CF;font-weight:800}
+.bd{padding:22px 24px 24px}
+.row{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;margin-bottom:10px;align-items:end}
+@media(max-width:560px){.row{grid-template-columns:1fr 1fr}.row .nm{grid-column:1/-1}}
+label{display:block;font-size:11.5px;font-weight:800;color:var(--sub);letter-spacing:.04em;margin-bottom:5px;text-transform:uppercase}
+input,select{width:100%;font:600 15px "Plus Jakarta Sans",sans-serif;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff}
+input:focus,select:focus{outline:none;border-color:var(--blue)}
+.add{background:none;border:0;color:var(--blue);font:700 14px "Plus Jakarta Sans";cursor:pointer;padding:4px 0 14px}
+.res{display:grid;gap:10px;margin:4px 0 10px}
+.r{border-radius:14px;padding:14px 16px;display:flex;gap:14px;align-items:center;border:1px solid var(--line);background:#F8FAFD}
+.r .d{min-width:64px;text-align:center;border-radius:12px;padding:8px 6px;color:#fff;font-weight:800;line-height:1}
+.r .d b{display:block;font-size:26px}.r .d span{font-size:10px;letter-spacing:.1em}
+.r.hot{background:#FDF0EC;border-color:#F6C9B8}.r.hot .d{background:#D9462B}
+.r.warm{background:#FFF7E8;border-color:#F2DDB0}.r.warm .d{background:#C98A16}
+.r.ok{background:#EDF8F2;border-color:#C5E8D4}.r.ok .d{background:#2E9E62}
+.r .t{font-size:14.5px}.r .t b{font-size:16px;color:var(--navy)}
+.r .t .w{color:#8A5A00;font-size:12.5px;font-weight:700;margin-top:2px}
+.cal{margin-left:auto;font:700 12.5px "Plus Jakarta Sans";color:var(--blue);background:#fff;border:1.5px solid #CFDCF8;border-radius:10px;padding:7px 10px;white-space:nowrap;cursor:pointer}
+.gate{position:relative}.lockwrap{position:relative;min-height:190px}
+.res.lock{filter:blur(7px);pointer-events:none;user-select:none;opacity:.75}
+.gf{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;background:rgba(255,255,255,.55);padding:18px 18px;border-radius:14px}
+.gate.open .res{filter:none;opacity:1;pointer-events:auto}.gate.open .gf{display:none}.gate.open .lockwrap{min-height:0}
+.gh{margin:0;font-size:20px;font-weight:800;color:var(--navy)}
+.gs{margin:4px 0 12px;font-size:14px;color:var(--sub)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.em{border-top:1px dashed var(--line);padding-top:16px}
+.em p{margin:0 0 10px;font-weight:700;color:var(--navy)}
+.ef{display:flex;gap:10px}@media(max-width:560px){.ef{flex-direction:column}}
+.btn{background:var(--or);color:#fff;border:0;border-radius:12px;padding:12px 18px;font:800 15px "Plus Jakarta Sans";cursor:pointer;white-space:nowrap;box-shadow:0 8px 18px rgba(232,98,44,.3)}
+.fine{font-size:12px;color:#6B7A99;margin-top:8px}
+.nx{max-width:1120px;margin:30px auto 0;background:var(--navy);color:#fff;border-radius:18px;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.nx b{font-size:17px}.nx span{color:#C9D6EA;font-size:14.5px}
+.nx a{background:var(--or);color:#fff;text-decoration:none;border-radius:12px;padding:11px 16px;font-weight:800;font-size:14.5px}
+@media(max-width:560px){.r{flex-wrap:wrap}.r .t{flex:1 1 0}.cal{margin-left:78px}}
+.tag{display:table;background:#FDEDE6;color:#B4441F;font-size:11px;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:4px 10px;margin-bottom:6px}
+</style></head><body>
+<section class="lm" id="notice">
+ <div class="in">
+  <div>
+   <div class="k">Renewal Watch · Notice-Date Calculator</div>
+   <h2>Find your last day<br><span>to give notice.</span></h2>
+   <p class="lead">Enter your contract end date and notice period. Get the exact deadline and a reminder before it passes.</p>
+   <ul class="pts">
+    <li>Your first date shows right away</li>
+    <li>Check every contract: internet, phones, mobile, security, IT</li>
+    <li>A calendar file and a reminder before each one</li>
+   </ul>
+  </div>
+  <div class="card">
+   <div class="ch"><b>Notice-Date Calculator</b><small>COMPLIMENTARY</small></div>
+   <div class="bd">
+    <div id="rows"></div>
+    <button class="add" id="add">+ Add another contract</button>
+    <div class="gate" id="gate">
+     <div class="res" id="res1"></div>
+     <div class="lockwrap">
+      <div class="res lock" id="res"></div>
+      <div class="gf" id="gf">
+       <p class="gh"><span id="cnt">2</span> more notice dates are ready.</p>
+       <p class="gs">Get every date, a calendar file, a reminder before each one and the Renewal Watch List.</p>
+       <div class="ef"><input type="email" id="em" placeholder="Work email" aria-label="Work email" autocomplete="email"><input type="text" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true"><button class="btn" id="go">Show my other dates</button></div>
+       <div class="fine" id="msg">One reminder before each date. Unsubscribe anytime. We never share your email.</div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="nx"><div><b>That's one date. Your stack has more.</b><br><span>See every contract, renewal and notice date on your own live dashboard.</span></div><a href="https://www.lobostack.com/#audit" target="_top">Book your Stack Review</a></div>
+</section>
+<script>
+const WEBHOOK_URL='https://services.leadconnectorhq.com/hooks/rrC5wd8Q3Z11fsbKKu2I/webhook-trigger/9eb75786-48af-4565-a29f-d29d6ef950b6';
+const today=new Date();today.setHours(0,0,0,0);
+const rows=document.getElementById('rows'), res=document.getElementById('res');
+const opts=[30,60,90,120,180];
+function row(name,end,days){const d=document.createElement('div');d.className='row';d.innerHTML=`<div class="nm"><label>Contract</label><input value="${name}" placeholder="e.g. Internet, Carrier A"></div><div><label>Contract ends</label><input type="date" value="${end}"></div><div><label>Notice needed</label><select>${opts.map(o=>`<option value="${o}" ${o==days?'selected':''}>${o} days</option>`).join('')}</select></div>`;rows.appendChild(d);d.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));}
+const fmt=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+function calc(){res.innerHTML='';const r1=document.getElementById('res1');if(r1)r1.innerHTML='';const c=document.getElementById('cnt');if(c)c.textContent=Math.max(rows.children.length-1,0);let k=0;[...rows.children].forEach(r=>{const [n,e]=r.querySelectorAll('input');const s=r.querySelector('select');if(!e.value)return;const [y,m,dd]=e.value.split('-').map(Number);const end=new Date(y,m-1,dd);const last=new Date(end);last.setDate(last.getDate()-Number(s.value));let send=new Date(last),wk='';if(send.getDay()===6){send.setDate(send.getDate()-1);wk='Lands on a Saturday. Send it by '+fmt(send)+'.'}else if(send.getDay()===0){send.setDate(send.getDate()-2);wk='Lands on a Sunday. Send it by '+fmt(send)+'.'}const left=Math.round((last-today)/864e5);const cls=left<0?'hot':left<=45?'hot':left<=120?'warm':'ok';const lbl=left<0?'PASSED':'DAYS';(k++===0&&r1?r1:res).insertAdjacentHTML('beforeend',`<div class="r ${cls}"><div class="d"><b>${Math.abs(left)}</b><span>${lbl}</span></div><div class="t">${left<45&&left>=0?'<div class="tag">ACT SOON</div>':''}<b>${n.value||'Your contract'}</b><br>Last day to give notice: <b>${fmt(last)}</b>${wk?`<div class="w">${wk}</div>`:''}</div><button class="cal">+ Calendar</button></div>`);});}
+row('Internet · Carrier A','2027-03-31',60);row('Phones · UCaaS','2027-06-30',90);row('Mobility','2027-10-31',30);calc();
+
+function collect(){const out=[];[...rows.children].forEach(r=>{const [n,e]=r.querySelectorAll('input');const s=r.querySelector('select');if(!e.value)return;const [y,m,dd]=e.value.split('-').map(Number);const end=new Date(y,m-1,dd);const last=new Date(end);last.setDate(last.getDate()-Number(s.value));let send=new Date(last);if(send.getDay()===6)send.setDate(send.getDate()-1);else if(send.getDay()===0)send.setDate(send.getDate()-2);out.push({name:n.value||'Contract',end:e.value,noticeDays:Number(s.value),noticeDate:send.toISOString().slice(0,10)});});return out;}
+function ics(list){const z=d=>d.replace(/-/g,'');const ev=list.map((c,i)=>['BEGIN:VEVENT','UID:lobostack-'+Date.now()+'-'+i+'@lobostack.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+z(c.noticeDate),'SUMMARY:Last day to give notice: '+c.name,'DESCRIPTION:Contract ends '+c.end+'. Send written notice by today. Want every date watched? lobostack.com','BEGIN:VALARM','TRIGGER:-P14D','ACTION:DISPLAY','DESCRIPTION:14 days left to give notice: '+c.name,'END:VALARM','END:VEVENT'].join('\r\n')).join('\r\n');return 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//LoboStack//Notice Dates//EN\r\n'+ev+'\r\nEND:VCALENDAR';}
+function dl(list){const b=new Blob([ics(list)],{type:'text/calendar'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='notice-dates.ics';a.click();}
+document.addEventListener('click',e=>{if(e.target.classList&&e.target.classList.contains('cal')){const l=collect();dl(document.getElementById('gate').classList.contains('open')?l:l.slice(0,1));}});
+document.getElementById('go').onclick=async()=>{const em=document.getElementById('em').value.trim();const msg=document.getElementById('msg');if(document.getElementById('hp').value)return;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent='Please enter a valid work email.';return;}
+const list=collect();const p={email:em,source:'LoboStack Notice-Date Calculator',page:(document.referrer||location.href),contract_count:list.length,earliest_notice_date:list.map(c=>c.noticeDate).sort()[0]||'',notice_summary:list.map(c=>c.name+': give notice by '+new Date(c.noticeDate+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})+' (contract ends '+c.end+')').join('\n')};list.slice(0,5).forEach((c,i)=>{const k='contract_'+(i+1);p[k+'_name']=c.name;p[k+'_end_date']=c.end;p[k+'_notice_days']=c.noticeDays;p[k+'_notice_date']=c.noticeDate;});
+document.getElementById('gate').classList.add('open');msg.textContent='';
+try{await fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p),mode:'no-cors'});}catch(err){}
+if(window.gtag)gtag('event','generate_lead',{method:'notice_calculator',value:list.length});try{parent.postMessage({type:'lobostack-lead',contracts:list.length},'*')}catch(e){}};
+
+document.getElementById('add').onclick=()=>{row('','',60);};
+</script><script>(function(){function h(){try{parent.postMessage({type:'lobostack-calc-height',height:document.documentElement.scrollHeight},'*')}catch(e){}}new ResizeObserver(h).observe(document.body);window.addEventListener('load',h);setTimeout(h,500);})();</script></body></html>
