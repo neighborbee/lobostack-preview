@@ -109,4 +109,4 @@ try{await fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/
 if(window.gtag)gtag('event','generate_lead',{method:'notice_calculator',value:list.length});try{parent.postMessage({type:'lobostack-lead',contracts:list.length},'*')}catch(e){}};
 
 document.getElementById('add').onclick=()=>{row('','',60);};
-</script><script>(function(){function h(){try{parent.postMessage({type:'lobostack-calc-height',height:document.documentElement.scrollHeight},'*')}catch(e){}}new ResizeObserver(h).observe(document.body);window.addEventListener('load',h);setTimeout(h,500);})();</script></body></html>
+</script><script>(function(){var last=0;function h(){var H=Math.ceil(document.body.getBoundingClientRect().height);if(H&&H!==last){last=H;try{parent.postMessage({type:'lobostack-calc-height',height:H},'*')}catch(e){}}}new ResizeObserver(h).observe(document.body);window.addEventListener('resize',h);window.addEventListener('load',h);setTimeout(h,500);})();</script></body></html>
