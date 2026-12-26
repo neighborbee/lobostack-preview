@@ -105,7 +105,7 @@ document.addEventListener('click',e=>{if(e.target.classList&&e.target.classList.
 document.getElementById('go').onclick=async()=>{const em=document.getElementById('em').value.trim();const msg=document.getElementById('msg');if(document.getElementById('hp').value)return;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent='Please enter a valid work email.';return;}
 const list=collect();const p={email:em,source:'LoboStack Notice-Date Calculator',page:(document.referrer||location.href),contract_count:list.length,earliest_notice_date:list.map(c=>c.noticeDate).sort()[0]||'',notice_summary:list.map(c=>c.name+': give notice by '+new Date(c.noticeDate+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})+' (contract ends '+c.end+')').join('\n')};list.slice(0,5).forEach((c,i)=>{const k='contract_'+(i+1);p[k+'_name']=c.name;p[k+'_end_date']=c.end;p[k+'_notice_days']=c.noticeDays;p[k+'_notice_date']=c.noticeDate;});
 document.getElementById('gate').classList.add('open');msg.textContent='';
-try{await fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p),mode:'no-cors'});}catch(err){}
+const send=()=>fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});try{const r=await send();if(!r.ok)await send();}catch(err){try{await send();}catch(e2){}}
 if(window.gtag)gtag('event','generate_lead',{method:'notice_calculator',value:list.length});try{parent.postMessage({type:'lobostack-lead',contracts:list.length},'*')}catch(e){}};
 
 document.getElementById('add').onclick=()=>{row('','',60);};
